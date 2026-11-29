@@ -57,8 +57,8 @@
 "unresolved": []
 },
 "index": {
-"refs": 5,
-"unique": 3,
+"refs": 25,
+"unique": 23,
 "unresolved": []
 },
 "history": {
@@ -77,8 +77,8 @@
 "unresolved": []
 },
 "memory": {
-"refs": 0,
-"unique": 0,
+"refs": 102,
+"unique": 99,
 "unresolved": []
 },
 "sources": {

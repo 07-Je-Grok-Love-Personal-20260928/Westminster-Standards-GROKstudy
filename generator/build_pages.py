@@ -113,6 +113,8 @@ def build_index():
     b.append(river())
     # covenant theology
     b.append(proof_section())
+    from content_v34 import top_verses
+    b.append(top_verses())
     b.append(h2('神学核心：圣约神学','🤝','covenant'))
     b.append('<p class="lead">西敏标准最显著的结构特征是<b>圣约</b>：神与人之间“距离是如此之远”，人要得着祝福，唯有神<b>屈尊降卑</b>以约的方式与人相交（WCF 7.1）。欧陆改革宗（布林格、乌尔西努、俄利维亚努等）是圣约神学的源头之一；西敏会议把它以信条形式系统化。</p>')
     b.append('<div class="mermaid">'+esc('''flowchart TB
@@ -346,6 +348,8 @@ def build_memory():
     rhyme=['一经二神三预旨，','四造五护六堕罪，','七约八保九意志，','十召十一称为义，','十二收养十三圣，','十四信心十五悔，','十六善行十七坚，','十八确据十九律，','二十自由二一拜，','二二誓愿二三官，','二四婚姻二五会，','二六相通二七礼，','二八洗礼二九餐，','三十惩戒三一议，','三二死后三三审。']
     b.append('<div class="bigquote rv">'+'<br>'.join(rhyme)+'</div>')
     b.append('<p class="muted">口诀为本站学习整理；各章正式标题见下方记忆宫殿。</p>')
+    from content_v34 import wcf_cards
+    b.append(wcf_cards())
     b.append(h2('记忆宫殿：走过一座「七间房」的教堂','🏛️','palace'))
     rooms=[('rev','🚪 门廊（1）','圣经：进门先读约书',[1]),('god','🕍 中殿（2–5）','神、预旨、创造、护理：抬头仰望穹顶',[2,3,4,5]),('man','🕳️ 地窖（6–9）','堕落、圣约、中保、自由意志：从深处被拯救',[6,7,8,9]),('sal','🌿 回廊（10–18）','呼召→称义→收养→成圣→信→悔→善行→坚忍→确据：一路向前走',list(range(10,19))),('law','📜 法庭（19–24）','律法、自由、敬拜、起誓、官员、婚姻：生活的秩序',list(range(19,25))),('chu','⛪ 圣所（25–31）','教会、相通、圣礼、洗礼、圣餐、惩戒、会议：神的家',list(range(25,32))),('end','🌅 钟楼（32–33）','死后与审判：钟声宣告主必再来',[32,33])]
     b.append('<div class="grid">'+''.join(f'<div class="card rv bl-{c}"><h3>{t}</h3><p>{d}</p><div>'+''.join(f'<a class="pill" href="wcf.html#c{n}">{n}. {esc(wcft[n-1])}</a>' for n in ns)+'</div></div>' for c,t,d,ns in rooms)+'</div>')

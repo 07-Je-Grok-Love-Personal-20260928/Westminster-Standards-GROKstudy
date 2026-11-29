@@ -227,7 +227,7 @@ def build_creeds():
         parts.append(f'''{h3(f"✝️ {esc(cr['title'])}",cr['id'])}<div class="card rv"><p class="muted">{cr['intro']}</p><div class="bigquote ansbody creedbody">{body}</div></div><p data-srcnote>《{esc(cr['title'])}》原文：<a href="{cr['url']}" target="_blank" rel="noopener">{cr['url']}</a></p>''')
     parts.append(h2('比利时信条（1561）','📕','bc'))
     parts.append(f'<div class="card">{C["bc_intro"]}</div>')
-    parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="muted"><a href="{a["url"]}" target="_blank" rel="noopener">原文链接</a></p></div>',f'id="bc{a["no"]}" data-lv="2"') for a in C['bc']))
+    parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="bc{a["no"]}" data-lv="2"') for a in C['bc']))
     parts.append(h2('海德堡要理问答（1563）','📗','hc'))
     parts.append(f'<div class="card">{C["hc_intro"]}</div>')
     sec_of=lambda ld: '引言' if ld==1 else ('第一部 论人的罪和愁苦' if ld<=4 else ('第二部 论我们的得救' if ld<=31 else '第三部 论感恩'))
@@ -236,13 +236,16 @@ def build_creeds():
         s=sec_of(x['ld'])
         if s!=cur: parts.append(h3('📘 '+s,'hc-'+str(x['ld']))); cur=s
         inner=''.join(f'<div class="qa"><div class="q"><span class="n">{i["q"]}</span><span>{esc(i["ques"])}</span></div><div class="a cbox">{i["html"]}</div></div>' for i in x['items'])
-        parts.append(lzd(f'主日 {x["ld"]}（第{x["items"][0]["q"]}–{x["items"][-1]["q"]}问）· {esc(x["items"][0]["ques"])}',f'<div class="dbody">{inner}<p class="muted"><a href="{x["url"]}" target="_blank" rel="noopener">原文链接</a></p></div>',f'id="ld{x["ld"]}" data-lv="3"'))
+        parts.append(lzd(f'主日 {x["ld"]}（第{x["items"][0]["q"]}–{x["items"][-1]["q"]}问）· {esc(x["items"][0]["ques"])}',f'<div class="dbody">{inner}<p class="srcln"><a href="{x["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="ld{x["ld"]}" data-lv="3"'))
     parts.append(h2('多特信经（1618–1619）','📙','cd'))
     parts.append(f'<div class="card">{C["cd_intro"]}</div>')
     for s in C['cd']:
         parts.append(h3('📙 '+esc(s['title']),'cd-'+s['id']))
         if s['intro'].strip(): parts.append(f'<div class="card">{s["intro"]}</div>')
-        parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="muted"><a href="{a["url"]}" target="_blank" rel="noopener">原文链接</a></p></div>',f'id="cd-{s["id"]}-{i+1}" data-lv="3"') for i,a in enumerate(s['arts'])))
+        parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="cd-{s["id"]}-{i+1}" data-lv="3"') for i,a in enumerate(s['arts'])))
+    parts.append('<p data-srcnote>比利时信条各条、海德堡各主日、多特信经各条末尾的「↗ 原文」链接到 ccifellowship.org《敬拜手册》的对应网页，可逐字核对。</p>')
+    from content_v34 import creeds_xref
+    parts.append(creeds_xref())
     js='<script>window.__pageInit=function(){const b=document.getElementById("creedHide");let on=false;b.onclick=()=>{on=!on;document.body.classList.toggle("mode-hide",on)}}</script>'
     open(OUT+'creeds.html','w').write(page('creeds.html','三大普世信经与三项联合信条（原文）','\n'.join(parts),js=js))
 if __name__=='__main__':
