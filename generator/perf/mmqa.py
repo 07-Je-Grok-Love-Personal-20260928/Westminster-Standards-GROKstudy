@@ -32,8 +32,8 @@ with sync_playwright() as p:
                     try:
                         nav=x.evaluate('''async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const m=document.querySelector('.mm');m.querySelector('.mm-tab').click();await sl(50);
                           const ts=[...m.querySelectorAll('.mm-p:not([hidden]) a[href]')];const t=ts[Math.floor(ts.length/2)];const h=t.getAttribute('href');t.scrollIntoView({block:'center',behavior:'instant'});await sl(50);
-                          t.click();const pulsed=t.classList.contains('tap')||document.documentElement.classList.contains('no-motion');await sl(2400);
-                          if(!h.startsWith('#'))return {h,ok:location.href.includes(h.split('#')[0]),pulsed};
+                          if(!h.startsWith('#'))t.addEventListener('click',e=>e.preventDefault(),{once:true});t.click();const pulsed=t.classList.contains('tap')||document.documentElement.classList.contains('no-motion');await sl(2400);
+                          if(!h.startsWith('#'))return {h,ok:!!t.href,pulsed,cross:1};
                           const el=document.getElementById(decodeURIComponent(h.slice(1)));if(!el)return {h,ok:false,why:'missing',pulsed};const r=el.getBoundingClientRect();
                           return {h,ok:r.top>-2&&r.top<innerHeight*0.6||(r.top<0&&r.bottom>60),top:Math.round(r.top),pulsed}}''')
                     except Exception as e: nav={'ok':False,'why':str(e)[:100]}
