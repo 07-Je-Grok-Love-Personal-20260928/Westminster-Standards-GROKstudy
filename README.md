@@ -1,16 +1,16 @@
-# 威斯敏斯特标准-20261114-v3.3-GROKstudy
+# 威斯敏斯特标准-20261129-v3.4-GROKstudy
 
-**Westminster-Standards-20261114-v3.3-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.3 聚焦 **三级目录（可折叠、可拖动拉宽、滚动高亮）与全站结构分组**（v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
+**Westminster-Standards-20261129-v3.4-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.4 聚焦 **全站经文可点按弹窗（和合本修订版 / 和合本）、来源说明统一移到页底、新增对照与复习模块**（v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
 
-## 🌐 在线访问（v3.3，当前版本）
+## 🌐 在线访问（v3.4，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261114-v3-3-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261114-v3-3-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261129-v3-4-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261129-v3-4-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.4-20261129
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
 
@@ -18,6 +18,7 @@ GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminste
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
+| v3.3（2026-11-14） | [v3.3-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114) | https://westminster-standards-20261114-v3-3-grokstudy.surge.sh | https://westminster-standards-20261114-v3-3-grokstudy.netlify.app |
 | v3.2（2026-11-14） | [v3.2-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.2-20261114) | https://westminster-standards-20261114-v3-2-grokstudy.surge.sh | https://westminster-standards-20261114-v3-2-grokstudy.netlify.app |
 | v3.1（2026-10-23） | [v3.1-20261023](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.1-20261023) | https://westminster-standards-20261023-v3-1-grokser.surge.sh | https://westminster-standards-20261023-v3-1-grokser.netlify.app |
 | v3.0（2026-10-23） | [v3.0-20261023](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.0-20261023) | https://westminster-standards-20261023-v3-grokser.surge.sh | https://westminster-standards-20261023-v3-grokser.netlify.app |
@@ -25,7 +26,15 @@ GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminste
 | v2.0（2026-10-21） | [v2.0-20261021](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v2.0-20261021) | https://westminster-standards-20261021-v2-grokser.surge.sh | https://westminster-standards-20261021-v2-grokser.netlify.app |
 | v1.0（2026-10-20） | [v1.0-20261020](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v1.0-20261020) | https://westminster-standards-20261020-v1-grokser.surge.sh | https://westminster-standards-20261020-v1-grokser.netlify.app |
 
-GitHub Pages 始终显示最新版本。恢复旧版：`git checkout v3.2-20261114`（或 `v3.1-20261023`、`v3.0-20261023`、 `v2.1-20261022`、`v2.0-20261021`、`v1.0-20261020`；静态站点在 `docs/`），或下载对应 Release 中的 zip。
+GitHub Pages 始终显示最新版本。恢复旧版：`git checkout v3.3-20261114`（或 `v3.2-20261114`、`v3.1-20261023`、`v3.0-20261023`、 `v2.1-20261022`、`v2.0-20261021`、`v1.0-20261020`；静态站点在 `docs/`），或下载对应 Release 中的 zip。
+
+## 📖 v3.4 新内容
+
+- **经文弹窗**：全站正文括注（如“（罗9:11）”）、证明经文脚注、信条脚注、范围（罗8:28-30）、跨章范围（创1:1-2:3）、同卷续引（约4:24；5:3）与列表（罗8:28; 弗 1:4）都在构建时识别（`generator/bible.py`），共 **13,747 处**可点按。点按弹出经文小窗：标题、译本标签、逐节经文、出处说明和「上下文 ↗」（YouVersion 和合本修订版）；再点一次、✕、Esc 或点空白处关闭；同一时间只开一个；电脑端贴着经文出处、自动避开屏幕边缘（上下空间不足时限制高度并在窗内滚动），手机（≤600px）从底部滑出；键盘 Enter / 空格打开，`aria-expanded`、`role=dialog`。经文按书卷分包（`docs/assets/verses/ROM.json` 等 63 个，最大约 21 KB gzip），点按时才加载、跨页缓存；主脚本只增加约 5 KB，页面不加载任何经文数据。
+- **经文译本与许可**：约一千节（972 节）本站最常引用的经文用 **和合本修订版**（《和合本修订版》© 2006, 2010, 2017 香港圣经公会，蒙允准使用；文字据 BibleGateway RCU17SS 取得），在香港圣经公会「引用不超过 1000 节（和合本修订版）、不含完整书卷、少于作品一半，无须预先申请」的范围内；其余经文标明 **和合本（1919）**，为 1919 年官话和合本译文（公有领域；数据取自 bible-cuv-dataset，CC BY 4.0）。每个弹窗都显示所用译本，绝不混用而不标注。选哪些经文用修订版由 `generator/fetch_rcuv.py` 按引用频次决定（正文讲解里的经文权重更高）。
+- **说明与来源**：每页关于来源、网页转换、译本、许可的说明统一移到页面最底部可折叠的「📎 说明与来源」（`common.srcnotes`，生成器中以 `data-srcnote` 标记，构建时去重收集），目录最后一项可直达；页首与正文直接从内容开始。
+- **新模块**（全部由站内已有数据推导，不新增史实或引文）：信经页「🔗 西敏标准对照索引」（比利时信条各条 / 海德堡各主日 / 多特各项 → 信仰告白章 → 小、大要理问号）；总览「🏅 最常被引用的证明经文」（三份文件全部证明经文逐节计数，Top 20，可点按阅读）；记忆训练「🗂️ 信仰告白 33 章要点卡片」（核心一句话 · 口诀 · 关键经文）。
+- **配色**：新增「炫彩」「春野」，共 12 套 × 浅 / 深。
 
 ## 📑 目录（v3.3）
 
@@ -79,7 +88,7 @@ v3.2 新增两种阅读模式（主题面板「🖍️ 读与背」或图例面�
 
 ## 🎨 主题
 
-10 套配色（晨曦 · 翡翠 · 绛红金 · 深海 · 暮光 · 史卷〔v3.0〕· **水墨 · 樱粉 · 皇家 · 北境**〔v3.1 新增〕）× 浅色 / 深色 / 跟随系统；主题面板每套配色显示浅色 / 深色双色预览卡；所有组合的正文、术语、交叉索引、标注文字对比度 ≥ 4.5；设置保存在 localStorage，页面加载前即应用（无闪烁）。
+12 套配色（晨曦 · 翡翠 · 绛红金 · 深海 · 暮光 · 史卷〔v3.0〕· 水墨 · 樱粉 · 皇家 · 北境〔v3.1〕· **炫彩 · 春野**〔v3.4 新增〕）× 浅色 / 深色 / 跟随系统；主题面板每套配色显示浅色 / 深色双色预览卡；所有组合的正文、术语、交叉索引、标注文字对比度 ≥ 4.5；设置保存在 localStorage，页面加载前即应用（无闪烁）。
 
 ## 🧭 地图（v3.2）
 
