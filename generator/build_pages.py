@@ -69,11 +69,11 @@ def build_index():
            ('compare.html','⚖️','深度对比','三份文件异同、为何三份而非一份、与三项联合信条对照矩阵'),
            ('recite.html','🎙️','干净阅读版 · 背诵','遮盖答案、首字提示、字号调节、已背进度'),
            ('memory.html','🧠','记忆训练','口诀、记忆宫殿、翻转卡片、小测验'),
-           ('creeds.html','📜','信经与联合信条原文','三大普世信经 + 比利时信条 + 海德堡 + 多特（逐字取自 ccifellowship.org）')]
+           ('creeds.html','📜','信经与联合信条原文','三大普世信经 + 比利时信条 + 海德堡 + 多特（原文逐字）')]
     b.append('<div class="grid g4">'+''.join(f'<a class="card navcard rv" href="{u}"><div class="big">{i}</div><h3>{t}</h3><p>{d}</p></a>' for u,i,t,d in cards)+'</div>')
     b.append('<div class="grid g2">'+'<div class="card legendcard rv"><h3 style="margin-top:0">🖍️ 标注系统（全站统一，右上角 🖍️ 随时查看）</h3><ul class="lglist">'+''.join((f'<li class="lgh">{y}</li>' if x is None else f'<li><span class="lgx">{x}</span><span>{y}</span></li>') for x,y in LEGEND)+'</ul><ul class="lglist two">'+''.join(f'<li><span class="lgc {k}">{i}</span><span>{n}</span></li>' for k,i,n in CALLOUTS)+'</ul></div>'
       +'<div class="card rv"><h3 style="margin-top:0">📏 三份文件篇幅（正文字数，不含证明经文）</h3>'+bars([('📘 信仰告白',nw,'var(--a1)','wcf.html'),('📗 大要理问答',nl,'var(--a2)','wlc.html'),('📙 小要理问答',ns,'var(--a3)','wsc.html')],cls='rv')
-      +f'<p class="muted small">按本站所用 RTF-USA 2024 简体译本统计（问+答/条文）。大要理约为小要理的 {nl/ns:.1f} 倍。</p>'
+      +f'<p class="muted small">按本站正文统计（问+答/条文）。大要理约为小要理的 {nl/ns:.1f} 倍。</p>'
       +'<h3>🎨 主题</h3><p>点击右上角 🎨：5 套配色（晨曦 · 翡翠 · 绛红金 · 深海 · 暮光）× 浅色/深色/跟随系统，并可开关丝滑滚动与动画。</p></div></div>')
     # one page summary
     b.append(h2('一页读懂：为什么写 · 写了什么 · 怎么用','🧩','why'))
@@ -185,8 +185,9 @@ def build_index():
       '<div class="card rv bl-cov"><h3>🔍 阅读原则</h3><p>① 先以三大普世信经确认三一与基督论的大公根基；② 以三项联合信条为“母语”，把西敏标准当作同一家族中更详尽的「姊妹文件」；③ 在一致处互相丰富，在侧重不同处（如安息日实践、确据与信心的关系、教会与国家）以圣经为最终裁判（WCF 1.10；BC 7）。</p></div></div>')
     b.append('<div class="grid g2">'+callout('pr-pt','🏴 长老会改革宗正统怎样读','① 以<b>西敏标准</b>为教会的「从属标准」（圣经是唯一的最高标准，WCF 1.10）；② 教义与<b>敬拜、治理</b>一体：《公共敬拜指南》与《长老会教会治理形式》与信条同出一会；③ 以<span class="c-term">大要理问答</span>的十诫详解塑造伦理，以<span class="c-term">小要理问答</span>塑造家庭；④ 区分永恒教义与17世纪处境（如1788年美国对官员条款的修订）。',raw=True)
       +callout('eu-pt','🤝 两大传统怎样互相成全','<span class="u-cmp">欧陆传统</span>给西敏标准带来<b>温暖的安慰语言</b>（HC 1）、殉道与护教的视野（BC）、最详尽的预定论牧养（CD）；<span class="u-cmp">长老会传统</span>给欧陆读者带来<b>精密的定义</b>、清楚的圣约结构与详尽的伦理和蒙恩之道。核心教义完全一致，侧重点互补。',raw=True)+'</div>')
-    b.append(callout('eu-pt','🏛️ 洛杉矶改革宗·恩约教会《我们的信仰》（原文摘录，来源 ccreformed.org/our-belief）','<span class="verse">“在恩约教会，我们相信并宣告：古代的基督教信经，即《使徒信经》、《尼西亚信经》、《亚他那修信经》，以及三联合信条，即《比利时信条》、《海德堡要理问答》、《多特信经》，包含了我们的教义准则，及公开宣告的信仰内容。这些信仰文件不是我们独有的。古代信经把我们连结在古代基督教会上，而三联合信条把我们连结在十六、十七世纪广大的改革宗传统中。”</span>'))
-    b.append(callout('eu-pt','✍️ 改革宗初学者《信仰告白》（原文摘录，来源 reformedbeginner.net/statement-of-faith）','<span class="verse">“改革宗初学者博客认信普世大公教会所共同持守的大公信经：使徒信经、尼西亚信经、亚他那修信经； 并继承改革宗的认信传统，与历代改革宗基督徒同口承认以下的信仰文件忠心总结了圣经的教义系统：三联合信条（即海德堡要理问答、比利时信条、多特信经）；威敏斯特准则（威敏斯特信仰告白、威敏斯特大、小要理问答）。”</span>'))
+    b.append(callout('eu-pt','🏛️ 洛杉矶改革宗·恩约教会《我们的信仰》（原文摘录）','<span class="verse">“在恩约教会，我们相信并宣告：古代的基督教信经，即《使徒信经》、《尼西亚信经》、《亚他那修信经》，以及三联合信条，即《比利时信条》、《海德堡要理问答》、《多特信经》，包含了我们的教义准则，及公开宣告的信仰内容。这些信仰文件不是我们独有的。古代信经把我们连结在古代基督教会上，而三联合信条把我们连结在十六、十七世纪广大的改革宗传统中。”</span>'))
+    b.append(callout('eu-pt','✍️ 改革宗初学者《信仰告白》（原文摘录）','<span class="verse">“改革宗初学者博客认信普世大公教会所共同持守的大公信经：使徒信经、尼西亚信经、亚他那修信经； 并继承改革宗的认信传统，与历代改革宗基督徒同口承认以下的信仰文件忠心总结了圣经的教义系统：三联合信条（即海德堡要理问答、比利时信条、多特信经）；威敏斯特准则（威敏斯特信仰告白、威敏斯特大、小要理问答）。”</span>'))
+    b.append('<p data-srcnote>「恩约教会《我们的信仰》」摘录自 <a href="https://ccreformed.org/our-belief" target="_blank" rel="noopener">ccreformed.org/our-belief</a>；「改革宗初学者《信仰告白》」摘录自 <a href="https://reformedbeginner.net/statement-of-faith" target="_blank" rel="noopener">reformedbeginner.net/statement-of-faith</a>。两段均为原文逐字摘录。</p>')
     b.append(h2('从不同视角读','👓','lenses'))
     lenses=[('🏺','历史视角','把文件放回1640年代的战争、国会与盟约中：它们是「危机中的信仰告白」。'),('📚','圣经神学视角','跟随救赎历史的主线（创造—堕落—救赎—成全），看每一条教义在圣经故事中的位置。'),('🤝','圣约神学视角','以行为之约与恩典之约为骨架，理解律法与福音、旧约与新约、亚当与基督。'),('🏛️','系统神学视角','按「神论—人论—基督论—救恩论—教会论—末世论」检查体系的完整与一致。'),('🎶','敬拜视角','规范原则、安息日、圣礼、祷告：教义如何塑造主日。'),('👨‍👩‍👧','家庭与教育视角','要理问答原本就是为家庭与儿女写的：曼顿序言强调家长的教导责任。'),('⚖️','伦理与社会视角','大要理的十诫详解是一部完整的基督徒伦理学：家庭、经济、言语、心思。'),('🌏','华人教会视角','在没有基督教王国背景的处境中，学习区分永恒教义与17世纪的政治安排（如官员条款）。')]
     b.append('<div class="tbl rv"><table><thead><tr><th>视角</th><th>问什么</th></tr></thead><tbody>'+''.join(f'<tr><td><b>{i} {t}</b></td><td>{mk(d)}</td></tr>' for i,t,d in lenses)+'</tbody></table></div>')
@@ -199,7 +200,7 @@ def build_history():
     b.append(h2('时间线（可筛选）','⏳','timeline'))
     b.append('<div class="filters" data-for="#tl">'+''.join(f'<button data-k="{k}" class="{"on" if k=="all" else ""}">{v}</button>' for k,v in TL_CATS)+'</div>')
     b.append('<div class="tl" id="tl">'+''.join(f'<div class="ev{" big" if big else ""}" data-cat="{cat}" style="--dot:{col}"><span class="y">{y}</span>{t}</div>' for y,t,cat,col,big in TIMELINE)+'</div>')
-    b.append('<p class="muted">注：时间线中关于普世信经与三项联合信条的年代说明以 ccifellowship.org 引言为准；西敏会议的日期依据通行的教会史记载整理。</p>')
+    b.append('<p data-srcnote>时间线中关于普世信经与三项联合信条的年代说明以 ccifellowship.org《敬拜手册》各篇引言与注释为准；西敏会议的日期依据通行的教会史记载整理。</p>')
     b.append(h2('故事线：六幕剧','🎭','story'))
     acts=[('第一幕 · 风暴前夜（1625–1640）','查理一世与大主教劳德推行高派礼仪与主教统治，清教徒受压。1637年，查理强迫苏格兰使用新祈祷书，爱丁堡圣吉尔斯大教堂爆发骚乱；1638年苏格兰人签署《国民圣约》，随后的「主教战争」迫使国王召开国会。','⛈️'),
           ('第二幕 · 国会与战争（1640–1643）','「长期国会」与国王的冲突升级为1642年内战。国会决心改革英格兰教会，于1643年颁令召开神学家会议，向国会提供意见——会议是国会的咨询机构，不是独立的教会总会。','⚔️'),

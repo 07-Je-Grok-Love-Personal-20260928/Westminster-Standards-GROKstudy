@@ -28,11 +28,11 @@ def contin(c):
     """Continental cross-reference blocks with verbatim ccifellowship text"""
     blocks=[]
     for n in c.get('bc',[]):
-        a=BC[n]; blocks.append(f'<details><summary>📕 比利时信条 · {esc(a["title"])}</summary><div class="dbody cbox">{a["html"]}<p class="muted">原文来源：<a href="{a["url"]}" target="_blank" rel="noopener">ccifellowship.org</a></p></div></details>')
+        a=BC[n]; blocks.append(f'<details><summary>📕 比利时信条 · {esc(a["title"])}</summary><div class="dbody cbox">{a["html"]}<p data-srcnote>「📕 比利时信条」「📗 海德堡要理问答」「📘 多特信经」对照引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>对应条目，未作改动。</p></div></details>')
     hcs=c.get('hc',[])
     if hcs:
         inner=''.join(f'<div class="qa"><div class="q"><span class="n">HC {q}</span><span>{esc(HC[q]["ques"])}<span class="muted">（主日{HC[q]["ld"]}）</span></span></div><div class="a cbox">{HC[q]["html"]}</div></div>' for q in hcs)
-        blocks.append(f'<details><summary>📗 海德堡要理问答 · 第{hcs[0]}{"–"+str(hcs[-1]) if len(hcs)>1 else ""}问（{len(hcs)}问）</summary><div class="dbody">{inner}<p class="muted">原文来源：ccifellowship.org《海德堡要理问答》</p></div></details>')
+        blocks.append(f'<details><summary>📗 海德堡要理问答 · 第{hcs[0]}{"–"+str(hcs[-1]) if len(hcs)>1 else ""}问（{len(hcs)}问）</summary><div class="dbody">{inner}<p data-srcnote>「📕 比利时信条」「📗 海德堡要理问答」「📘 多特信经」对照引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>对应条目，未作改动。</p></div></details>')
     for h in c.get('cd',[]):
         s=CDH[h]
         lst=''.join(f'<li><a href="{a["url"]}" target="_blank" rel="noopener">{esc(a["title"])}</a></li>' for a in s['arts'])
@@ -61,7 +61,7 @@ def build_wcf():
     W=D['wcf']; parts=[]
     parts.append(f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">📘</div>
 <h1>《西敏信仰告白》逐章精解</h1>
-<p>1646年完成、1647年附经文呈交的<b>33章 · {sum(len(c['secs']) for c in W)}节</b>信仰告白。每章：<b>核心一句话</b> → <b>原文</b>（RTF-USA 2024 简体译本）→ 解读标签页（圣经神学 · 圣约神学 · 欧陆改革宗 · 长老会正统 · 难点 · 应用）→ 记忆钩子与常见误解 → 三项联合信条<b>原文</b>对照。</p>
+<p>1646年完成、1647年附经文呈交的<b>33章 · {sum(len(c['secs']) for c in W)}节</b>信仰告白。每章：<b>核心一句话</b> → <b>原文</b>→ 解读标签页（圣经神学 · 圣约神学 · 欧陆改革宗 · 长老会正统 · 难点 · 应用）→ 记忆钩子与常见误解 → 三项联合信条<b>原文</b>对照。</p>
 <div class="chips"><span class="chip">📖 33 章</span><span class="chip">🧩 {sum(len(c['secs']) for c in W)} 节</span><span class="chip">📎 附证明经文</span><span class="chip">🏛️ 1647 原文版本</span><span class="chip">🖍️ 统一标注系统</span></div></section>''')
     parts.append(part('导览：先看全局，再读逐章','🧭','p-guide','七大板块 · 救恩的次序 · 搜索'))
     parts.append(h2('全局地图：33章的七大板块','🗺️','map33'))
@@ -98,7 +98,7 @@ def build_wcf():
         tb=tabs([('bt-pt','📚 圣经神学',mk(c['bt'])),('cov-pt','🤝 圣约神学',mk(c['ct'])),('eu-pt','🇳🇱 欧陆改革宗',mk(c['eu'],cmp=True)),('pr-pt','🏴 长老会正统',mk(PR[n],cmp=True)),('hard-pt','🔍 难点',mk(c['hard'])),('app-pt','🛠️ 应用',mk(c['app'],app=True))],f'tab{n}')
         chap=(f'''{cvb(f"""<div><span class="tag t-{cat}">{CATS[cat][1]} {CATS[cat][0]}</span><span class="pill">📍 关键经文：<span class="u-bib" style="white-space:normal">{esc(c['verses'])}</span></span><span class="pill">📙 小要理：{qlinks(xs,'wsc')}</span><span class="pill">📗 大要理：{qlinks(xl,'wlc')}</span></div>
 {callout('key-pt','🎯 核心要义',c['key'])}""")}
-{cvb(f"""<details open><summary>📜 原文（{len(ch['secs'])}节）· RTF-USA 2024 简体译本</summary><div class="dbody src">{secs}</div></details>""")}
+{cvb(f"""<details open><summary>📜 原文（{len(ch['secs'])}节）</summary><div class="dbody src">{secs}</div></details>""")}
 {cvb(tb,0.2)}
 {cvb(f"""<div class="grid g2">{callout('mem-pt','🧠 记忆钩子',c['mem'])}{callout('warn-pt','🚫 常见误解',WARN[n])}</div>
 {am}
@@ -133,7 +133,7 @@ def build_cat(doc):
   C --> C1["📜 道德律 91-97"] --> C2["🔟 十诫 98-148"] --> C3["⚖️ 罪与出路 149-153"] --> C4["💧 道与圣礼 154-177"] --> C5["🙏 祷告 178-196"]'''
         img='covenant.webp'
     parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/{img})"><div class="shine"></div><div class="floaty">{'📙' if doc=='wsc' else '📗'}</div><h1>{h1}</h1><p>{intro}</p>
-<div class="chips"><span class="chip">正文：RTF-USA 2024 简体译本</span><span class="chip">附证明经文</span><span class="chip">☆ 可标记「已背」</span><span class="chip">已背：<b data-count="{doc}-">0</b> / {len(data)}</span></div></section>''']
+<div class="chips"><span class="chip">附证明经文</span><span class="chip">☆ 可标记「已背」</span><span class="chip">已背：<b data-count="{doc}-">0</b> / {len(data)}</span></div></section>''']
     parts.append(part('导览：结构总览','🧭','p-guide','信与行的比例 · 各板块问数'))
     parts.append(h2('结构总览','🧭','overview'))
     parts.append(f'<div class="mermaid">{esc(mm)}</div>')
@@ -189,7 +189,7 @@ def build_recite():
 <div class="rdoc hide" data-doc="wlc">{h2('西敏大要理问答（全文）','📗','rd-wlc')}{cat('wlc')}</div>
 <div class="rdoc hide" data-doc="wcf">{h2('西敏信仰告白（全文）','📘','rd-wcf')}{wcf}</div>
 </div>
-<p class="muted">正文来源：RTF-USA《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024，免费分发，非卖品）。</p>'''
+<p data-srcnote>背诵版正文来源：RTF-USA《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024，免费分发，非卖品）；仅重排为背诵卡片，文字未改。</p>'''
     js='''<script>
 window.__pageInit=function(){
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -217,14 +217,14 @@ window.__pageInit=function(){
 # ================= Creeds & Three Forms (verbatim ccifellowship) =================
 def build_creeds():
     parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/heidelberg1563.webp)"><div class="shine"></div><div class="floaty">📜</div><h1> 三大普世信经 · 三项联合信条（原文）</h1>
-<p>本页全部原文<b>逐字取自</b> <a style="color:#fde68a" href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（中国改革宗教会），未作任何改动；仅为阅读排版而调整格式。欧陆改革宗以此为教义准则，本站以它们作为解读西敏标准的「对照坐标」。</p>
+<p>欧陆改革宗以这三大普世信经与三项联合信条为教义准则，本站以它们作为解读西敏标准的「对照坐标」。</p><p data-srcnote>本页全部原文<b>逐字取自</b> <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（中国改革宗教会），未作任何改动；仅为阅读排版而调整格式（段落、加粗标题、脚注经文排在条文之后）。</p>
 <div class="chips"><span class="chip">使徒信经</span><span class="chip">尼西亚信经</span><span class="chip">亚他那修信经</span><span class="chip">比利时信条 37条</span><span class="chip">海德堡要理问答 129问</span><span class="chip">多特信经 4项</span></div></section>''']
     parts.append(h2('普世信经','🕊️','creeds'))
     parts.append(f'<div class="card rv">{C["creeds_intro"]}</div>')
     parts.append('<div class="filters"><button class="btn" id="creedHide">🙈 遮盖/显示信经正文（背诵）</button></div>')
     for cr in C['creeds']:
         body=''.join(f'<p>{p}</p>' for p in cr['body'])
-        parts.append(f'''{h3(f"✝️ {esc(cr['title'])}",cr['id'])}<div class="card rv"><p class="muted">{cr['intro']}</p><div class="bigquote ansbody creedbody">{body}</div><p class="muted">原文：<a href="{cr['url']}" target="_blank" rel="noopener">{cr['url']}</a></p></div>''')
+        parts.append(f'''{h3(f"✝️ {esc(cr['title'])}",cr['id'])}<div class="card rv"><p class="muted">{cr['intro']}</p><div class="bigquote ansbody creedbody">{body}</div></div><p data-srcnote>《{esc(cr['title'])}》原文：<a href="{cr['url']}" target="_blank" rel="noopener">{cr['url']}</a></p>''')
     parts.append(h2('比利时信条（1561）','📕','bc'))
     parts.append(f'<div class="card">{C["bc_intro"]}</div>')
     parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="muted"><a href="{a["url"]}" target="_blank" rel="noopener">原文链接</a></p></div>',f'id="bc{a["no"]}" data-lv="2"') for a in C['bc']))
