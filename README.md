@@ -1,16 +1,16 @@
-# 威斯敏斯特标准-20261129-v3.4-GROKstudy
+# 威斯敏斯特标准-20261129-v3.5-GROKstudy
 
-**Westminster-Standards-20261129-v3.4-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.4 聚焦 **全站经文可点按弹窗（和合本修订版 / 和合本）、来源说明统一移到页底、新增对照与复习模块**（v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
+**Westminster-Standards-20261129-v3.5-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.5 聚焦 **十个页面的图标记忆地图（每张五种模式、尽量一屏看全、入场 / 切换 / 点按动画）**（v3.4 为全站经文弹窗与页底来源说明，v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
 
-## 🌐 在线访问（v3.4，当前版本）
+## 🌐 在线访问（v3.5，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261129-v3-4-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261129-v3-4-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.4-20261129
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
 
@@ -18,6 +18,7 @@ GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminste
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
+| v3.4（2026-11-29） | [v3.4-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.4-20261129) | https://westminster-standards-20261129-v3-4-grokstudy.surge.sh | https://westminster-standards-20261129-v3-4-grokstudy.netlify.app |
 | v3.3（2026-11-14） | [v3.3-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114) | https://westminster-standards-20261114-v3-3-grokstudy.surge.sh | https://westminster-standards-20261114-v3-3-grokstudy.netlify.app |
 | v3.2（2026-11-14） | [v3.2-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.2-20261114) | https://westminster-standards-20261114-v3-2-grokstudy.surge.sh | https://westminster-standards-20261114-v3-2-grokstudy.netlify.app |
 | v3.1（2026-10-23） | [v3.1-20261023](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.1-20261023) | https://westminster-standards-20261023-v3-1-grokser.surge.sh | https://westminster-standards-20261023-v3-1-grokser.netlify.app |
@@ -26,7 +27,30 @@ GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminste
 | v2.0（2026-10-21） | [v2.0-20261021](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v2.0-20261021) | https://westminster-standards-20261021-v2-grokser.surge.sh | https://westminster-standards-20261021-v2-grokser.netlify.app |
 | v1.0（2026-10-20） | [v1.0-20261020](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v1.0-20261020) | https://westminster-standards-20261020-v1-grokser.surge.sh | https://westminster-standards-20261020-v1-grokser.netlify.app |
 
-GitHub Pages 始终显示最新版本。恢复旧版：`git checkout v3.3-20261114`（或 `v3.2-20261114`、`v3.1-20261023`、`v3.0-20261023`、 `v2.1-20261022`、`v2.0-20261021`、`v1.0-20261020`；静态站点在 `docs/`），或下载对应 Release 中的 zip。
+GitHub Pages 始终显示最新版本。恢复旧版：`git checkout v3.4-20261129`（或 `v3.3-20261114`、`v3.2-20261114`、`v3.1-20261023`、`v3.0-20261023`、 `v2.1-20261022`、`v2.0-20261021`、`v1.0-20261020`；静态站点在 `docs/`），或下载对应 Release 中的 zip。
+
+## 📖 v3.5 新内容：图标记忆地图
+
+参照本系列《三项联合信条》学习站的「图标记忆地图」，十个页面各加一张**可切换五种模式**的图标记忆地图（页面上方「🗺️ 图标记忆地图」一节，目录可直达）。每个图块 = 图标 + 编号 + 2–6 字短标题，颜色与上方图例对应，点按直接跳到该章 / 该问 / 该条 / 该事件 / 该地图。
+
+| 页面 | 地图 | 五种模式 |
+|---|---|---|
+| `wcf.html` 信仰告白 | 33 章（颜色 = 七大板块） | 一屏图块 · 完整标题 · 七大板块 · 教义类别 · 关键词谱 |
+| `wlc.html` 大要理问答 | 196 问（颜色 = 主题类别） | 一屏图块 · 主题分组（15 组，点开展开）· 信与行 · 问题全文 · 关键词谱 |
+| `wsc.html` 小要理问答 | 107 问 | 一屏图块 · 主题分组（10 组）· 信与行 · 问题全文 · 关键词谱 |
+| `history.html` 历史 | 时间线 37 个事件 | 一屏图块 · 完整事件 · 分类 · 世纪脉络 · 年代谱 |
+| `atlas.html` 地图集 | 8 幅地图 · 85 个地点 | 一屏地点 · 八幅地图 · 按地图 · 区域分部 · 年代谱 |
+| `compare.html` 深度对比 | 19 个教义的位置 + 5 组逐字对照 | 教义图块 · 西敏三文件 · 欧陆三信条 · 逐字对照 · 本页板块 |
+| `creeds.html` 信经与联合信条 | 普世信经 + 比利时 37 条 + 海德堡 52 主日 + 多特信经 + 对照索引 | 一屏总览 · 比利时 37 条 · 海德堡 52 主日 · 多特信经 · 对照索引 |
+| `recite.html` 背诵版 | 三份文件 336 个背诵单元 | 背诵阶梯 · 小要理 107 · 大要理 196 · 信条 33 章 · 主题分组 |
+| `memory.html` 记忆训练 | 工具 + 记忆宫殿 + 背诵进度 | 记忆工具 · 七间房 · 小要理进度 · 大要理进度 · 信条进度 |
+| `index.html` 总览 | 全站一屏 | 全站页面 · 学习路线 · 信条 33 章 · 要理板块 · 本页板块 |
+
+- **一屏看全**：每张地图（标题 + 图例 + 数字 + 模式切换 + 图块）高度不超过一屏；图块多的模式（如问题全文、关键词谱）在地图内部滚动，不把页面撑长。手机 390px 下信仰告白 33 章、海德堡 52 主日、比利时 37 条、时间线 37 事、地图集 85 个地点、小要理 107 问、大要理 196 问的「一屏图块」都无需滚动即可全部看到。
+- **背诵进度上图**：背诵版与记忆训练的地图读取本机「☆ 标记 / ✔ 已背」，已背的问答显示 ✔，信仰告白各章底部绿条表示已背节数的比例，标记后即时更新。
+- **动画**：图块错落入场、切换模式时重新入场、点按时脉冲回弹；只用 transform / opacity；系统「减少动态效果」或主题面板关闭动态时全部停用。
+- **准确性**：短标题是本站章名 / 问题 / 条目标题 / 时间线条目的缩写；关键词谱取自问题原文或各章「要点」中已标出的关键句；信经与三项联合信条正文仍逐字取自 ccifellowship.org（地图只显示标题缩写并链接到原文）；海德堡 52 主日的图标与短标题沿用本系列《三项联合信条》学习站；大 / 小要理的图标按问题中的关键词自动匹配（十诫用数字键帽），只作记忆提示。比利时信条的五个分组、背诵阶梯（先小要理、再大要理、最后信仰告白，见深度对比「教学阶梯」）为学习用分组。
+- **轻量**：每张地图只把第一种模式写进 HTML，其余四种以紧凑 JSON 随页附带，第一次点按时才生成；事件委托，无逐块监听。
 
 ## 📖 v3.4 新内容
 

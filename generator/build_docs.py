@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from content_v21 import X as XV
-import json, re, sys
+import json
+import icmap, re, sys
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from content_wcf import WCF
@@ -64,6 +65,8 @@ def build_wcf():
 <p>1646年完成、1647年附经文呈交的<b>33章 · {sum(len(c['secs']) for c in W)}节</b>信仰告白。每章：<b>核心一句话</b> → <b>原文</b>→ 解读标签页（圣经神学 · 圣约神学 · 欧陆改革宗 · 长老会正统 · 难点 · 应用）→ 记忆钩子与常见误解 → 三项联合信条<b>原文</b>对照。</p>
 <div class="chips"><span class="chip">📖 33 章</span><span class="chip">🧩 {sum(len(c['secs']) for c in W)} 节</span><span class="chip">📎 附证明经文</span><span class="chip">🏛️ 1647 原文版本</span><span class="chip">🖍️ 统一标注系统</span></div></section>''')
     parts.append(part('导览：先看全局，再读逐章','🧭','p-guide','七大板块 · 救恩的次序 · 搜索'))
+    parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
+    parts.append(icmap.wcf_map())
     parts.append(h2('全局地图：33章的七大板块','🗺️','map33'))
     blocks=[('rev','启示：神如何说话',[1]),('god','神与他的作为',[2,3,4,5]),('man','人、罪与约',[6,7,8,9]),('sal','救恩的施行',list(range(10,19))),('law','律法、自由、敬拜与社会',list(range(19,25))),('chu','教会与圣礼',list(range(25,32))),('end','末后的事',[32,33])]
     g=''
@@ -135,6 +138,8 @@ def build_cat(doc):
     parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/{img})"><div class="shine"></div><div class="floaty">{'📙' if doc=='wsc' else '📗'}</div><h1>{h1}</h1><p>{intro}</p>
 <div class="chips"><span class="chip">附证明经文</span><span class="chip">☆ 可标记「已背」</span><span class="chip">已背：<b data-count="{doc}-">0</b> / {len(data)}</span></div></section>''']
     parts.append(part('导览：结构总览','🧭','p-guide','信与行的比例 · 各板块问数'))
+    parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
+    parts.append(icmap.catechism_map(doc,groups))
     parts.append(h2('结构总览','🧭','overview'))
     parts.append(f'<div class="mermaid">{esc(mm)}</div>')
     parts.append(callout('key-pt','🧭 两部要理问答的分工',('先背<mark>小要理问答</mark>：用最少的字说准每条教义；需要展开时，查对应的<a href="wlc.html">大要理问答</a>与<a href="wcf.html">信仰告白</a>章节。' if doc=='wsc' else '大要理问答是<mark>讲台与教师的手册</mark>：比小要理多出「有形/无形教会」「恩典中/荣耀中与基督相交」「十诫解释八规则」「善用洗礼」等内容。'),raw=True))
@@ -176,6 +181,7 @@ def build_recite():
     body=f'''<section class="hero"><div class="shine"></div><div class="floaty">🎙️</div><h1> 干净阅读版 · 背诵模式</h1>
 <p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、隐藏证明经文、标记已背进度（保存在本机浏览器）。</p>
 <div class="chips"><span class="chip">信条已背 <b data-count="wcf-">0</b></span><span class="chip">大要理已背 <b data-count="wlc-">0</b>/196</span><span class="chip">小要理已背 <b data-count="wsc-">0</b>/107</span></div></section>
+{h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
 <div class="recite-bar" id="rbar">
  <select id="rDoc"><option value="wsc">📙 小要理问答（107）</option><option value="wlc">📗 大要理问答（196）</option><option value="wcf">📘 信仰告白（33章）</option></select>
  <select id="rMode"><option value="read">📖 阅读</option><option value="hide">🙈 遮盖答案</option><option value="cloze">✍️ 首字提示</option></select>
@@ -195,6 +201,7 @@ window.__pageInit=function(){
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
  const doc=$('#rDoc'),mode=$('#rMode'),size=$('#rSize');
  const LSg=(k,d)=>{try{return JSON.parse(localStorage.getItem('wsg_'+k))??d}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem('wsg_'+k,JSON.stringify(v))}catch(e){}};
+ document.addEventListener('click',e=>{const a=e.target.closest('.mm a[href^="#r-"]');if(!a)return;const m=a.getAttribute('href').match(/^#r-(wsc|wlc|wcf)/);if(m&&doc.value!==m[1]){doc.value=m[1];apply()}},true);
  const h=location.hash.match(/^#(?:r-)?(wsc|wlc|wcf)/); doc.value=h?h[1]:LSg('rdoc','wsc'); mode.value=LSg('rmode','read'); size.value=LSg('rsize',18);
  function cloze(el){ if(el.dataset.cz)return; el.dataset.orig=el.innerHTML; const t=el.textContent.replace(/\\d+(?=[，。；、：！？」”）]|$)/g,'');
    el.dataset.cz=t.replace(/[&<>]/g,'').replace(/([\\u4e00-\\u9fff])([\\u4e00-\\u9fff]+)/g,(m,a,b)=>a+'<span class="cl">'+b+'</span>'); }
@@ -219,6 +226,8 @@ def build_creeds():
     parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/heidelberg1563.webp)"><div class="shine"></div><div class="floaty">📜</div><h1> 三大普世信经 · 三项联合信条（原文）</h1>
 <p>欧陆改革宗以这三大普世信经与三项联合信条为教义准则，本站以它们作为解读西敏标准的「对照坐标」。</p><p data-srcnote>本页全部原文<b>逐字取自</b> <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（中国改革宗教会），未作任何改动；仅为阅读排版而调整格式（段落、加粗标题、脚注经文排在条文之后）。</p>
 <div class="chips"><span class="chip">使徒信经</span><span class="chip">尼西亚信经</span><span class="chip">亚他那修信经</span><span class="chip">比利时信条 37条</span><span class="chip">海德堡要理问答 129问</span><span class="chip">多特信经 4项</span></div></section>''']
+    parts.append(h2('图标记忆地图：信经与三项联合信条','🗺️','icmap'))
+    parts.append(icmap.creeds_map())
     parts.append(h2('普世信经','🕊️','creeds'))
     parts.append(f'<div class="card rv">{C["creeds_intro"]}</div>')
     parts.append('<div class="filters"><button class="btn" id="creedHide">🙈 遮盖/显示信经正文（背诵）</button></div>')
