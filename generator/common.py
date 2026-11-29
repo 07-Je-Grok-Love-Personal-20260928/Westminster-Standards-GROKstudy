@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v3.3'; DATE='2026-11-14'
+VERSION='v3.4'; DATE='2026-11-29'
 SITE_TITLE='威斯敏斯特标准 · 深度学习站'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('atlas.html','🧭','地图集'),('wcf.html','📘','信仰告白'),('wlc.html','📗','大要理问答'),('wsc.html','📙','小要理问答'),('compare.html','⚖️','深度对比'),('recite.html','🎙️','背诵版'),('memory.html','🧠','记忆训练'),('creeds.html','📜','信经与联合信条'),('sources.html','🔗','来源')]
 CATS={'rev':('启示论','📖'),'god':('神论','✨'),'man':('人论·罪','💔'),'cov':('圣约','🤝'),'chr':('基督论','✝️'),'sal':('救恩论','🌱'),'law':('律法·伦理·敬拜','📜'),'chu':('教会·圣礼','⛪'),'end':('末世论','🌅')}
-PALETTES=[('aurora','晨曦','#4f46e5','#9333ea','#f59e0b'),('jade','翡翠','#059669','#0d9488','#84cc16'),('crimson','绛红金','#b91c1c','#9a3412','#ca8a04'),('ocean','深海','#0369a1','#4338ca','#06b6d4'),('sunset','暮光','#e11d48','#f97316','#a855f7'),('parchment','史卷','#8a5a2b','#9f1239','#0f766e'),('ink','水墨','#334155','#b91c1c','#a16207'),('sakura','樱粉','#be185d','#7e22ce','#f472b6'),('royal','皇家','#1e3a8a','#a16207','#eab308'),('nord','北境','#4c6a92','#2e6f6f','#d08770')]
+PALETTES=[('aurora','晨曦','#4f46e5','#9333ea','#f59e0b'),('jade','翡翠','#059669','#0d9488','#84cc16'),('crimson','绛红金','#b91c1c','#9a3412','#ca8a04'),('ocean','深海','#0369a1','#4338ca','#06b6d4'),('sunset','暮光','#e11d48','#f97316','#a855f7'),('parchment','史卷','#8a5a2b','#9f1239','#0f766e'),('ink','水墨','#334155','#b91c1c','#a16207'),('sakura','樱粉','#be185d','#7e22ce','#f472b6'),('royal','皇家','#1e3a8a','#a16207','#eab308'),('nord','北境','#4c6a92','#2e6f6f','#d08770'),('prism','炫彩','#7c3aed','#db2777','#0891b2'),('meadow','春野','#15803d','#0369a1','#ea580c')]
 # light / dark page base used by the picker previews
-PBASE={'aurora':('#f6f6fb','#0b0f1a'),'jade':('#f6f6fb','#0b0f1a'),'crimson':('#fbf7ef','#0b0f1a'),'ocean':('#f6f6fb','#0b0f1a'),'sunset':('#f6f6fb','#0b0f1a'),'parchment':('#f8f3e8','#16120d'),'ink':('#f7f6f1','#111214'),'sakura':('#fdf4f7','#1a0f16'),'royal':('#f5f6fb','#0a1024'),'nord':('#eceff4','#2e3440')}
+PBASE={'prism':('#faf7ff','#0d0b1a'),'meadow':('#f5faf4','#08130d'),'aurora':('#f6f6fb','#0b0f1a'),'jade':('#f6f6fb','#0b0f1a'),'crimson':('#fbf7ef','#0b0f1a'),'ocean':('#f6f6fb','#0b0f1a'),'sunset':('#f6f6fb','#0b0f1a'),'parchment':('#f8f3e8','#16120d'),'ink':('#f7f6f1','#111214'),'sakura':('#fdf4f7','#1a0f16'),'royal':('#f5f6fb','#0a1024'),'nord':('#eceff4','#2e3440')}
 esc=lambda s: html.escape(str(s),quote=True)
 def fmt(t):
     t=esc(t)

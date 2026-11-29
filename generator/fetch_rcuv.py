@@ -13,7 +13,7 @@ def collect():
     # commentary/creed pages weigh more than the long proof-text lists
     W={'index':6,'compare':6,'memory':6,'history':6,'atlas':6,'creeds':2,'wsc':3,'wcf':2,'wlc':1,'recite':0}
     for f in glob.glob(os.path.join(os.path.dirname(__file__),'..','docs','*.html')):
-        pg=os.path.basename(f)[:-5]; s=open(f,encoding='utf-8').read(); s=s[s.find('<body'):]
+        pg=os.path.basename(f)[:-5]; s=open(f,encoding='utf-8').read(); s=s[s.find('<body'):]; s=re.sub(r'<span class="vr"[^>]*>(.*?)</span>',r'\1',s)
         def on(code,cvn):
             try: v=bible.verses_of(code,cvn,verses.vcount)
             except Exception: return None
@@ -56,7 +56,9 @@ if __name__=='__main__':
     have=json.load(open(verses.RCUVC)) if os.path.exists(verses.RCUVC) else {}
     need=[v for v in sel if v not in have]
     got=fetch(need) if need else {}
-    have.update(got); have={k:v for k,v in have.items() if k in sel}
+    have.update(got)
+    if len(sel)<500: raise SystemExit('selection suspiciously small (%d) — not pruning cache'%len(sel))
+    have={k:v for k,v in have.items() if k in sel}
     miss=[v for v in sel if v not in have]
     print('fetched',len(got),'missing',len(miss),miss[:20])
     json.dump(dict(sorted(have.items())),open(verses.RCUVC,'w',encoding='utf-8'),ensure_ascii=False,indent=0)

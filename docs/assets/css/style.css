@@ -10,6 +10,10 @@
   --ok:#16a34a; --bad:#dc2626;
 }
 html[data-palette=jade]{--a1:#059669;--a2:#0d9488;--a3:#84cc16}
+html[data-palette=prism]{--a1:#7c3aed;--a2:#db2777;--a3:#0891b2;--base:#faf7ff;--base2:#f6eefc}
+html[data-palette=prism][data-theme=dark]{--a1:#a78bfa;--a2:#f472b6;--a3:#22d3ee;--base:#0d0b1a;--base2:#161129}
+html[data-palette=meadow]{--a1:#15803d;--a2:#0369a1;--a3:#ea580c;--base:#f5faf4;--base2:#eaf4ea;--inkc:#14231a}
+html[data-palette=meadow][data-theme=dark]{--a1:#4ade80;--a2:#38bdf8;--a3:#fb923c;--base:#08130d;--base2:#0e1c14;--inkc:#e6f2ea}
 html[data-palette=crimson]{--a1:#b91c1c;--a2:#9a3412;--a3:#ca8a04;--base:#fbf7ef;--base2:#f6eedd}
 html[data-palette=ocean]{--a1:#0369a1;--a2:#4338ca;--a3:#06b6d4}
 html[data-palette=sunset]{--a1:#e11d48;--a2:#ea580c;--a3:#a855f7}
