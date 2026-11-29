@@ -341,7 +341,7 @@ def build_memory():
     b.append('<p class="muted">在<a href="recite.html">背诵版</a>或问答页点击「☆ 标记」，进度自动保存在本机。</p>')
     b.append(callout('mem-pt','🖍️ 用标注系统帮助记忆','先只读 <mark>荧光底</mark> 的金句；第二遍加上 <span class="c-term">彩色术语</span>；第三遍留意 <span class="u-err">波浪线难点</span> 与 <span class="u-cmp">虚线对比</span>；最后用 <span class="u-bib">实线经文</span> 复述证据。',raw=True))
     b.append(h2('五个数字记住全局','🔢','numbers'))
-    b.append('<div class="stats">'+''.join(f'<div class="stat rv"><div class="v">{v}</div><div class="k">{k}</div></div>' for v,k in [('1643','开会·立约'),('1646','信条完成'),('1647','两部要理问答呈交'),('1648','苏格兰批准要理问答'),('33·196·107','章·问·问')])+'</div>')
+    b.append('<div class="stats">'+''.join(f'<div class="stat rv"><div class="v{" long" if len(str(v))>5 else ""}">{v}</div><div class="k">{k}</div></div>' for v,k in [('1643','开会·立约'),('1646','信条完成'),('1647','两部要理问答呈交'),('1648','苏格兰批准要理问答'),('33·196·107','章·问·问')])+'</div>')
     b.append(callout('mem-pt','🎵 年代口诀','<b>「四三开会立盟约，四六信条交国会，四七要理双出炉，四八苏格兰全通过。」</b>'))
     b.append(part('记忆：口诀与记忆宫殿','🏛️','p-mem'))
     b.append(h2('信仰告白33章口诀','📘','wcf33'))

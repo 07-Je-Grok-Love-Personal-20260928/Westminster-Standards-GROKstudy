@@ -376,13 +376,14 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
     pop.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.vp-x'))close(true)});
     document.body.appendChild(pop);return pop}
   function place(t){const m=matchMedia('(max-width:600px)').matches;pop.classList.toggle('sheet',m);
-    if(m){pop.style.left=pop.style.top='';return}
+    if(m){pop.style.left=pop.style.top=pop.style.maxHeight='';return}
     const r=t.getClientRects()[0]||t.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight,w=Math.min(440,vw-24);
     pop.style.width=w+'px';const h=pop.offsetHeight;
     let x=Math.max(12,Math.min(r.left+r.width/2-w/2,vw-w-12));
     const below=vh-r.bottom,above=r.top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h'))||56);
-    let y=(below>=h+12||below>=above)?r.bottom+8:r.top-h-8;
-    pop.classList.toggle('up',y<r.top);
+    const dn=below>=h+12||below>=above,room=Math.max(140,(dn?below:above)-16);pop.style.maxHeight=room+'px';const hh=Math.min(h,room);
+    let y=dn?r.bottom+8:r.top-hh-8;
+    pop.classList.toggle('up',!dn);
     pop.style.left=(x+scrollX)+'px';pop.style.top=(Math.max(8,y)+scrollY)+'px';
     pop.style.setProperty('--ax',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px')}
   function get(k){const j=cache[k.split('.')[0]],e=j&&j.refs[k];if(!e)return null;const D=e[1]?j.R:j.C;return{t:e[0],r:e[1],v:e[2].map(n=>[n,D[n.replace(':','.')]||''])}}
