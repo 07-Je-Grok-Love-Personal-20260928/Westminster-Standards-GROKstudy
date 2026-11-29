@@ -107,6 +107,7 @@ MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
 def page(fn,title,body,head='',js='',desc=''):
     from toc import outline
     body,tocdata=outline(fn,body)
+    import verses; body=verses.link(fn,body)
     nav=''.join(f'<a href="{p}" class="{"on" if p==fn else ""}"><span class="ni">{i}</span>{t}</a>' for p,i,t in PAGES)
     sw=''.join(f'<button class="sw" data-pal="{k}" title="{n}" aria-label="配色：{n}" style="--s1:{a};--s2:{b};--s3:{c};--l:{PBASE[k][0]};--d:{PBASE[k][1]}"><span class="pv" aria-hidden="true"><i class="pv-l"><em></em><u></u><u></u></i><i class="pv-d"><em></em><u></u><u></u></i></span><span class="nm">{n}</span></button>' for k,n,a,b,c in PALETTES)
     from content_v2 import LEGEND, CALLOUTS
