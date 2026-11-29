@@ -413,7 +413,7 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
 (function(){
   const K=['h','n','e','s','f','c','k','dk','kp','kt'],E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   if(!NM())root.classList.add('mmjs');
-  const data=m=>{if(m._d)return m._d;const d=JSON.parse(m.querySelector('.mm-d').textContent);d.items=d.it.map(r=>{const o={};K.forEach((k,i)=>o[k]=r[i]===undefined?'':r[i]);o.c=d.c[o.c];if(o.dk)o.dk=d.dp+o.n;o.k=o.k||o.s;o.f=o.f||o.s;return o});return m._d=d};
+  const data=m=>{if(m._d)return m._d;const d=JSON.parse(m.querySelector('.mm-d').textContent);d.items=d.it.map(r=>{const o={};K.forEach((k,i)=>o[k]=r[i]===undefined?'':r[i]);o.c=d.c[o.c];if(o.dk===1)o.dk=d.dp+o.n;o.k=o.k||o.s;o.f=o.f||o.s;return o});return m._d=d};
   const ix=(i,n)=>n<=40?i:Math.floor(i*36/n);
   function tile(it,i,n,kind,c){const st=`--c:${c||it.c};--i:${ix(i,n)}`;
     if(kind==='kw')return `<a class="mm-kw" href="${E(it.h)}" style="${st}"><b>${E(it.n)}</b><span>${E(it.k)}</span></a>`;

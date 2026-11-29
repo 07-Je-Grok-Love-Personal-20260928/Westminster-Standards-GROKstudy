@@ -708,3 +708,8 @@ table.xref td:first-child{white-space:nowrap}table.xref td{vertical-align:top}ta
 .no-motion .mm *{animation:none!important;transition:none!important}.no-motion .mm-p :is(.mt,.mm-kw,.mm-gd,.mm-band){opacity:1!important}
 @media (prefers-reduced-motion:reduce){.mm *{animation:none!important;transition:none!important}.mm-p :is(.mt,.mm-kw,.mm-gd,.mm-band){opacity:1!important}}
 @media print{.mm-tabs{display:none}.mm-p{max-height:none;overflow:visible}}
+.mm-fit .mt{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:3px;row-gap:1px;align-content:start}
+.mm-fit .mt small{grid-column:1/-1}
+.mm-fit .mt:not([data-e])::before{display:none}
+.mm-fit .mt:not([data-e]) b{grid-column:1/-1}
+.mm-fit.mm-col .mt{display:flex}

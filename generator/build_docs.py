@@ -181,6 +181,7 @@ def build_recite():
     body=f'''<section class="hero"><div class="shine"></div><div class="floaty">🎙️</div><h1> 干净阅读版 · 背诵模式</h1>
 <p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、隐藏证明经文、标记已背进度（保存在本机浏览器）。</p>
 <div class="chips"><span class="chip">信条已背 <b data-count="wcf-">0</b></span><span class="chip">大要理已背 <b data-count="wlc-">0</b>/196</span><span class="chip">小要理已背 <b data-count="wsc-">0</b>/107</span></div></section>
+{h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
 <div class="recite-bar" id="rbar">
  <select id="rDoc"><option value="wsc">📙 小要理问答（107）</option><option value="wlc">📗 大要理问答（196）</option><option value="wcf">📘 信仰告白（33章）</option></select>
  <select id="rMode"><option value="read">📖 阅读</option><option value="hide">🙈 遮盖答案</option><option value="cloze">✍️ 首字提示</option></select>
@@ -200,6 +201,7 @@ window.__pageInit=function(){
  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
  const doc=$('#rDoc'),mode=$('#rMode'),size=$('#rSize');
  const LSg=(k,d)=>{try{return JSON.parse(localStorage.getItem('wsg_'+k))??d}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem('wsg_'+k,JSON.stringify(v))}catch(e){}};
+ document.addEventListener('click',e=>{const a=e.target.closest('.mm a[href^="#r-"]');if(!a)return;const m=a.getAttribute('href').match(/^#r-(wsc|wlc|wcf)/);if(m&&doc.value!==m[1]){doc.value=m[1];apply()}},true);
  const h=location.hash.match(/^#(?:r-)?(wsc|wlc|wcf)/); doc.value=h?h[1]:LSg('rdoc','wsc'); mode.value=LSg('rmode','read'); size.value=LSg('rsize',18);
  function cloze(el){ if(el.dataset.cz)return; el.dataset.orig=el.innerHTML; const t=el.textContent.replace(/\\d+(?=[，。；、：！？」”）]|$)/g,'');
    el.dataset.cz=t.replace(/[&<>]/g,'').replace(/([\\u4e00-\\u9fff])([\\u4e00-\\u9fff]+)/g,(m,a,b)=>a+'<span class="cl">'+b+'</span>'); }
@@ -224,6 +226,8 @@ def build_creeds():
     parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/heidelberg1563.webp)"><div class="shine"></div><div class="floaty">📜</div><h1> 三大普世信经 · 三项联合信条（原文）</h1>
 <p>欧陆改革宗以这三大普世信经与三项联合信条为教义准则，本站以它们作为解读西敏标准的「对照坐标」。</p><p data-srcnote>本页全部原文<b>逐字取自</b> <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（中国改革宗教会），未作任何改动；仅为阅读排版而调整格式（段落、加粗标题、脚注经文排在条文之后）。</p>
 <div class="chips"><span class="chip">使徒信经</span><span class="chip">尼西亚信经</span><span class="chip">亚他那修信经</span><span class="chip">比利时信条 37条</span><span class="chip">海德堡要理问答 129问</span><span class="chip">多特信经 4项</span></div></section>''']
+    parts.append(h2('图标记忆地图：信经与三项联合信条','🗺️','icmap'))
+    parts.append(icmap.creeds_map())
     parts.append(h2('普世信经','🕊️','creeds'))
     parts.append(f'<div class="card rv">{C["creeds_intro"]}</div>')
     parts.append('<div class="filters"><button class="btn" id="creedHide">🙈 遮盖/显示信经正文（背诵）</button></div>')

@@ -2,6 +2,7 @@
 import json, sys, re
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
+import icmap
 from content_more import TIMELINE, TL_CATS, MAP
 from content_atlas import MAPS, OVERVIEW, CONFESSIONS
 from atlas import mapblock, confession_chart
@@ -60,6 +61,8 @@ def build_index():
     strip=lambda t:_re.sub(r'⟦\d+⟧','',t)
     nw=sum(len(strip(x['text'])) for c in D['wcf'] for x in c['secs']); nl=sum(len(strip(u['ques']+u['ans'])) for u in D['wlc']); ns=sum(len(strip(u['ques']+u['ans'])) for u in D['wsc'])
     b.append(part('入门：这是什么，怎样用','🚀','p-start','各页导航 · 标注系统 · 主题'))
+    b.append(h2('图标记忆地图：全站一屏','🗺️','icmap'))
+    b.append(icmap.index_map(PAGES))
     b.append(h2('从这里开始','🚀','start'))
     cards=[('wcf.html','📘','信仰告白 · 逐章精解','原文 + 核心要义 + 圣经神学 + 圣约神学 + 欧陆对照 + 难点 + 应用 + 记忆钩子'),
            ('wlc.html','📗','大要理问答 · 196问','15个主题板块，牧者与成熟信徒的「讲道手册」'),
@@ -199,6 +202,8 @@ def build_history():
     b=[]
     b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">🗺️</div><h1> 历史 · 地理 · 文化</h1>
 <p>时间线、故事线、互动地图、人物与派别、文化区域——还原1640年代伦敦西敏寺里那场长达五年半的神学会议的<b>真实背景</b>与<b>真实情境</b>。</p></section>''')
+    b.append(h2('图标记忆地图：37 个事件','🗺️','icmap'))
+    b.append(icmap.history_map())
     b.append(h2('时间线（可筛选）','⏳','timeline'))
     b.append('<div class="filters" data-for="#tl">'+''.join(f'<button data-k="{k}" class="{"on" if k=="all" else ""}">{v}</button>' for k,v in TL_CATS)+'</div>')
     b.append('<div class="tl" id="tl">'+''.join(f'<div class="ev{" big" if big else ""}" id="tl{i}" data-cat="{cat}" style="--dot:{col}"><span class="y">{y}</span>{t}</div>' for i,(y,t,cat,col,big) in enumerate(TIMELINE,1))+'</div>')
@@ -239,6 +244,8 @@ def build_atlas():
     b.append('<nav class="mapnav rv" aria-label="地图目录">'+''.join(f'<a href="#map-{m["id"]}"><span>{m["icon"]}</span>{esc(m["title"].split("：")[0].split("（")[0])}</a>' for m in MAPS)+'</nav>')
     b.append('<details class="tilecheck rv"><summary>🛰️ 地图打不开？点这里给 14 个地图源「体检」</summary><p class="muted small">在你当前的网络下逐一测试每个地图源（各下载一张约 10 KB 的小图），显示是否可用与响应时间。实景地图的「⚡自动」模式也是这样挑选最快的一家。</p><button type="button" class="btn tc-run">▶ 开始测速</button><div class="tc-out" aria-live="polite"></div></details>')
     b.append(part('总览：一百年的告白浪潮','📊','p-wave'))
+    b.append(h2('图标记忆地图：八幅地图一屏看全','🗺️','icmap'))
+    b.append(icmap.atlas_map())
     b.append(h2('信条年代图：一百多年里的告白浪潮','📊','confchart'))
     b.append('<p>把宗教改革时期的主要信条放在同一条时间轴上，就能看见西敏标准的位置：它是这场告白运动<mark>最晚、也最系统</mark>的成果之一，吸收了此前欧陆与不列颠一百多年的神学积累。</p>')
     b.append(confession_chart())
@@ -254,11 +261,14 @@ def build_atlas():
              +callout('warn-pt','🚫 常见误解','西敏会议<span class="u-err">不是</span>教会会议，而是<b>国会召集的咨询机构</b>；西敏标准在英格兰只短暂生效，真正长久采用它的是苏格兰与后来的各地长老会。',raw=True)+'</div>')
     open(OUT+'atlas.html','w').write(page('atlas.html','历史地图集 · 宗教改革到全球传播','\n'.join(b),desc='宗教改革在欧洲的传播、1640年代不列颠、伦敦西敏寺与耶路撒冷厅、西敏标准的全球传播、欧陆改革宗与长老会的地理分布：手绘示意图 + 实景地图 + 时间线 + 文化区域。'))
 # ===================== COMPARE =====================
+MX=[('圣经','1','2–5','2–3','2–7','—（参21、22）','—'),('神与三一','2','6–11','4–6','1, 8–11','25','—'),('预定','3','12–14','7–8','16','54','第一项'),('创造与护理','4–5','15–19','9–11','12–13','26–28','—'),('堕落与原罪','6','21–29','13–19','14–15','3–11','第三、四项'),('圣约','7','20, 30–35','12, 20','17（应许）','74（洗礼与约）','—'),('中保基督','8','36–56','21–28','18–21, 26','12–19, 29–52','第二项'),('自由意志','9','25, 149','—','14','8','第三、四项'),('有效呼召','10','67–68','31','—','54, 65','第三、四项'),('称义','11','70–73','33','22–23','59–64','第二项'),('成圣与善行','13, 16','75, 77–78','35','24','86–91','—'),('坚忍与确据','17–18','79–81','36','—','1, 53–54','第五项'),('律法与十诫','19','91–152','39–84','25','92–115','—'),('敬拜与安息日','21','108–121','45–62','—','96–98, 103','—'),('教会','25–26','61–65','—','27–29','54–55','—'),('圣礼','27–29','161–177','91–97','33–35','65–82','—'),('教会惩戒与治理','30–31','—','—','30–32','83–85','—'),('政府官员','23','—','—','36','—','—'),('末后之事','32–33','82–90','37–38','37','52, 57–58','—')]
 def build_compare():
     b=[]
     b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/dort.webp)"><div class="shine"></div><div class="floaty">⚖️</div><h1> 深度对比</h1>
 <p>三份西敏文件之间的异同；为什么需要三份而不是一份；它们各自要解决什么问题；以及西敏标准与欧陆<b>三项联合信条</b>、<b>三大普世信经</b>的系统对照。</p></section>''')
     b.append(part('三份文件之间：分工与对照','📊','p-three','总览 · 为何三份 · 逐字对照 · 位置矩阵'))
+    b.append(h2('图标记忆地图：深度对比','🗺️','icmap'))
+    b.append(icmap.compare_map(MX))
     b.append(h2('三份西敏文件总览','📊','three'))
     rows=[('体裁','系统性信条（章·节）','详尽的问答','精炼的问答'),
           ('完成/呈交','1646年12月；1647年附经文','1647年10月；1648年附经文','1647年11月；1648年附经文'),
@@ -297,8 +307,8 @@ def build_compare():
   W -. 同一体系 .- L
   L -. 同一体系 .- S''')+'</div>')
     b.append(h2('同一教义在三份文件中的位置','🧭','matrix'))
-    mx=[('圣经','1','2–5','2–3','2–7','—（参21、22）','—'),('神与三一','2','6–11','4–6','1, 8–11','25','—'),('预定','3','12–14','7–8','16','54','第一项'),('创造与护理','4–5','15–19','9–11','12–13','26–28','—'),('堕落与原罪','6','21–29','13–19','14–15','3–11','第三、四项'),('圣约','7','20, 30–35','12, 20','17（应许）','74（洗礼与约）','—'),('中保基督','8','36–56','21–28','18–21, 26','12–19, 29–52','第二项'),('自由意志','9','25, 149','—','14','8','第三、四项'),('有效呼召','10','67–68','31','—','54, 65','第三、四项'),('称义','11','70–73','33','22–23','59–64','第二项'),('成圣与善行','13, 16','75, 77–78','35','24','86–91','—'),('坚忍与确据','17–18','79–81','36','—','1, 53–54','第五项'),('律法与十诫','19','91–152','39–84','25','92–115','—'),('敬拜与安息日','21','108–121','45–62','—','96–98, 103','—'),('教会','25–26','61–65','—','27–29','54–55','—'),('圣礼','27–29','161–177','91–97','33–35','65–82','—'),('教会惩戒与治理','30–31','—','—','30–32','83–85','—'),('政府官员','23','—','—','36','—','—'),('末后之事','32–33','82–90','37–38','37','52, 57–58','—')]
-    b.append('<div class="tbl rv"><table><thead><tr><th>教义</th><th>📘 WCF 章</th><th>📗 WLC 问</th><th>📙 WSC 问</th><th>📕 BC 条</th><th>📗 HC 问</th><th>📙 CD</th></tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{"<b>"+x+"</b>" if i==0 else x}</td>' for i,x in enumerate(r))+'</tr>' for r in mx)+'</tbody></table></div>')
+    mx=MX
+    b.append('<div class="tbl rv"><table><thead><tr><th>教义</th><th>📘 WCF 章</th><th>📗 WLC 问</th><th>📙 WSC 问</th><th>📕 BC 条</th><th>📗 HC 问</th><th>📙 CD</th></tr></thead><tbody>'+''.join(f'<tr id="mx{k}">'+''.join(f'<td>{"<b>"+x+"</b>" if i==0 else x}</td>' for i,x in enumerate(r))+'</tr>' for k,r in enumerate(mx,1))+'</tbody></table></div>')
     b.append('<p class="muted">对应关系为学习用的参考索引（并非逐字对应）。BC=比利时信条，HC=海德堡要理问答，CD=多特信经。</p>')
     b.append(part('与其他信条：欧陆、美国修订与普世信经','🇳🇱','p-other'))
     b.append(h2('西敏标准 vs 三项联合信条','🇳🇱','vs3fu'))
@@ -336,6 +346,8 @@ def build_memory():
     b=[]
     b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/abbey.webp)"><div class="shine"></div><div class="floaty">🧠</div><h1>🧠 记忆训练营</h1><p>口诀 + 记忆宫殿 + 翻转卡片 + 小测验：把「读过」变成“记住”，把“记住”变成“活出”。</p></section>''')
     b.append(part('起步：进度与全局','📈','p-start'))
+    b.append(h2('图标记忆地图：记忆训练','🗺️','icmap'))
+    b.append(icmap.memory_map())
     b.append(h2('我的背诵进度','📈','progress'))
     b.append('<div class="rings">'+''.join(f'<div class="pring rv" data-ring="{p}" data-total="{t}" style="--c:{c}"><svg viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="45"/><circle class="fgc" cx="55" cy="55" r="45" stroke-dasharray="283" stroke-dashoffset="283"/></svg><b>0 / {t}</b><span>{n}</span></div>' for p,t,c,n in [('wsc-',107,'var(--a3)','📙 小要理问答'),('wlc-',196,'var(--a2)','📗 大要理问答'),('wcf-',172,'var(--a1)','📘 信仰告白（节）')])+'</div>')
     b.append('<p class="muted">在<a href="recite.html">背诵版</a>或问答页点击「☆ 标记」，进度自动保存在本机。</p>')
