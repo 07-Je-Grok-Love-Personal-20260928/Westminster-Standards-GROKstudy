@@ -216,7 +216,7 @@ def atlas_map():
     modes=[('fit','一屏地点',f'{np_}个地点，一个图标一个地点；颜色=所在地图',dict(k='mini',i=list(range(np_)),cls='mm-at')),
            ('maps','八幅地图','8幅互动地图；数字=地点数',dict(k='fit',i=mi)),
            ('bymap','按地图','每幅地图里的地点',dict(k='bands',g=bym,ik='fit')),
-           ('reg','三大区域','欧陆 → 不列颠 → 世界 → 两大家族（本页四个分部）',dict(k='bands',g=reg,arr=1,ik='fit')),
+           ('reg','区域分部','欧陆 → 不列颠 → 世界 → 两大家族（本页四个分部）',dict(k='bands',g=reg,arr=1,ik='fit')),
            ('kw','年代谱','地点按年份排序（取自地图标注）',dict(k='kw',i=chron))]
     return mmap('at',f'图标记忆地图 · 8 幅地图 {np_} 个地点',legend,[('8','幅地图'),(f'{np_}','个地点'),('4','个区域'),(f'{min(_yr(items[i]["k"]) for i in range(np_))}–{max(_yr(items[i]["k"]) for i in range(np_) if _yr(items[i]["k"])<9999)}','年')],items,modes,
                 note='地点名、年份与图标取自各幅地图自己的标注；点按跳到该地图。')
