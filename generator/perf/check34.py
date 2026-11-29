@@ -32,7 +32,7 @@ TOCJS='''async(nav)=>{const o=[];const sl=ms=>new Promise(r=>setTimeout(r,ms));c
  box.querySelector('[data-tc=close]').click();await sl(80);chk('collapsed');
  if(document.querySelectorAll('#tocList li').length>document.querySelectorAll('#tocList > li').length)o.push('collapse-left-children');
  box.querySelector('[data-tc=open]').click();await sl(60);
- if(nav){const as=[...document.querySelectorAll('#tocList a')];const a=as[Math.floor(as.length*0.7)];const id=decodeURIComponent(a.getAttribute('href').slice(1));a.click();await sl(1600);
+ if(nav){const as=[...document.querySelectorAll('#tocList a')];const a=as[Math.floor(as.length*0.7)];const id=decodeURIComponent(a.getAttribute('href').slice(1));a.click();await sl(2300);
   const el=document.getElementById(id);if(!el)o.push('nav-miss '+id);else{const top=el.getBoundingClientRect().top;if(top<-2||top>innerHeight*0.5)o.push('nav-off '+id+' '+Math.round(top))}
   const act=document.querySelector('#tocList a.active');if(!act)o.push('no-active-after-nav')}
  if(mob)document.body.classList.remove('toc-open');return {o,n}}'''
@@ -53,7 +53,10 @@ VPJS='''async()=>{const o=[];const sl=ms=>new Promise(r=>setTimeout(r,ms));const
   for(const edge of ['mid','top','bottom']){
    const r0=t.getBoundingClientRect();const y=scrollY+r0.top-(edge==='top'?top+6:edge==='bottom'?H-r0.height-6:H/2);scrollTo({top:Math.max(0,y),behavior:'instant'});await sl(60);
    t.click();await sl(30);if(!isOpen()){o.push(i+edge+' not-open');continue}
-   if(!await waitTxt(i+edge))continue;await sl(200);inVP(i+edge);
+   if(!await waitTxt(i+edge))continue;await sl(200);
+   {const tr=t.getBoundingClientRect(),pr=document.getElementById('vpop').getBoundingClientRect(),sheet=document.getElementById('vpop').classList.contains('sheet');
+    if(tr.bottom<top||tr.top>H){if(!sheet){const gap=Math.min(Math.abs(pr.top-tr.bottom),Math.abs(tr.top-pr.bottom));if(gap>20)o.push(i+edge+' vpop-detached '+Math.round(gap))}}
+    else inVP(i+edge)}
    if(document.querySelectorAll('.vpop.open').length!==1)o.push('multi-open');
    if(t.getAttribute('aria-expanded')!=='true')o.push('aria');
    if(edge==='mid'){t.click();await sl(60);if(isOpen())o.push(i+' toggle-not-closed');

@@ -385,7 +385,9 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
     let y=dn?r.bottom+8:r.top-hh-8;
     pop.classList.toggle('up',!dn);
     pop.style.left=(x+scrollX)+'px';pop.style.top=(Math.max(8,y)+scrollY)+'px';
-    pop.style.setProperty('--ax',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px')}
+    pop.style.setProperty('--ax',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px');anc=r.top+scrollY}
+  /* keep anchored if content above the trigger changes height while open (lazy hydration, images): rAF-throttled, only while open */
+  let anc=0,raf=0;const onScr=()=>{if(raf||!cur)return;raf=requestAnimationFrame(()=>{raf=0;if(!cur||pop.classList.contains('sheet'))return;const r=cur.getBoundingClientRect();if(Math.abs(r.top+scrollY-anc)>1)place(cur)})};
   function get(k){const j=cache[k.split('.')[0]],e=j&&j.refs[k];if(!e)return null;const D=e[1]?j.R:j.C;return{t:e[0],r:e[1],v:e[2].map(n=>[n,D[n.replace(':','.')]||''])}}
   function fill(k,t){const d=get(k);const T=pop.querySelector('#vpopT'),B=pop.querySelector('.vp-bd'),F=pop.querySelector('.vp-ft'),R=pop.querySelector('.vp-tr');
     if(!d){T.textContent=t.textContent;R.textContent='';B.innerHTML='<p class="vp-msg">'+(cache[k.split('.')[0]]?'未找到这段经文。':'经文加载中…')+'</p>';F.textContent='';return}
@@ -394,9 +396,9 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
     const [c,ch,v]=k.split(/[.,-]/);
     F.innerHTML=(d.r?'经文引自《和合本修订版》，香港圣经公会出版，蒙允准使用。':'和合本 1919 年译文（公有领域）。本站和合本修订版引文已用至版权方免申请上限，此处以和合本显示。')+' <a href="https://www.bible.com/bible/140/'+c+'.'+ch+'.'+v+'.RCUVSS" target="_blank" rel="noopener">上下文 ↗</a>'}
   function open(t){if(!pop)mk();if(cur)cur.setAttribute('aria-expanded','false');cur=t;t.setAttribute('aria-expanded','true');t.setAttribute('aria-controls','vpop');
-    const k=t.dataset.v;fill(k,t);pop.classList.add('open');place(t);
+    const k=t.dataset.v;fill(k,t);pop.classList.add('open');place(t);addEventListener('scroll',onScr,{passive:true});
     const bk=k.split('.')[0];if(!cache[bk])load(bk).then(()=>{if(cur===t){fill(k,t);place(t)}}).catch(()=>{if(cur===t){pop.querySelector('.vp-bd').innerHTML='<p class="vp-msg">经文加载失败，请检查网络后再点一次。</p>'}})}
-  function close(focus){if(!pop||!cur)return;pop.classList.remove('open');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true});cur=null}
+  function close(focus){if(!pop||!cur)return;removeEventListener('scroll',onScr);pop.classList.remove('open');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true});cur=null}
   document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.vr');if(t)load(t.dataset.v.split('.')[0]).catch(()=>{})},{passive:true});
   document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.vr');
     if(t){if(root.classList.contains('cloze')&&t.closest('mark,.u-key'))return;e.preventDefault();if(cur===t)close();else open(t);return}
