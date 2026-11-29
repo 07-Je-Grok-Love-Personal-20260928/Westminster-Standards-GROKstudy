@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v3.3'; DATE='2026-11-14'
+VERSION='v3.4'; DATE='2026-11-29'
 SITE_TITLE='威斯敏斯特标准 · 深度学习站'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('atlas.html','🧭','地图集'),('wcf.html','📘','信仰告白'),('wlc.html','📗','大要理问答'),('wsc.html','📙','小要理问答'),('compare.html','⚖️','深度对比'),('recite.html','🎙️','背诵版'),('memory.html','🧠','记忆训练'),('creeds.html','📜','信经与联合信条'),('sources.html','🔗','来源')]
 CATS={'rev':('启示论','📖'),'god':('神论','✨'),'man':('人论·罪','💔'),'cov':('圣约','🤝'),'chr':('基督论','✝️'),'sal':('救恩论','🌱'),'law':('律法·伦理·敬拜','📜'),'chu':('教会·圣礼','⛪'),'end':('末世论','🌅')}
-PALETTES=[('aurora','晨曦','#4f46e5','#9333ea','#f59e0b'),('jade','翡翠','#059669','#0d9488','#84cc16'),('crimson','绛红金','#b91c1c','#9a3412','#ca8a04'),('ocean','深海','#0369a1','#4338ca','#06b6d4'),('sunset','暮光','#e11d48','#f97316','#a855f7'),('parchment','史卷','#8a5a2b','#9f1239','#0f766e'),('ink','水墨','#334155','#b91c1c','#a16207'),('sakura','樱粉','#be185d','#7e22ce','#f472b6'),('royal','皇家','#1e3a8a','#a16207','#eab308'),('nord','北境','#4c6a92','#2e6f6f','#d08770')]
+PALETTES=[('aurora','晨曦','#4f46e5','#9333ea','#f59e0b'),('jade','翡翠','#059669','#0d9488','#84cc16'),('crimson','绛红金','#b91c1c','#9a3412','#ca8a04'),('ocean','深海','#0369a1','#4338ca','#06b6d4'),('sunset','暮光','#e11d48','#f97316','#a855f7'),('parchment','史卷','#8a5a2b','#9f1239','#0f766e'),('ink','水墨','#334155','#b91c1c','#a16207'),('sakura','樱粉','#be185d','#7e22ce','#f472b6'),('royal','皇家','#1e3a8a','#a16207','#eab308'),('nord','北境','#4c6a92','#2e6f6f','#d08770'),('prism','炫彩','#7c3aed','#db2777','#0891b2'),('meadow','春野','#15803d','#0369a1','#ea580c')]
 # light / dark page base used by the picker previews
-PBASE={'aurora':('#f6f6fb','#0b0f1a'),'jade':('#f6f6fb','#0b0f1a'),'crimson':('#fbf7ef','#0b0f1a'),'ocean':('#f6f6fb','#0b0f1a'),'sunset':('#f6f6fb','#0b0f1a'),'parchment':('#f8f3e8','#16120d'),'ink':('#f7f6f1','#111214'),'sakura':('#fdf4f7','#1a0f16'),'royal':('#f5f6fb','#0a1024'),'nord':('#eceff4','#2e3440')}
+PBASE={'prism':('#faf7ff','#0d0b1a'),'meadow':('#f5faf4','#08130d'),'aurora':('#f6f6fb','#0b0f1a'),'jade':('#f6f6fb','#0b0f1a'),'crimson':('#fbf7ef','#0b0f1a'),'ocean':('#f6f6fb','#0b0f1a'),'sunset':('#f6f6fb','#0b0f1a'),'parchment':('#f8f3e8','#16120d'),'ink':('#f7f6f1','#111214'),'sakura':('#fdf4f7','#1a0f16'),'royal':('#f5f6fb','#0a1024'),'nord':('#eceff4','#2e3440')}
 esc=lambda s: html.escape(str(s),quote=True)
 def fmt(t):
     t=esc(t)
@@ -104,8 +104,31 @@ def mk(s, cmp=False, app=False):
     return _post(''.join(out),app)
 BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');}catch(e){}})();</script>'''
 MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
+BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文中的经文出处（如“罗8:28-30”）即可查看经文。弹窗标注所用译本：'
+  '标「和合本修订版」的经文引自《和合本修订版》（和合本2010），© 2006, 2010, 2017 香港圣经公会，蒙允准使用'
+  '（文字据 BibleGateway RCU17SS 版本取得；全站只收录约一千节，在香港圣经公会「引用不超过 1000 节、不含完整书卷、少于作品一半，无须预先申请」的范围内）；'
+  '其余经文标「和合本（1919）」，为 1919 年官话和合本译文（公有领域），文字取自 <a href="https://github.com/Ezra-Zhao/bible-cuv-dataset" target="_blank" rel="noopener">bible-cuv-dataset</a>（CC BY 4.0）。'
+  '「上下文 ↗」链接到 YouVersion 上的和合本修订版全文。只有整章引用（如“创3”）不弹窗。')
+def srcnotes(fn,body):
+    """v3.4: pull every source / conversion / licensing note (marked data-srcnote) out of the body
+    and gather them, de-duplicated, in one collapsible 「说明与来源」 section at the very bottom."""
+    notes=[]
+    def grab(m):
+        t=m.group(2).strip()
+        if t not in notes: notes.append(t)
+        return ''
+    body=re.sub(r'<(p|span) data-srcnote>(.*?)</\1>',grab,body,flags=re.S)
+    common=('西敏三份文件中文正文：<a href="https://rtf-usa.com" target="_blank" rel="noopener">RTF-USA</a>《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024 RTF-USA，免费分发）。'
+      '三大普世信经与三项联合信条原文：<a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会《敬拜手册》），逐字照录。'
+      '网页由本站脚本从上述来源转为 HTML（分段、脚注经文与排版为本站整理，文字未改）。')
+    tail=['解读、图表、记忆法、地图与故事线为本站学习整理，仅供学习，不代表任何教会的官方解释；“ ”内为逐字原文，「 」内为术语或概括。','完整来源与致谢、版本记录见 <a href="sources.html">来源与致谢</a> 页。']
+    items=notes+[common]+([BIBLE_NOTE] if 'class="vr"' in body else [])+tail
+    li=''.join(f'<li>{x}</li>' for x in items)
+    return body+f'''<section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（{len(items)} 条）</span></summary><ol class="sn-l">{li}</ol></details></section>'''
 def page(fn,title,body,head='',js='',desc=''):
     from toc import outline
+    import verses; body=verses.link(fn,body)
+    body=srcnotes(fn,body)
     body,tocdata=outline(fn,body)
     nav=''.join(f'<a href="{p}" class="{"on" if p==fn else ""}"><span class="ni">{i}</span>{t}</a>' for p,i,t in PAGES)
     sw=''.join(f'<button class="sw" data-pal="{k}" title="{n}" aria-label="配色：{n}" style="--s1:{a};--s2:{b};--s3:{c};--l:{PBASE[k][0]};--d:{PBASE[k][1]}"><span class="pv" aria-hidden="true"><i class="pv-l"><em></em><u></u><u></u></i><i class="pv-d"><em></em><u></u><u></u></i></span><span class="nm">{n}</span></button>' for k,n,a,b,c in PALETTES)
@@ -162,7 +185,6 @@ def page(fn,title,body,head='',js='',desc=''):
 {body}
 <footer class="foot">
   <div><b>西敏标准 · 深度学习站</b>（威斯敏斯特标准-{DATE.replace('-','')}-{VERSION}-GROKstudy）</div>
-  <div>西敏三份文件中文正文：RTF-USA《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024 RTF-USA，免费分发）。三大普世信经与三项联合信条原文：<a href="https://ccifellowship.org" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会《敬拜手册》）。解读、图表、记忆法为本站学习整理，仅供学习，不代表任何教会的官方解释。</div>
   <div class="muted">版本 {VERSION} · 更新于 {DATE}（台北时间） · <a href="sources.html">来源与致谢</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy" target="_blank" rel="noopener">源码</a></div>
 </footer>
   </div></main>

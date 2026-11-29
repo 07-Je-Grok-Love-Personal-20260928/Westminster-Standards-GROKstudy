@@ -364,6 +364,51 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   e.preventDefault();history.pushState(null,'','#'+id);goTo(t,true)});
 if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice(1)));if(t){if('scrollRestoration' in history)history.scrollRestoration='manual';requestAnimationFrame(()=>goTo(t,false))}}
 
+/* ---------- v3.4 scripture popovers: delegated (no per-ref listeners) · per-page lazy JSON · one open at a time ---------- */
+(function(){
+  const VER=(document.querySelector('script[src*="app.js"]')?.src.match(/v=([^&]+)/)||[])[1]||'';
+  const PG=(location.pathname.split('/').pop()||'index.html').replace(/\.html?$/,'')||'index';
+  const cache={},pend={};let pop=null,cur=null;
+  const load=b=>cache[b]?Promise.resolve(cache[b]):(pend[b]||(pend[b]=fetch('assets/verses/'+b+'.json?v='+VER).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>(delete pend[b],cache[b]=j)).catch(e=>{delete pend[b];throw e})));
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function mk(){pop=document.createElement('div');pop.className='vpop';pop.id='vpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.setAttribute('aria-labelledby','vpopT');pop.tabIndex=-1;
+    pop.innerHTML='<div class="vp-hd"><b id="vpopT"></b><span class="vp-tr"></span><button class="vp-x" type="button" aria-label="关闭经文">✕</button></div><div class="vp-bd"></div><div class="vp-ft"></div>';
+    pop.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.vp-x'))close(true)});
+    document.body.appendChild(pop);return pop}
+  function place(t){const m=matchMedia('(max-width:600px)').matches;pop.classList.toggle('sheet',m);
+    if(m){pop.style.left=pop.style.top=pop.style.maxHeight='';return}
+    const r=t.getClientRects()[0]||t.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight,w=Math.min(440,vw-24);
+    pop.style.width=w+'px';const h=pop.offsetHeight;
+    let x=Math.max(12,Math.min(r.left+r.width/2-w/2,vw-w-12));
+    const below=vh-r.bottom,above=r.top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h'))||56);
+    const dn=below>=h+12||below>=above,room=Math.max(140,(dn?below:above)-16);pop.style.maxHeight=room+'px';const hh=Math.min(h,room);
+    let y=dn?r.bottom+8:r.top-hh-8;
+    pop.classList.toggle('up',!dn);
+    pop.style.left=(x+scrollX)+'px';pop.style.top=(Math.max(8,y)+scrollY)+'px';
+    pop.style.setProperty('--ax',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px');anc=r.top+scrollY}
+  /* keep anchored if content above the trigger changes height while open (lazy hydration, images): rAF-throttled, only while open */
+  let anc=0,raf=0;const onScr=()=>{if(raf||!cur)return;raf=requestAnimationFrame(()=>{raf=0;if(!cur||pop.classList.contains('sheet'))return;const r=cur.getBoundingClientRect();if(Math.abs(r.top+scrollY-anc)>1)place(cur)})};
+  function get(k){const j=cache[k.split('.')[0]],e=j&&j.refs[k];if(!e)return null;const D=e[1]?j.R:j.C;return{t:e[0],r:e[1],v:e[2].map(n=>[n,D[n.replace(':','.')]||''])}}
+  function fill(k,t){const d=get(k);const T=pop.querySelector('#vpopT'),B=pop.querySelector('.vp-bd'),F=pop.querySelector('.vp-ft'),R=pop.querySelector('.vp-tr');
+    if(!d){T.textContent=t.textContent;R.textContent='';B.innerHTML='<p class="vp-msg">'+(cache[k.split('.')[0]]?'未找到这段经文。':'经文加载中…')+'</p>';F.textContent='';return}
+    T.textContent=d.t;R.textContent=d.r?'和合本修订版':'和合本（1919）';R.className='vp-tr'+(d.r?'':' cuv');
+    B.innerHTML=d.v.map(([n,x])=>'<p><sup>'+esc(n.split(':')[1])+'</sup>'+esc(x)+'</p>').join('');
+    const [c,ch,v]=k.split(/[.,-]/);
+    F.innerHTML=(d.r?'经文引自《和合本修订版》，香港圣经公会出版，蒙允准使用。':'和合本 1919 年译文（公有领域）。本站和合本修订版引文已用至版权方免申请上限，此处以和合本显示。')+' <a href="https://www.bible.com/bible/140/'+c+'.'+ch+'.'+v+'.RCUVSS" target="_blank" rel="noopener">上下文 ↗</a>'}
+  function open(t){if(!pop)mk();if(cur)cur.setAttribute('aria-expanded','false');cur=t;t.setAttribute('aria-expanded','true');t.setAttribute('aria-controls','vpop');
+    const k=t.dataset.v;fill(k,t);pop.classList.add('open');place(t);addEventListener('scroll',onScr,{passive:true});
+    const bk=k.split('.')[0];if(!cache[bk])load(bk).then(()=>{if(cur===t){fill(k,t);place(t)}}).catch(()=>{if(cur===t){pop.querySelector('.vp-bd').innerHTML='<p class="vp-msg">经文加载失败，请检查网络后再点一次。</p>'}})}
+  function close(focus){if(!pop||!cur)return;removeEventListener('scroll',onScr);pop.classList.remove('open');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true});cur=null}
+  document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.vr');if(t)load(t.dataset.v.split('.')[0]).catch(()=>{})},{passive:true});
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.vr');
+    if(t){if(root.classList.contains('cloze')&&t.closest('mark,.u-key'))return;e.preventDefault();if(cur===t)close();else open(t);return}
+    if(cur&&!e.target.closest('.vpop'))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}
+    const t=e.target.closest&&e.target.closest('.vr');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cur===t?close():(open(t),setTimeout(()=>pop.querySelector('.vp-x').focus({preventScroll:true}),0))}});
+  addEventListener('resize',()=>{if(cur)place(cur)},{passive:true});
+  window.__vpop={open:k=>{const t=document.querySelector('.vr[data-v="'+k+'"]');t&&open(t)},close,state:()=>cur&&cur.dataset.v,load,cache};
+})();
+
 /* ---------- page hooks ---------- */
 if(window.__pageInit)window.__pageInit();
 const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-8}

@@ -108,7 +108,7 @@ def concept(m):
     stage=f'<div class="cm-stage">{static}{over}<div class="cm-pins">{pins}</div></div>'
     if wide: stage=f'<div class="hscroll cm-wide" tabindex="0" aria-label="宽幅地图（可横向滚动）">{stage}</div>'
     return f'''<figure class="cmap" data-cmap="{mid}" style="--ar:{VW}/{H}">{stage}
-<figcaption><span class="cm-leg">{leg}</span><span class="muted small">🎨 手绘示意图：海岸线据 Natural Earth（公有领域）自绘，<b>不画现代国界</b>；离线可用。点按地名查看说明。</span></figcaption></figure>'''
+<figcaption><span class="cm-leg">{leg}</span><span class="muted small">🎨 手绘示意图：<b>不画现代国界</b>，离线可用；点按地名查看说明。</span><span data-srcnote>🎨 手绘示意图的海岸线、河流据 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>（公有领域）自绘，不画现代国界。</span></figcaption></figure>'''
 def mapblock(m, intro=True):
     mid=m['id']
     data={'base':m['base'],'view':m['view'],'places':[dict(k=p[0],lat=p[1],lng=p[2],n=p[3],w=p[4],i=p[5],c=CATCOL[p[6]],d=p[7]) for p in m['places']],
@@ -124,7 +124,7 @@ def mapblock(m, intro=True):
 <div class="mtabs" role="tablist" aria-label="地图视图"><button role="tab" class="on" aria-selected="true" data-v="c">🎨 手绘示意图</button>{'<button role="tab" aria-selected="false" data-v="s">🎬 情景讲解</button>' if STORY.get(mid) else ''}<button role="tab" aria-selected="false" data-v="l">🛰️ 实景地图</button><button class="mplay" type="button" aria-label="按时间顺序播放">▶ 按时间播放</button></div>
 <div class="mview mv-c on">{concept(m)}</div>
 {f'<div class="mview mv-s">{SCENES[mid]() if mid in SCENES else ""}{story(mid,m["title"])}</div>' if STORY.get(mid) else ''}
-<div class="mview mv-l"><div class="lmap" data-base="{m['base']}"></div><p class="muted small lcap">🛰️ <b>14 个免密钥地图源</b>（OpenStreetMap 及德国/法国镜像 · HOT · CyclOSM · OpenTopoMap · Esri · NASA · 高德），「⚡自动」先测速再选最快的一家，失败自动换下一家；全部不可用时显示本站自带的 <b>Natural Earth 离线底图</b>（永不失效）。右上角可手动切换来源、↻ 重新测速。高德地图采用 GCJ-02 坐标，切换到高德时标记会自动校正。</p></div>
+<div class="mview mv-l"><div class="lmap" data-base="{m['base']}"></div><p class="muted small lcap">🛰️ 「⚡自动」先测速、选最快的地图源，失败自动换下一家；全部不可用时显示离线底图。右上角可手动切换、↻ 重新测速。</p><p data-srcnote>🛰️ 实景地图的 14 个免密钥地图源：OpenStreetMap 及德国/法国镜像 · HOT · CyclOSM · OpenTopoMap · Esri · NASA GIBS · 高德（各图层版权见地图右下角署名）；离线底图为本站自带的 Natural Earth 矢量数据。高德地图采用 GCJ-02 坐标，切换到高德时标记会自动校正。Esri 与高德瓦片的公开调用条款并不完全明确，仅作学习用途的备选来源。</p></div>
 <script type="application/json" class="mdata">{json.dumps(data,ensure_ascii=False,separators=(',',':'))}</script>
 <div class="minfo" aria-live="polite"><span class="muted">👆 点按地图上的地点，或点「▶ 按时间播放」。</span></div>
 <div class="grid g2 mside"><div class="card"><h4 data-toc="📍 地点">📍 地点（按编号）</h4><ol class="mplaces">{pl}</ol></div><div class="card"><h4 data-toc="⏳ 时间线">⏳ 本图时间线</h4><ol class="mtl">{tl}</ol></div></div>

@@ -29,7 +29,7 @@ def density():
         h='<div class="dens">'+''.join(f'<div class="dn" style="--c:{col}"><div class="dn-h"><span>{e} <b>{d} {r}</b></span><a class="c-ref" href="{href}">原文 →</a></div><div class="dn-bar" title="{len(t)} 字"><i style="--w:{len(t)/mx:.3f}"></i><em>{len(t)} 字</em></div>'
                                      +(f'<p class="dn-q">{esc(q)}</p>' if q else '')+f'<p class="dn-t q-src">“{esc(t)}”</p><p class="dn-n">🔎 {mk(esc(n))}</p></div>' for e,d,r,href,t,q,n,col in cols)+'</div>'
         items.append(('key-pt',f'{ic} {name}',h))
-    return tabs(items,'dens')+'<p class="muted small">引文逐字取自本站正文（RTF-USA 简体中文新版），去掉了经文脚注编号；字数为该段中文字符数。🔎 行为本站的阅读提示，不是原文。</p>'
+    return tabs(items,'dens')+'<p class="muted small">🔎 行为本站的阅读提示，不是原文。</p><p data-srcnote>「篇幅与密度」逐字对照的引文取自本站正文（RTF-USA 简体中文新版），去掉了经文脚注编号；字数为该段中文字符数。</p>'
 ACTS=[('⛈️','1625–1640','风暴前夜','祈祷书骚乱 → 国民圣约 → 主教战争'),('⚔️','1640–1643','国会与战争','长期国会召集神学家会议'),('🤝','1643','盟约','庄严联盟与圣约：三国统一'),
       ('🕯️','1643–1647','耶路撒冷厅','长老派、独立派、伊拉斯都派辩论'),('📘','1646–1648','文件诞生','信条与大小要理问答完成、获苏格兰批准'),('🌍','1649–今天','走向世界','苏格兰 → 北美 → 亚洲')]
 def acts_reel():
