@@ -653,7 +653,7 @@ table.xref td:first-child{white-space:nowrap}table.xref td{vertical-align:top}ta
 .mm-tab:hover{transform:translateY(-1px)}
 .mm-tab[aria-selected=true]{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;box-shadow:0 4px 12px -5px var(--a1)}
 .mm-tab:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
-.mm-p{max-height:max(240px,calc(100svh - var(--top-h) - var(--mmo,236px) - 10px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 2px 3px;scroll-padding:6px}
+.mm-p{max-height:max(150px,calc(100svh - var(--top-h) - var(--mmo,236px) - 10px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 2px 3px;scroll-padding:6px}
 .mm-p[hidden]{display:none}
 .mm-g{display:grid;gap:5px}
 .mm-fit{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
@@ -713,3 +713,4 @@ table.xref td:first-child{white-space:nowrap}table.xref td{vertical-align:top}ta
 .mm-fit .mt:not([data-e])::before{display:none}
 .mm-fit .mt:not([data-e]) b{grid-column:1/-1}
 .mm-fit.mm-col .mt{display:flex}
+@media (max-height:640px){.mm-st{display:none}.mm-note{display:none}.mm{padding-top:9px}}
