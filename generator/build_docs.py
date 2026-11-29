@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from content_v21 import X as XV
-import json, re, sys
+import json
+import icmap, re, sys
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from content_wcf import WCF
@@ -64,6 +65,8 @@ def build_wcf():
 <p>1646年完成、1647年附经文呈交的<b>33章 · {sum(len(c['secs']) for c in W)}节</b>信仰告白。每章：<b>核心一句话</b> → <b>原文</b>→ 解读标签页（圣经神学 · 圣约神学 · 欧陆改革宗 · 长老会正统 · 难点 · 应用）→ 记忆钩子与常见误解 → 三项联合信条<b>原文</b>对照。</p>
 <div class="chips"><span class="chip">📖 33 章</span><span class="chip">🧩 {sum(len(c['secs']) for c in W)} 节</span><span class="chip">📎 附证明经文</span><span class="chip">🏛️ 1647 原文版本</span><span class="chip">🖍️ 统一标注系统</span></div></section>''')
     parts.append(part('导览：先看全局，再读逐章','🧭','p-guide','七大板块 · 救恩的次序 · 搜索'))
+    parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
+    parts.append(icmap.wcf_map())
     parts.append(h2('全局地图：33章的七大板块','🗺️','map33'))
     blocks=[('rev','启示：神如何说话',[1]),('god','神与他的作为',[2,3,4,5]),('man','人、罪与约',[6,7,8,9]),('sal','救恩的施行',list(range(10,19))),('law','律法、自由、敬拜与社会',list(range(19,25))),('chu','教会与圣礼',list(range(25,32))),('end','末后的事',[32,33])]
     g=''
@@ -135,6 +138,8 @@ def build_cat(doc):
     parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/{img})"><div class="shine"></div><div class="floaty">{'📙' if doc=='wsc' else '📗'}</div><h1>{h1}</h1><p>{intro}</p>
 <div class="chips"><span class="chip">附证明经文</span><span class="chip">☆ 可标记「已背」</span><span class="chip">已背：<b data-count="{doc}-">0</b> / {len(data)}</span></div></section>''']
     parts.append(part('导览：结构总览','🧭','p-guide','信与行的比例 · 各板块问数'))
+    parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
+    parts.append(icmap.catechism_map(doc,groups))
     parts.append(h2('结构总览','🧭','overview'))
     parts.append(f'<div class="mermaid">{esc(mm)}</div>')
     parts.append(callout('key-pt','🧭 两部要理问答的分工',('先背<mark>小要理问答</mark>：用最少的字说准每条教义；需要展开时，查对应的<a href="wlc.html">大要理问答</a>与<a href="wcf.html">信仰告白</a>章节。' if doc=='wsc' else '大要理问答是<mark>讲台与教师的手册</mark>：比小要理多出「有形/无形教会」「恩典中/荣耀中与基督相交」「十诫解释八规则」「善用洗礼」等内容。'),raw=True))

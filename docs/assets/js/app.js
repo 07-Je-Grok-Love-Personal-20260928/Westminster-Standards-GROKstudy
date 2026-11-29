@@ -409,6 +409,42 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
   window.__vpop={open:k=>{const t=document.querySelector('.vr[data-v="'+k+'"]');t&&open(t)},close,state:()=>cur&&cur.dataset.v,load,cache};
 })();
 
+/* ---------- v3.5 icon memory maps: 5 modes, JSON-rendered panes, staggered entrance, tap pulse ---------- */
+(function(){
+  const K=['h','n','e','s','f','c','k','dk','kp','kt'],E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  if(!NM())root.classList.add('mmjs');
+  const data=m=>{if(m._d)return m._d;const d=JSON.parse(m.querySelector('.mm-d').textContent);d.items=d.it.map(r=>{const o={};K.forEach((k,i)=>o[k]=r[i]===undefined?'':r[i]);o.c=d.c[o.c];if(o.dk)o.dk=d.dp+o.n;o.k=o.k||o.s;o.f=o.f||o.s;return o});return m._d=d};
+  const ix=(i,n)=>n<=40?i:Math.floor(i*36/n);
+  function tile(it,i,n,kind,c){const st=`--c:${c||it.c};--i:${ix(i,n)}`;
+    if(kind==='kw')return `<a class="mm-kw" href="${E(it.h)}" style="${st}"><b>${E(it.n)}</b><span>${E(it.k)}</span></a>`;
+    const e=it.e&&(kind==='fit'||kind==='mini')?` data-e="${E(it.e)}"`:'',k=(it.dk?` data-k="${E(it.dk)}"`:'')+(it.kp?` data-kp="${E(it.kp)}" data-kt="${it.kt}"`:''),tt=kind==='full'?'':` title="${E(it.n+' '+it.f)}"`;
+    let inner,cl;if(kind==='fit'){inner=`<b>${E(it.n)}</b><small>${E(it.s)}</small>`;cl='mt'}else if(kind==='mini'){inner=`<b>${E(it.n)}</b>`;cl='mt mi'+(e?' me':'')}else{inner=`<b>${E(it.n)}</b><span>${E(it.f)}</span>`;cl='mt mf'}
+    return `<a class="${cl}" href="${E(it.h)}" style="${st}"${e}${k}${tt}>${inner}</a>`}
+  const grid=(its,idx,kind,c,cls)=>`<div class="${kind==='kw'?'mm-kws':'mm-g mm-'+kind}${cls?' '+cls:''}">`+idx.map((j,i)=>tile(its[j],i,idx.length,kind,c)).join('')+'</div>';
+  function render(sp,its){const k=sp.k,idx=sp.i||its.map((_,i)=>i);
+    if(['fit','mini','full','kw'].includes(k))return grid(its,idx,k,null,sp.cls||'');
+    if(k==='grp')return '<div class="mm-grp">'+sp.g.map(([nm,sub,c,x,e],i)=>`<details class="mm-gd" style="--c:${c};--i:${ix(i,sp.g.length)}"><summary><i aria-hidden="true">${e}</i><b>${E(nm)}</b><small>${E(sub)}</small></summary>`+grid(its,x,sp.ik||'mini',null,'')+'</details>').join('')+'</div>';
+    return '<div class="mm-bands">'+sp.g.map(([nm,sub,c,x,e],j)=>(sp.arr&&j?'<div class="mm-arr" aria-hidden="true">↓</div>':'')+`<div class="mm-band" style="--c:${c}"><div class="mm-bh"><b>${e?E(e)+' ':''}${E(nm)}</b>${sub?'<small>'+E(sub)+'</small>':''}</div>`+grid(its,x,sp.ik||'fit',sp.bc?c:null,sp.cls||'')+'</div>').join('')+'</div>'}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'});
+  function paint(sc){const d=LS.get('done',{});$$('.mm [data-k]',sc).forEach(t=>t.classList.toggle('done',!!d[t.dataset.k]));
+    $$('.mm [data-kp]',sc).forEach(t=>{const p=t.dataset.kp,n=Object.keys(d).filter(k=>d[k]&&k.startsWith(p)).length;t.style.setProperty('--p',Math.min(1,n/(+t.dataset.kt||1)).toFixed(3));t.classList.toggle('part',n>0)})}
+  window.__mmPaint=paint;
+  function show(m,key,focus){const tabs=$$('.mm-tab',m);tabs.forEach(b=>{const on=b.dataset.pane===key;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+    $$('.mm-p',m).forEach(p=>{const on=p.dataset.pane===key;if(on&&!p.firstElementChild){const d=data(m);p.innerHTML=render(d.m[key],d.items);paint(p)}
+      if(on&&p.hidden){p.hidden=false;p.classList.remove('in');if(NM())p.classList.add('in');else requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('in')))}else if(!on)p.hidden=true})}
+  document.addEventListener('click',e=>{const b=e.target.closest('.mm-tab');if(b){show(b.closest('.mm'),b.dataset.pane);return}
+    const t=e.target.closest('.mm .mt,.mm .mm-kw');if(t&&!NM()){t.classList.remove('tap');void t.offsetWidth;t.classList.add('tap');setTimeout(()=>t.classList.remove('tap'),520)}});
+  document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.mm-tab');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+    const ts=$$('.mm-tab',b.parentElement),i=ts.indexOf(b),n=e.key==='Home'?0:e.key==='End'?ts.length-1:(i+(e.key==='ArrowRight'?1:-1)+ts.length)%ts.length;show(b.closest('.mm'),ts[n].dataset.pane,true)});
+  /* keep each map within one screen: pane max-height = viewport − top bar − this map's own header/footer */
+  const fitAll=()=>{const ms=$$('.mm');const o=ms.map(m=>{const p=$('.mm-p:not([hidden])',m);return p?m.offsetHeight-p.offsetHeight:0});ms.forEach((m,i)=>o[i]&&m.style.setProperty('--mmo',o[i]+'px'))};
+  requestAnimationFrame(fitAll);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)},{passive:true});window.__mmFit=fitAll;
+  $$('.mm').forEach(m=>{$$('.mm-tab',m).forEach(b=>b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1);const p=$('.mm-p:not([hidden])',m);if(p){if(NM())p.classList.add('in');else io.observe(p)}});
+  paint(document);
+  document.addEventListener('click',e=>{if(e.target.closest('.memo'))setTimeout(()=>paint(document),0)});
+  window.__mm={show,render:m=>data(m)};
+})();
+
 /* ---------- page hooks ---------- */
 if(window.__pageInit)window.__pageInit();
 const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-8}

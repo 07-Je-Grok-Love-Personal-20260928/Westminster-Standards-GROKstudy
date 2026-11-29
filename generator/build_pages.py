@@ -201,7 +201,7 @@ def build_history():
 <p>时间线、故事线、互动地图、人物与派别、文化区域——还原1640年代伦敦西敏寺里那场长达五年半的神学会议的<b>真实背景</b>与<b>真实情境</b>。</p></section>''')
     b.append(h2('时间线（可筛选）','⏳','timeline'))
     b.append('<div class="filters" data-for="#tl">'+''.join(f'<button data-k="{k}" class="{"on" if k=="all" else ""}">{v}</button>' for k,v in TL_CATS)+'</div>')
-    b.append('<div class="tl" id="tl">'+''.join(f'<div class="ev{" big" if big else ""}" data-cat="{cat}" style="--dot:{col}"><span class="y">{y}</span>{t}</div>' for y,t,cat,col,big in TIMELINE)+'</div>')
+    b.append('<div class="tl" id="tl">'+''.join(f'<div class="ev{" big" if big else ""}" id="tl{i}" data-cat="{cat}" style="--dot:{col}"><span class="y">{y}</span>{t}</div>' for i,(y,t,cat,col,big) in enumerate(TIMELINE,1))+'</div>')
     b.append('<p data-srcnote>时间线中关于普世信经与三项联合信条的年代说明以 ccifellowship.org《敬拜手册》各篇引言与注释为准；西敏会议的日期依据通行的教会史记载整理。</p>')
     b.append(h2('故事线：六幕剧','🎭','story'))
     acts=[('第一幕 · 风暴前夜（1625–1640）','查理一世与大主教劳德推行高派礼仪与主教统治，清教徒受压。1637年，查理强迫苏格兰使用新祈祷书，爱丁堡圣吉尔斯大教堂爆发骚乱；1638年苏格兰人签署《国民圣约》，随后的「主教战争」迫使国王召开国会。','⛈️'),
