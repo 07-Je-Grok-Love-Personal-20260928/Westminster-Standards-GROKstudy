@@ -120,7 +120,7 @@ def catechism_map(doc,G,base='',recite=False):
         k=g.get('cat')
         if k not in seen: seen.add(k); legend.append((CATS[k][0],CC[k]))
     nrefs=sum(len(x.get('refs') or []) for x in Q)
-    stats=[(f'{N}','问'),(f'{len(G)}','主题板块'),(f'{nrefs}','处证明经文'),('2','大部分')]
+    stats=[(f'{N}','问'),(f'{len(G)}','主题板块'),(f'{nrefs}','条经文脚注'),('2','大部分')]
     rg=lambda a,b:list(range(a-1,b))
     gs=[(f'{g["r"][0]}–{g["r"][1]}',short[i],_cat_col(g),rg(*g['r']),g['icon']) for i,g in enumerate(G)]
     parts=[('序言',f'第1–{pref}问',CC['rev'],rg(1,pref),'🎯'),('当信什么',f'第{pref+1}–{split}问',CC['sal'],rg(pref+1,split),'🙌'),('当尽何本分',f'第{split+1}–{N}问',CC['law'],rg(split+1,N),'📜')]
@@ -159,7 +159,7 @@ def wcf_map(base='',recite=False):
            ('parts','七大板块','启示→神→人与约→救恩→律法→教会→末世',dict(k='bands',g=parts,arr=1)),
            ('cat','教义类别','按本站九类标注（启示论/神论/…）重组',dict(k='bands',g=cats,bc=1)),
            ('kw','关键词谱','每章「要点」里标出的关键句',dict(k='kw'))]
-    return mmap('wcf'+('r' if recite else ''),'图标记忆地图 · 信仰告白 33 章',legend,[('33','章'),(f'{secs}','节'),(f'{refs}','处证明经文'),('7','大板块')],items,modes,
+    return mmap('wcf'+('r' if recite else ''),'图标记忆地图 · 信仰告白 33 章',legend,[('33','章'),(f'{secs}','节'),(f'{refs}','条经文脚注'),('7','大板块')],items,modes,
                 note='短标题为本站章名的缩写；「七大板块」与本页导览分部一致。')
 
 # ---------------------------------------------------------------- history timeline (37 events)
@@ -372,7 +372,7 @@ def index_map(pages):
     from content_more import WSC_GROUPS, WLC_GROUPS
     items=[]; pi={}
     for i,(fn,e,nm) in enumerate(pages,1):
-        pi[fn]=len(items); items.append(dict(h=fn if fn!='index.html' else '#p-start',n=i,e=e,s=nm,f=nm,c='var(--a1)' if i<=6 else 'var(--a2)',k=nm))
+        pi[fn]=len(items); items.append(dict(h=fn if fn!='index.html' else '#p-start',n='',e=e,s=nm,f=nm,c='var(--a1)' if i<=6 else 'var(--a2)',k=nm))
     si=[]
     for i,(id_,e,nm) in enumerate(IDX_SECS,1):
         si.append(len(items)); items.append(dict(h=f'#{id_}',n=i,e=e,s=nm,f=nm,c='var(--a3)',k=nm))

@@ -714,3 +714,6 @@ table.xref td:first-child{white-space:nowrap}table.xref td{vertical-align:top}ta
 .mm-fit .mt:not([data-e]) b{grid-column:1/-1}
 .mm-fit.mm-col .mt{display:flex}
 @media (max-height:640px){.mm-st{display:none}.mm-note{display:none}.mm{padding-top:9px}}
+.mm-gd{margin:0;overflow:visible}
+.mm-gd>summary{padding:6px 8px;font-weight:400}
+.mm-gd>summary::before{font-size:11px}
