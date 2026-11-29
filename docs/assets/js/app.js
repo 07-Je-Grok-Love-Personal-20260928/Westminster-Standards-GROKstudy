@@ -431,7 +431,7 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
   window.__mmPaint=paint;
   function show(m,key,focus){const tabs=$$('.mm-tab',m);tabs.forEach(b=>{const on=b.dataset.pane===key;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
     $$('.mm-p',m).forEach(p=>{const on=p.dataset.pane===key;if(on&&!p.firstElementChild){const d=data(m);p.innerHTML=render(d.m[key],d.items);paint(p)}
-      if(on&&p.hidden){p.hidden=false;p.classList.remove('in');if(NM())p.classList.add('in');else requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('in')))}else if(!on)p.hidden=true})}
+      if(on&&p.hidden){p.classList.remove('in');p.hidden=false;void p.offsetWidth;p.classList.add('in')}else if(!on)p.hidden=true})}
   document.addEventListener('click',e=>{const b=e.target.closest('.mm-tab');if(b){show(b.closest('.mm'),b.dataset.pane);return}
     const t=e.target.closest('.mm .mt,.mm .mm-kw');if(t&&!NM()){t.classList.remove('tap');void t.offsetWidth;t.classList.add('tap');setTimeout(()=>t.classList.remove('tap'),520)}});
   document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.mm-tab');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();

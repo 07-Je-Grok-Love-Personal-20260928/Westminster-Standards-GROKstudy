@@ -1,6 +1,6 @@
 # shared icon-memory-map checker (v3.5): every map x every mode
 MMJS='''async(opts)=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const out=[];const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h'))||58;
- const settle=async()=>{await sl(60);const as=document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('.mm'));await Promise.race([Promise.all(as.map(a=>a.finished.catch(()=>0))),sl(2500)]);await sl(40)};
+ const settle=async()=>{await sl(160);const as=document.getAnimations().filter(a=>a.effect&&a.effect.target&&a.effect.target.closest&&a.effect.target.closest('.mm'));await Promise.race([Promise.all(as.map(a=>a.finished.catch(()=>0))),sl(2500)]);await sl(40)};
  for(const m of document.querySelectorAll('.mm')){
   m.scrollIntoView({block:'start',behavior:'instant'});scrollBy({top:-(top+6),behavior:'instant'});await sl(80);
   for(const b of m.querySelectorAll('.mm-tab')){
