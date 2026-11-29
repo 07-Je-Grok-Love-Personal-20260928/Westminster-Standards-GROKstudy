@@ -25,7 +25,7 @@ with sync_playwright() as p:
                     x=ctx.new_page(); errs=[]
                     x.on('pageerror',lambda e:errs.append('PE '+str(e)[:140]))
                     x.goto(base+n+'.html',wait_until='load',timeout=90000); x.wait_for_timeout(300)
-                    try: res=x.evaluate(MMJS,{'grp':False}); res2=[q for q in x.evaluate(MMJS,{'grp':True}) if q['mode']=='grp']
+                    try: res=x.evaluate(MMJS,{'grp':False}); res2=x.evaluate(MMJS,{'grp':True,'only':['grp']})
                     except Exception as e: res=[{'map':'?','mode':'?','o':['fail '+str(e)[:120]]}]; res2=[]
                     for q in res2: q['mode']='grp-open'
                     # tap test: first tile of the first mode navigates to its target and pulses
