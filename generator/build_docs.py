@@ -233,7 +233,7 @@ def build_creeds():
     parts.append('<div class="filters"><button class="btn" id="creedHide">🙈 遮盖/显示信经正文（背诵）</button></div>')
     for cr in C['creeds']:
         body=''.join(f'<p>{p}</p>' for p in cr['body'])
-        parts.append(f'''{h3(f"✝️ {esc(cr['title'])}",cr['id'])}<p><a class="btn" href="clean-{cr['id']}.html">📖 独立干净阅读／背诵 →</a></p><div class="card rv"><p data-srcnote>{cr['title']}网站介绍：{cr['intro']}</p><div class="bigquote ansbody creedbody">{body}</div></div><p data-srcnote>《{esc(cr['title'])}》原文：<a href="{cr['url']}" target="_blank" rel="noopener">{cr['url']}</a></p>''')
+        parts.append(f'''{h3(f"✝️ {esc(cr['title'])}",cr['id'])}<div class="card rv"><p class="muted">{cr['intro']}</p><div class="bigquote ansbody creedbody">{body}</div></div><p data-srcnote>《{esc(cr['title'])}》原文：<a href="{cr['url']}" target="_blank" rel="noopener">{cr['url']}</a></p>''')
     parts.append(h2('比利时信条（1561）','📕','bc'))
     parts.append(f'<div class="card">{C["bc_intro"]}</div>')
     parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="bc{a["no"]}" data-lv="2"') for a in C['bc']))
@@ -257,16 +257,5 @@ def build_creeds():
     parts.append(creeds_xref())
     js='<script>window.__pageInit=function(){const b=document.getElementById("creedHide");let on=false;b.onclick=()=>{on=!on;document.body.classList.toggle("mode-hide",on)}}</script>'
     open(OUT+'creeds.html','w').write(page('creeds.html','三大普世信经与三项联合信条（原文）','\n'.join(parts),js=js))
-def build_clean_creeds():
-    for cr in C['creeds']:
-        slug={'apostles':'apostles','nicene':'nicene','athanasian':'athanasian'}.get(cr['id'],cr['id'])
-        fn='clean-'+slug+'.html'
-        body='<section class="hero"><h1>'+esc(cr['title'])+'</h1></section>'
-        body+='<div class="filters"><a class="btn" href="creeds.html#'+cr['id']+'">← 信经总览</a><button type="button" id="cleanHide">🙈 遮盖／恢复</button><button type="button" onclick="window.print()">打印</button></div>'
-        body+='<article class="clean36" id="cleanText">'+''.join('<p>'+x+'</p>' for x in cr['body'])+'</article>'
-        body+='<p data-srcnote>'+cr['title']+'正文沿用本仓库CCI来源存档，单独阅读版不改写正文。来源：<a href="'+cr['url']+'">'+cr['url']+'</a>。网站介绍：'+cr['intro']+'</p>'
-        js='<script>window.__pageInit=function(){document.getElementById("cleanHide").onclick=function(){document.getElementById("cleanText").classList.toggle("hide-text")}}</script>'
-        open(OUT+fn,'w',encoding='utf-8').write(page(fn,cr['title']+' · 干净阅读',body,js=js))
-
 if __name__=='__main__':
-    build_wcf(); build_cat('wsc'); build_cat('wlc'); build_recite(); build_creeds(); build_clean_creeds(); print('docs ok')
+    build_wcf(); build_cat('wsc'); build_cat('wlc'); build_recite(); build_creeds(); print('docs ok')

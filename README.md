@@ -1,41 +1,23 @@
-# 威斯敏斯特标准-20261201-v3.6-GROKstudy
+# 威斯敏斯特标准-20261129-v3.5-GROKstudy
 
-**Westminster-Standards-20261201-v3.6-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.6 新增个人笔记、干净阅读页、紧凑记忆图筛选与本地微课；v3.5 聚焦 **十个页面的图标记忆地图（每张五种模式、尽量一屏看全、入场 / 切换 / 点按动画）**（v3.4 为全站经文弹窗与页底来源说明，v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
+**Westminster-Standards-20261129-v3.5-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.5 聚焦 **十个页面的图标记忆地图（每张五种模式、尽量一屏看全、入场 / 切换 / 点按动画）**（v3.4 为全站经文弹窗与页底来源说明，v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
 
-## 🌐 在线访问（v3.6，当前版本）
+## 🌐 在线访问（v3.5，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261201-v3-6-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261201-v3-6-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.6-20261201
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
-
-## v3.6 · 2026-12-01
-
-- 目录可按1／2／3级或全部展开，默认2级，选择保存在本机；长标题可换行。
-- 右下角细线SVG图标固定为单列，半透明；滚动时淡化，悬停或聚焦恢复清晰。
-- 原有十张图标记忆地图继续保留五种模式，新增图块筛选、完整标题预览与紧凑／舒展切换。紧凑图优先看全；长标题与分组内容可在图内滚动。
-- 新增原创学习罗盘、历史四问、地图三层读法及32秒本地微课；不把教学示意当作历史测绘。
-- 个人笔记支持重点、因果、辨析、应用四种标记，保存摘录与心得、按关键字筛选、定位、移除撤销、JSON备份恢复。仅保存在本机；不同域名需用备份迁移，不收集上传。
-- 三份普世信经各有独立干净阅读页：`clean-apostles-creed.html`、`clean-nicene-creed.html`、`clean-athanasian-creed.html`。说明、转换记录、来源链接集中在各页末尾。
-- 原文数据与v3.5相同；构建检查33章、196问、107问及三份干净信经文字。不是本轮重抓CCI全站，也不声称全站所有讲章都已吸收。
-- 56组页面×屏宽布局检查、十张图×五种模式、目录级别、笔记刷新保留和撤销、视频播放见 `QA-v3.6.md`。不声称所有型号实机或固定帧率。
-
-### 本地构建与恢复
-
-静态网页在 `docs/`，无需构建也可预览。重新生成需要 Python 3.12+、Shapely；结构核验使用 BeautifulSoup。先保留地理与Mermaid缓存，设置 `NE_DIR` 指向 Natural Earth 原始GeoJSON目录，再运行 `python generator/build_portable.py`；已有图表缓存命中时不启动浏览器。媒体已有成品，可选重绘脚本 `generator/make_microfilm.py` 使用Pillow与imageio-ffmpeg。
-
-恢复上一版：`git checkout v3.5-20261129`。当前版本恢复标签 `v3.6-20261201`，Release提供整站ZIP。原版站点与发布记录保留；Netlify按日期版本新建站点，GitHub Pages沿用原仓库的main分支docs目录。
 
 ### 🗄️ 历史版本存档（仍可访问）
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
-| v3.5（2026-11-29） | [v3.5-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
 | v3.4（2026-11-29） | [v3.4-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.4-20261129) | https://westminster-standards-20261129-v3-4-grokstudy.surge.sh | https://westminster-standards-20261129-v3-4-grokstudy.netlify.app |
 | v3.3（2026-11-14） | [v3.3-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114) | https://westminster-standards-20261114-v3-3-grokstudy.surge.sh | https://westminster-standards-20261114-v3-3-grokstudy.netlify.app |
 | v3.2（2026-11-14） | [v3.2-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.2-20261114) | https://westminster-standards-20261114-v3-2-grokstudy.surge.sh | https://westminster-standards-20261114-v3-2-grokstudy.netlify.app |
