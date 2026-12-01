@@ -47,7 +47,8 @@ const tEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const TD=(()=>{try{return JSON.parse($('#tocData').textContent)}catch(e){return[]}})();
 const NODES=[],ROOTS=[];{const st=[];TD.forEach((r,i)=>{const n={lv:r[0],id:r[1],t:r[2],num:r[3]||'',kids:[],par:null,i,d:0,open:false};
   while(st.length&&st[st.length-1].lv>=n.lv)st.pop();if(st.length){n.par=st[st.length-1];n.par.kids.push(n);n.d=n.par.d+1}else ROOTS.push(n);st.push(n);NODES.push(n)})}
-ROOTS.forEach(n=>n.open=true);
+let tocLevel=LS.get('toclevel','2');if(!['1','2','3','all'].includes(tocLevel))tocLevel='2';
+NODES.forEach(n=>n.open=n.kids.length>0&&(tocLevel==='all'||n.d<Number(tocLevel)-1));
 let actN=null;
 const shownRoot=n=>{const el=document.getElementById(n.id);return !(el&&el.closest('.hide'))};
 function liH(n){const has=n.kids.length>0,on=actN&&(actN===n),path=actN&&isAnc(n,actN);
@@ -61,7 +62,10 @@ toc?.addEventListener('click',e=>{const tg=e.target.closest('.tg');if(tg){e.prev
 /* tooltip only when the single-line title is actually cut off */
 toc?.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(!a)return;const t=a.querySelector('.tt');if(!t)return;if(t.scrollWidth>t.clientWidth+1)a.title=t.textContent;else a.removeAttribute('title')});
 /* expand / collapse all; after "collapse all" the scroll-spy stops re-opening branches until the reader scrolls again */
-let holdOpen=false;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,e=>{if(holdOpen&&!(tocBox&&tocBox.contains(e.target)))holdOpen=false},{passive:true}));
+let holdOpen=true;
+function setTocLevel(value){tocLevel=value;NODES.forEach(n=>n.open=n.kids.length>0&&(value==='all'||n.d<Number(value)-1));holdOpen=true;LS.set('toclevel',value);renderToc();$$('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===value)))}
+$$('[data-level]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.level===tocLevel));b.onclick=()=>setTocLevel(b.dataset.level)});
+['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,e=>{if(holdOpen&&!(tocBox&&tocBox.contains(e.target)))holdOpen=false},{passive:true}));
 tocBox?.addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;const o=b.dataset.tc==='open';NODES.forEach(n=>n.open=o?n.kids.length>0:false);holdOpen=!o;renderToc()});
 const tf=$('#tocFilter');if(tf)tf.addEventListener('input',()=>{const v=tf.value.trim().toLowerCase();if(!v){renderToc();return}
   const hit=NODES.filter(n=>n.t.toLowerCase().includes(v)&&shownRoot(rootOf(n))).slice(0,150);
@@ -74,7 +78,7 @@ function tocVisible(){return tocBox&&(isMobile()?body.classList.contains('toc-op
 function spy(force){if(!toc||!NODES.length||(!force&&!tocVisible()))return;if(tDirty)collect();if(!targets.length)return;const lim=innerHeight*0.28;let lo=0,hi=targets.length-1,ans=0;
   while(lo<=hi){const m=(lo+hi)>>1;if(targets[m].el.getBoundingClientRect().top<=lim){ans=m;lo=m+1}else hi=m-1}
   setAct(targets[ans].n)}
-function setAct(n){if(n===actN)return;actN=n;let need=null;if(!holdOpen)for(let p=n.par;p;p=p.par)if(!p.open){p.open=true;need=p}
+function setAct(n){if(n===actN)return;actN=n;let need=null;if(!holdOpen&&tocLevel!=='1')for(let p=n.par;p;p=p.par)if(!p.open){p.open=true;need=p}
   if(need){let top=need;while(top.par&&!top.par.open)top=top.par;rerenderNode(rootOf(n))}
   $$('a.active',toc).forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current')});$$('li.path',toc).forEach(l=>l.classList.remove('path'));
   const li=toc.querySelector(`li[data-i="${n.i}"]`);if(!li)return;const a=li.querySelector(':scope>.tr>a');a.classList.add('active');a.setAttribute('aria-current','location');
@@ -110,7 +114,7 @@ const SDA=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()')
 let maxS=0;const remax=()=>{maxS=root.scrollHeight-root.clientHeight||1};
 function onFrame(){ticking=false;const y=window.scrollY;if(y===lastTop)return;const dy=y-lastTop;lastTop=y;if(!maxS)remax();const p=Math.min(1,y/maxS);
   if(!SDA){if(pg)pg.style.transform='scaleX('+p.toFixed(4)+')';if(fr)fr.style.strokeDashoffset=(100-p*100).toFixed(1)}
-  if(fab){dirY=dy>0?Math.min(dirY+dy,400):Math.max(dirY+dy,-400);if(dirY>160&&y>500){fab.classList.add('hide');dirY=0}else if(dirY<-60||y<200||p>.985){fab.classList.remove('hide');dirY=Math.min(dirY,0)}}}
+  if(fab){dirY=dy>0?Math.min(dirY+dy,400):Math.max(dirY+dy,-400);if(dirY>160&&y>500){fab.classList.add('muted-scroll');dirY=0}else if(dirY<-60||y<200||p>.985){fab.classList.remove('muted-scroll');dirY=Math.min(dirY,0)}}}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onFrame)}},{passive:true});addEventListener('resize',()=>{maxS=0},{passive:true});new ResizeObserver(()=>{maxS=0}).observe(body);requestAnimationFrame(onFrame);
 if(fab){const setOpen=o=>{fab.classList.toggle('open',o);fm.setAttribute('aria-expanded',o)};
   fm.addEventListener('click',e=>{e.stopPropagation();setOpen(!fab.classList.contains('open'))});
@@ -431,9 +435,9 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
   window.__mmPaint=paint;
   function show(m,key,focus){const tabs=$$('.mm-tab',m);tabs.forEach(b=>{const on=b.dataset.pane===key;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
     $$('.mm-p',m).forEach(p=>{const on=p.dataset.pane===key;if(on&&!p.firstElementChild){const d=data(m);p.innerHTML=render(d.m[key],d.items);paint(p)}
-      if(on&&p.hidden){p.classList.remove('in');p.hidden=false;void p.offsetWidth;p.classList.add('in')}else if(!on)p.hidden=true})}
+      if(on&&p.hidden){p.classList.remove('in');p.hidden=false;requestAnimationFrame(()=>p.classList.add('in'))}else if(!on)p.hidden=true})}
   document.addEventListener('click',e=>{const b=e.target.closest('.mm-tab');if(b){show(b.closest('.mm'),b.dataset.pane);return}
-    const t=e.target.closest('.mm .mt,.mm .mm-kw');if(t&&!NM()){t.classList.remove('tap');void t.offsetWidth;t.classList.add('tap');setTimeout(()=>t.classList.remove('tap'),520)}});
+    const t=e.target.closest('.mm .mt,.mm .mm-kw');if(t&&!NM()){t.classList.remove('tap');requestAnimationFrame(()=>t.classList.add('tap'));setTimeout(()=>t.classList.remove('tap'),520)}});
   document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.mm-tab');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
     const ts=$$('.mm-tab',b.parentElement),i=ts.indexOf(b),n=e.key==='Home'?0:e.key==='End'?ts.length-1:(i+(e.key==='ArrowRight'?1:-1)+ts.length)%ts.length;show(b.closest('.mm'),ts[n].dataset.pane,true)});
   /* keep each map within one screen: pane max-height = viewport − top bar − this map's own header/footer */

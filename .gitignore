@@ -1,3 +1,8 @@
 docs/CNAME
 .netlify/
 __pycache__/
+
+.build-deps/
+.build-ne/
+.tooling/
+*.zip

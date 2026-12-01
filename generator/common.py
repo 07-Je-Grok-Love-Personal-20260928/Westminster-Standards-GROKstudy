@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v3.5'; DATE='2026-11-29'
+VERSION='v3.6'; DATE='2026-12-01'
 SITE_TITLE='威斯敏斯特标准 · 深度学习站'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('atlas.html','🧭','地图集'),('wcf.html','📘','信仰告白'),('wlc.html','📗','大要理问答'),('wsc.html','📙','小要理问答'),('compare.html','⚖️','深度对比'),('recite.html','🎙️','背诵版'),('memory.html','🧠','记忆训练'),('creeds.html','📜','信经与联合信条'),('sources.html','🔗','来源')]
 CATS={'rev':('启示论','📖'),'god':('神论','✨'),'man':('人论·罪','💔'),'cov':('圣约','🤝'),'chr':('基督论','✝️'),'sal':('救恩论','🌱'),'law':('律法·伦理·敬拜','📜'),'chu':('教会·圣礼','⛪'),'end':('末世论','🌅')}
@@ -117,7 +117,12 @@ def srcnotes(fn,body):
         t=m.group(2).strip()
         if t not in notes: notes.append(t)
         return ''
-    body=re.sub(r'<(p|span) data-srcnote>(.*?)</\1>',grab,body,flags=re.S)
+    body=re.sub(r'<(p|span)\b[^>]*\bdata-srcnote(?:=["\'][^"\']*["\'])?[^>]*>(.*?)</\1>',grab,body,flags=re.S)
+    def footlink(m):
+        t=m.group(1).strip()
+        if t not in notes: notes.append(t)
+        return ''
+    body=re.sub(r'<p class="srcln">(.*?)</p>',footlink,body,flags=re.S)
     common=('西敏三份文件中文正文：<a href="https://rtf-usa.com" target="_blank" rel="noopener">RTF-USA</a>《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024 RTF-USA，免费分发）。'
       '三大普世信经与三项联合信条原文：<a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会《敬拜手册》），逐字照录。'
       '网页由本站脚本从上述来源转为 HTML（分段、脚注经文与排版为本站整理，文字未改）。')
@@ -127,6 +132,8 @@ def srcnotes(fn,body):
     return body+f'''<section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（{len(items)} 条）</span></summary><ol class="sn-l">{li}</ol></details></section>'''
 def page(fn,title,body,head='',js='',desc=''):
     from toc import outline
+    from content_v36 import additions
+    body+=additions(fn)
     import verses; body=verses.link(fn,body)
     body=srcnotes(fn,body)
     body,tocdata=outline(fn,body)
@@ -148,7 +155,8 @@ def page(fn,title,body,head='',js='',desc=''):
 {BOOT}
 <link rel="stylesheet" href="assets/css/style.css?v={VERSION}">{MAPCSS if ('class="mapbox"' in body or 'cfchart' in body) else ''}
 {head}
-<script src="assets/js/app.js?v={VERSION}" defer></script>
+<script src="assets/js/app.js?v={VERSION}" defer></script><script src="assets/js/reader36.js?v={VERSION}" defer></script>
+<link rel="stylesheet" href="assets/css/reader36.css?v={VERSION}">
 <script type="speculationrules">{{"prerender":[{{"source":"document","where":{{"and":[{{"selector_matches":"a[href*='.html']:not([href^=http])"}},{{"not":{{"selector_matches":"[target=_blank]"}}}}]}},"eagerness":"conservative"}}],"prefetch":[{{"source":"document","where":{{"and":[{{"selector_matches":".topnav a, .navcard, .fab a, .cta a, .mapnav a, .pgnav a"}},{{"not":{{"selector_matches":"[target=_blank]"}}}}]}},"eagerness":"moderate"}}]}}</script>
 </head>
 <body>
@@ -177,6 +185,7 @@ def page(fn,title,body,head='',js='',desc=''):
 <div class="layout">
   <aside class="toc" aria-label="目录">
     <div class="toc-hd"><h4>📑 本页目录</h4><span class="toc-ctl"><button type="button" class="tc-b" data-tc="open" title="全部展开" aria-label="全部展开">⊞</button><button type="button" class="tc-b" data-tc="close" title="全部折叠" aria-label="全部折叠">⊟</button></span></div>
+    <div class="toc-levels" role="group" aria-label="目录展开级别"><button type="button" data-level="1">1级</button><button type="button" data-level="2">2级</button><button type="button" data-level="3">3级</button><button type="button" data-level="all">全部</button></div>
     <input id="tocFilter" type="search" placeholder="筛选目录…" aria-label="筛选目录">
     <ol id="tocList" class="tree"></ol>
     <script type="application/json" id="tocData">{tocdata}</script>

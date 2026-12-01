@@ -65,12 +65,14 @@ def mmap(uid,title,legend,stats,items,modes,note=''):
     h=[f'<div class="mm" data-mm="{uid}" id="mm-{uid}">']
     h.append('<div class="mm-h"><b class="mm-t">'+esc(title)+'</b><span class="mm-lg">'+''.join(f'<span style="--c:{c}"><i></i>{esc(n)}</span>' for n,c in legend)+'</span></div>')
     if stats: h.append('<div class="mm-st">'+''.join(f'<span><b>{esc(a)}</b>{esc(b)}</span>' for a,b in stats)+'</div>')
-    h.append('<div class="mm-tabs" role="tablist" aria-label="'+esc(title)+'">'+''.join(f'<button type="button" class="mm-tab" role="tab" data-pane="{k}" aria-selected="{"true" if i==0 else "false"}" title="{esc(tip)}">{esc(lb)}</button>' for i,(k,lb,tip,_) in enumerate(modes))+'</div>')
-    h.append(f'<div class="mm-p" data-pane="{modes[0][0]}" role="tabpanel">{render(modes[0][3],items)}</div>')
-    for k,*_ in modes[1:]: h.append(f'<div class="mm-p" data-pane="{k}" role="tabpanel" hidden></div>')
+    h.append('<div class="mm-tools"><label>⌕ <input class="mm-find" type="search" placeholder="筛选图块…" aria-label="筛选图标记忆地图"></label><button type="button" class="mm-density" aria-pressed="false">舒展</button><span class="mm-count" role="status"></span></div>')
+    h.append('<div class="mm-tabs" role="tablist" aria-label="'+esc(title)+'">'+''.join(f'<button type="button" class="mm-tab" role="tab" id="{uid}-{k}-tab" aria-controls="{uid}-{k}-pane" data-pane="{k}" aria-selected="{"true" if i==0 else "false"}" title="{esc(tip)}">{esc(lb)}</button>' for i,(k,lb,tip,_) in enumerate(modes))+'</div>')
+    h.append(f'<div class="mm-p" data-pane="{modes[0][0]}" id="{uid}-{modes[0][0]}-pane" role="tabpanel" aria-labelledby="{uid}-{modes[0][0]}-tab">{render(modes[0][3],items)}</div>')
+    for k,*_ in modes[1:]: h.append(f'<div class="mm-p" data-pane="{k}" id="{uid}-{k}-pane" role="tabpanel" aria-labelledby="{uid}-{k}-tab" hidden></div>')
     dp=next(iter(pfx)) if one else ''
     data=json.dumps({'c':cols,'it':it,'m':ms,'dp':dp},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     h.append(f'<script type="application/json" class="mm-d">{data}</script>')
+    h.append('<div class="mm-preview" role="status" aria-live="polite"><span>🧭 指向或聚焦图标，查看完整标题；点按进入对应内容。</span></div>')
     if note: h.append(f'<p class="mm-note">{note}</p>')
     h.append('</div>')
     return ''.join(h)
