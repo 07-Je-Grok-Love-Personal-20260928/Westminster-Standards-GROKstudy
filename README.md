@@ -1,8 +1,8 @@
-# 威斯敏斯特标准-20261129-v3.5-GROKstudy
+# 威斯敏斯特标准-20261211-v3.5.1-GROKstudy
 
-**Westminster-Standards-20261129-v3.5-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.5 聚焦 **十个页面的图标记忆地图（每张五种模式、尽量一屏看全、入场 / 切换 / 点按动画）**（v3.4 为全站经文弹窗与页底来源说明，v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
+**Westminster-Standards-20261211-v3.5.1-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.5 聚焦 **十个页面的图标记忆地图（每张五种模式、尽量一屏看全、入场 / 切换 / 点按动画）**（v3.4 为全站经文弹窗与页底来源说明，v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
 
-## 🌐 在线访问（v3.5，当前版本）
+## 🌐 在线访问（v3.5.1，当前版本）
 
 | 平台 | 链接 |
 |---|---|
@@ -10,7 +10,7 @@
 | Surge | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh |
 | Netlify | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5.1-20261211
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
 
@@ -18,6 +18,7 @@ GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminste
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
+| v3.5（2026-11-29） | [v3.5-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh（v3.5.1 在同一地址更新） | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app（同上） |
 | v3.4（2026-11-29） | [v3.4-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.4-20261129) | https://westminster-standards-20261129-v3-4-grokstudy.surge.sh | https://westminster-standards-20261129-v3-4-grokstudy.netlify.app |
 | v3.3（2026-11-14） | [v3.3-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114) | https://westminster-standards-20261114-v3-3-grokstudy.surge.sh | https://westminster-standards-20261114-v3-3-grokstudy.netlify.app |
 | v3.2（2026-11-14） | [v3.2-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.2-20261114) | https://westminster-standards-20261114-v3-2-grokstudy.surge.sh | https://westminster-standards-20261114-v3-2-grokstudy.netlify.app |
@@ -27,7 +28,12 @@ GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminste
 | v2.0（2026-10-21） | [v2.0-20261021](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v2.0-20261021) | https://westminster-standards-20261021-v2-grokser.surge.sh | https://westminster-standards-20261021-v2-grokser.netlify.app |
 | v1.0（2026-10-20） | [v1.0-20261020](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v1.0-20261020) | https://westminster-standards-20261020-v1-grokser.surge.sh | https://westminster-standards-20261020-v1-grokser.netlify.app |
 
-GitHub Pages 始终显示最新版本。恢复旧版：`git checkout v3.4-20261129`（或 `v3.3-20261114`、`v3.2-20261114`、`v3.1-20261023`、`v3.0-20261023`、 `v2.1-20261022`、`v2.0-20261021`、`v1.0-20261020`；静态站点在 `docs/`），或下载对应 Release 中的 zip。
+GitHub Pages 始终显示最新版本。恢复旧版：`git checkout v3.5-20261129`（或 `v3.4-20261129`、 `v3.3-20261114`、`v3.2-20261114`、`v3.1-20261023`、`v3.0-20261023`、 `v2.1-20261022`、`v2.0-20261021`、`v1.0-20261020`；静态站点在 `docs/`），或下载对应 Release 中的 zip。
+
+## 🩹 v3.5.1（2026-12-11）
+
+- **性能修正**：图块超过 60 个的地图模式（大 / 小要理问答、背诵版、记忆训练、地图集地点）入场时改为整块动画，不再逐块动画。v3.5 在手机 390px 滚动大要理页时出现长任务（56.7 / 53.0 fps），v3.5.1 恢复到约 60 fps、长任务 0。
+- 部署地址沿用 v3.5 的 Surge / Netlify 名称。
 
 ## 📖 v3.5 新内容：图标记忆地图
 
@@ -128,6 +134,23 @@ v3.2 新增两种阅读模式（主题面板「🖍️ 读与背」或图例面�
 - **悬浮导航**：每页右下角，半透明小圆钮（含阅读进度环）；悬停或点按展开：首页、本页目录、后退、前进、顶部、底部；向下滚动时自动收起，Esc 关闭，支持键盘与 iPhone 安全区。
 
 ## ⚡ 性能
+
+### ✅ v3.5.1 QA（`generator/perf/check35.py`、`generator/perf/mmqa.py`，可断点续跑）
+
+- 全矩阵：11 页 × 5 种宽度（360 / 390 / 768 / 1024 / 1440）× 12 套配色 × 浅 / 深 = **1320 次加载**，含目录、经文弹窗、说明与来源、图标记忆地图五种模式检查。记录到 4 次「经文弹窗超出视口」：1440 ocean 深色 wcf、360 ocean 深色 creeds、360 与 390 sunset 浅色 index。对相关页面重跑 3 轮（每轮 36 次加载）均为 0 问题。逐帧测量显示，手机底部弹窗入场时从下方 24px 滑入，约 200ms 内到位；记录值（底边 845 / 868，视口 844）正是动画进行中的位置，判定为测试取样时机造成的偶发，弹窗最终都在视口内。
+- 图标记忆地图：10 张地图 × 5 种模式，320 / 360 / 390 宽 × 12 套配色 × 浅 / 深 = **720 次加载、3816 项地图模式检查，问题 0**；全部地图卡片高度不超过一屏；点按图块跳转与脉冲全部正常。
+- 地图失效切换：10 种情形结果符合预期。
+- 审计：nonmatching 45（与以往版本一致）。
+
+### v3.4 → v3.5 → v3.5.1 性能（同一台机器、同一脚本；本地 gzip 服务器；负载有波动，给出两次测量）
+
+| 滚动 5 秒 | v3.4 | v3.5 | v3.5.1 |
+|---|---|---|---|
+| 手机 390px，index / wcf / wsc / recite / memory / creeds | 59.7–60.2 fps | 59.8–60.2 fps | 59.6–60.2 fps |
+| 手机 390px，wlc（大要理） | 60.1 fps，长任务 0 | 56.7 / 53.0 fps，长任务 179 / 217 ms | 59.9 / 59.6 fps，长任务 0 |
+| 电脑 1440px，7 页 | 59.7–60.2 fps | 60.0–60.2 fps | 60.0–60.2 fps |
+
+- 首屏 DOM 节点（390px）：v3.4 → v3.5.1，wcf 1725 → 1874，wlc 1162 → 1608，creeds 2016 → 2082（新增记忆地图的首个模式）；CLS 均为 0。
 
 ### ✅ v3.4 QA（`generator/perf/check34.py`，可断点续跑）
 
