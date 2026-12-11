@@ -420,7 +420,7 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
     const e=it.e&&(kind==='fit'||kind==='mini')?` data-e="${E(it.e)}"`:'',k=(it.dk?` data-k="${E(it.dk)}"`:'')+(it.kp?` data-kp="${E(it.kp)}" data-kt="${it.kt}"`:''),tt=kind==='full'?'':` title="${E(it.n+' '+it.f)}"`;
     let inner,cl;if(kind==='fit'){inner=`<b>${E(it.n)}</b><small>${E(it.s)}</small>`;cl='mt'}else if(kind==='mini'){inner=`<b>${E(it.n)}</b>`;cl='mt mi'+(e?' me':'')}else{inner=`<b>${E(it.n)}</b><span>${E(it.f)}</span>`;cl='mt mf'}
     return `<a class="${cl}" href="${E(it.h)}" style="${st}"${e}${k}${tt}>${inner}</a>`}
-  const grid=(its,idx,kind,c,cls)=>`<div class="${kind==='kw'?'mm-kws':'mm-g mm-'+kind}${cls?' '+cls:''}">`+idx.map((j,i)=>tile(its[j],i,idx.length,kind,c)).join('')+'</div>';
+  const grid=(its,idx,kind,c,cls)=>`<div class="${kind==='kw'?'mm-kws':'mm-g mm-'+kind}${idx.length>60?' big':''}${cls?' '+cls:''}">`+idx.map((j,i)=>tile(its[j],i,idx.length,kind,c)).join('')+'</div>';
   function render(sp,its){const k=sp.k,idx=sp.i||its.map((_,i)=>i);
     if(['fit','mini','full','kw'].includes(k))return grid(its,idx,k,null,sp.cls||'');
     if(k==='grp')return '<div class="mm-grp">'+sp.g.map(([nm,sub,c,x,e],i)=>`<details class="mm-gd" style="--c:${c};--i:${ix(i,sp.g.length)}"><summary><i aria-hidden="true">${e}</i><b>${E(nm)}</b><small>${E(sub)}</small></summary>`+grid(its,x,sp.ik||'mini',null,'')+'</details>').join('')+'</div>';

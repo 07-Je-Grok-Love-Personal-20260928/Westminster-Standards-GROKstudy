@@ -717,3 +717,10 @@ table.xref td:first-child{white-space:nowrap}table.xref td{vertical-align:top}ta
 .mm-gd{margin:0;overflow:visible}
 .mm-gd>summary{padding:6px 8px;font-weight:400}
 .mm-gd>summary::before{font-size:11px}
+/* v3.5.1: grids with >60 tiles (WSC/WLC/recite/memory/atlas) animate as one block — per-tile entrance cost too much style recalc on phones */
+.mmjs .mm-p:not(.in) .big :is(.mt,.mm-kw){opacity:1}.mmjs .mm-p:not(.in) .big{opacity:0}
+.mm-p.in .big :is(.mt,.mm-kw){animation:none}
+.mm-p.in .big{animation:mmBig .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes mmBig{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.mm .big .mt.tap{animation:mmTap .5s cubic-bezier(.3,1.5,.5,1) 0s!important}
+.no-motion .mm .big{opacity:1!important}@media (prefers-reduced-motion:reduce){.mm .big{opacity:1!important}}

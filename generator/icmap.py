@@ -26,7 +26,7 @@ def _tile(it,i,n,kind,c=None):
     else: inner=f'<b>{esc(it["n"])}</b><span>{esc(it.get("f") or it["s"])}</span>'; cl='mt mf'
     return f'<a class="{cl}" href="{esc(it["h"])}" style="{st}"{e}{k}{tt}>{inner}</a>'
 def _grid(items,idx,kind,c=None,cls=''):
-    n=len(idx); w='mm-kws' if kind=='kw' else f'mm-g mm-{kind}'
+    n=len(idx); w=('mm-kws' if kind=='kw' else f'mm-g mm-{kind}')+(' big' if n>60 else '')
     return f'<div class="{w}{(" "+cls) if cls else ""}">'+''.join(_tile(items[j],i,n,kind,c) for i,j in enumerate(idx))+'</div>'
 def render(spec,items):
     k=spec['k']; idx=spec.get('i') or list(range(len(items)))
