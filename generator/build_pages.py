@@ -4,11 +4,13 @@ import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import icmap
 from content_more import TIMELINE, TL_CATS, MAP
+from content_v37 import (INDEX_ROUTES, ASSEMBLY_BAND, COMPARE_SCALES, COMPARE_DISCUSS,
+    HISTORY_DISCUSS, MEMO_PLAN, GLOSSARY, apply_ref_fixes, ref_fix_srcnote)
 from content_atlas import MAPS, OVERVIEW, CONFESSIONS
 from atlas import mapblock, confession_chart
 from viz32 import river, density, acts_reel
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs')+'/'
-D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','standards.json')))
+D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','standards.json'))); _REF_NOTES=apply_ref_fixes(D)
 CRED=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs','assets','img','credits.json')))
 IMGSZ=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','imgsize.json')))
 def fig(fn,cap):
@@ -63,6 +65,11 @@ def build_index():
     b.append(part('入门：这是什么，怎样用','🚀','p-start','各页导航 · 标注系统 · 主题'))
     b.append(h2('图标记忆地图：全站一屏','🗺️','icmap'))
     b.append(icmap.index_map(PAGES))
+    b.append(h2('按读者入口','🚦','routes'))
+    b.append('<div class="grid g3">'+''.join(
+      f'<div class="card route rv" id="route-{r[1]}"><div class="big">{r[0]}</div><h3>{r[1]}</h3><p>{r[2]}</p><ol class="route-steps">'+
+      ''.join(f'<li><a href="{href}">{step}</a></li>' for step,href in r[3])+
+      '</ol></div>' for r in INDEX_ROUTES)+'</div>')
     b.append(h2('从这里开始','🚀','start'))
     cards=[('wcf.html','📘','信仰告白 · 逐章精解','原文 + 核心要义 + 圣经神学 + 圣约神学 + 欧陆对照 + 难点 + 应用 + 记忆钩子'),
            ('wlc.html','📗','大要理问答 · 196问','15个主题板块，牧者与成熟信徒的「讲道手册」'),
@@ -204,6 +211,11 @@ def build_history():
 <p>时间线、故事线、互动地图、人物与派别、文化区域——还原1640年代伦敦西敏寺里那场长达五年半的神学会议的<b>真实背景</b>与<b>真实情境</b>。</p></section>''')
     b.append(h2('图标记忆地图：37 个事件','🗺️','icmap'))
     b.append(icmap.history_map())
+    b.append(h2('西敏会议进程（1643–1649）','🎬','assembly'))
+    b.append('<p class="lead">横向时间带：点击节点跳到下方时间线对应条目，并与故事线、记忆地图互相高亮。</p>')
+    b.append('<div class="aband" id="aband" role="list">'+''.join(
+      f'<button type="button" class="aband-n" role="listitem" data-tl="{tl}" data-act="{i}" title="{esc(t)}"><span class="y">{esc(y)}</span><span class="t">{esc(t)}</span><small>{esc(d)}</small></button>'
+      for i,(y,t,d,tl) in enumerate(ASSEMBLY_BAND))+'</div>')
     b.append(h2('时间线（可筛选）','⏳','timeline'))
     b.append('<div class="filters" data-for="#tl">'+''.join(f'<button data-k="{k}" class="{"on" if k=="all" else ""}">{v}</button>' for k,v in TL_CATS)+'</div>')
     b.append('<div class="tl" id="tl">'+''.join(f'<div class="ev{" big" if big else ""}" id="tl{i}" data-cat="{cat}" style="--dot:{col}"><span class="y">{y}</span>{t}</div>' for i,(y,t,cat,col,big) in enumerate(TIMELINE,1))+'</div>')
@@ -233,6 +245,7 @@ def build_history():
           ('🇩🇪 普法尔茨','选帝侯腓德烈三世；海德堡大学','温暖、个人化的要理问答传统（“唯一的安慰”）','圣约神学先驱（乌尔西努、俄利维亚努）'),
           ('🇨🇭 日内瓦/瑞士','加尔文、贝扎、布林格','学院与流亡者网络；圣经注释传统','英格兰/苏格兰改教者的神学母校')]
     b.append('<div class="tbl rv"><table><thead><tr><th>区域</th><th>政治与教会结构</th><th>敬虔与文化特征</th><th>与西敏标准的关系</th></tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{x}</td>' for x in r)+'</tr>' for r in rows)+'</tbody></table></div>')
+    b.append(h2('讨论与复习','💬','discuss')); b.append(HISTORY_DISCUSS)
     open(OUT+'history.html','w').write(page('history.html','历史 · 地理 · 文化','\n'.join(b)))
 # ===================== ATLAS (v3.0) =====================
 def build_atlas():
@@ -309,6 +322,11 @@ def build_compare():
     b.append(h2('同一教义在三份文件中的位置','🧭','matrix'))
     mx=MX
     b.append('<div class="tbl rv"><table><thead><tr><th>教义</th><th>📘 WCF 章</th><th>📗 WLC 问</th><th>📙 WSC 问</th><th>📕 BC 条</th><th>📗 HC 问</th><th>📙 CD</th></tr></thead><tbody>'+''.join(f'<tr id="mx{k}">'+''.join(f'<td>{"<b>"+x+"</b>" if i==0 else x}</td>' for i,x in enumerate(r))+'</tr>' for k,r in enumerate(mx,1))+'</tbody></table></div>')
+    b.append('<div class="mx-cards" id="mxcards">'+''.join(
+      f'<div class="card mx-card rv" id="mxc{k}"><h3>{r[0]}</h3><ul class="mx-list">'
+      +f'<li><b>📘 WCF</b> {r[1]}</li><li><b>📗 WLC</b> {r[2]}</li><li><b>📙 WSC</b> {r[3]}</li>'
+      +f'<li><b>📕 BC</b> {r[4]}</li><li><b>📗 HC</b> {r[5]}</li><li><b>📙 CD</b> {r[6]}</li>'
+      +'</ul></div>' for k,r in enumerate(mx,1))+'</div>')
     b.append('<p class="muted">对应关系为学习用的参考索引（并非逐字对应）。BC=比利时信条，HC=海德堡要理问答，CD=多特信经。</p>')
     b.append(part('与其他信条：欧陆、美国修订与普世信经','🇳🇱','p-other'))
     b.append(h2('西敏标准 vs 三项联合信条','🇳🇱','vs3fu'))
@@ -338,6 +356,7 @@ def build_compare():
     b.append(h2('与三大普世信经的关系','🕊️','ecumenical'))
     b.append('<p>《比利时信条》第9条说：“在这一教义上，我们甘愿接受《使徒信经》、《尼西亚信经》和《亚他拿修信经》，以及其他与它们不相悖，且受到教父们一致认可的信经。”（ccifellowship.org 原文）西敏标准没有单独列出普世信经，但其三一论（WCF 2.3）与基督论（WCF 8.2）完全承接尼西亚与迦克墩的界线；小要理问答末尾所附的主祷文、十诫与使徒信经（历史上常随印本附录）也显示其大公根基。</p>')
     b.append('<div class="tbl rv"><table><thead><tr><th>普世信经</th><th>核心</th><th>西敏标准中的回响</th></tr></thead><tbody><tr><td><b>使徒信经</b></td><td>三一架构的洗礼信仰告白</td><td>WLC/WSC「当信什么」部分的骨架；HC 23–58 逐句讲解</td></tr><tr><td><b>尼西亚信经</b></td><td>子与父同质；圣灵是主</td><td>WCF 2.3“同享一个本质、相同的权能、同样的永恒”；WLC 9–11</td></tr><tr><td><b>亚他那修信经</b></td><td>三一与基督二性的精确表述</td><td>WCF 8.2 两性“没有相互转化、没有结合成一个、也没有混在一起”；WLC 36–40</td></tr></tbody></table></div>')
+    b.append(h2('讨论与复习','💬','discuss')); b.append(COMPARE_DISCUSS)
     open(OUT+'compare.html','w').write(page('compare.html','深度对比','\n'.join(b)))
 # ===================== MEMORY =====================
 def build_memory():
@@ -348,6 +367,12 @@ def build_memory():
     b.append(part('起步：进度与全局','📈','p-start'))
     b.append(h2('图标记忆地图：记忆训练','🗺️','icmap'))
     b.append(icmap.memory_map())
+    b.append(h2('背诵计划与今日复习','📅','plan'))
+    b.append('<div class="card rv" id="memoPlan"><p class="lead">阶梯：小要理 → 大要理 → 信仰告白。依据本机「已背」记录，按 1 / 3 / 7 / 14 天间隔列出「今天复习」。全部保存在本机浏览器。</p>'
+      +'<div class="plan-stages" id="planStages"></div>'
+      +'<h3 id="today">今天复习</h3><ul class="today-list" id="todayList"><li class="muted">打开本页后自动根据已背记录生成。</li></ul>'
+      +'<p class="muted small">在背诵版或问答页点「☆ 标记」即记入计划；清除浏览器数据会重置。</p></div>')
+    b.append('<script type="application/json" id="memoPlanData">'+json.dumps(MEMO_PLAN,ensure_ascii=False)+'</script>')
     b.append(h2('我的背诵进度','📈','progress'))
     b.append('<div class="rings">'+''.join(f'<div class="pring rv" data-ring="{p}" data-total="{t}" style="--c:{c}"><svg viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="45"/><circle class="fgc" cx="55" cy="55" r="45" stroke-dasharray="283" stroke-dashoffset="283"/></svg><b>0 / {t}</b><span>{n}</span></div>' for p,t,c,n in [('wsc-',107,'var(--a3)','📙 小要理问答'),('wlc-',196,'var(--a2)','📗 大要理问答'),('wcf-',172,'var(--a1)','📘 信仰告白（节）')])+'</div>')
     b.append('<p class="muted">在<a href="recite.html">背诵版</a>或问答页点击「☆ 标记」，进度自动保存在本机。</p>')
@@ -420,9 +445,15 @@ def build_sources():
     links=[('欧陆改革宗','https://canrc.org','Canadian Reformed Churches'),('欧陆改革宗','https://www.urcna.org','United Reformed Churches in North America'),('欧陆改革宗','https://heritagereformed.com','Heritage Reformed Congregations'),('欧陆改革宗','https://www.prca.org','Protestant Reformed Churches in America'),('长老会改革宗','https://opc.org','Orthodox Presbyterian Church（含西敏标准英文本）'),('神学院','https://www.wts.edu','Westminster Theological Seminary（含 WCF 英文本 wts.edu/wcf）'),('神学院','https://crts.edu','Canadian Reformed Theological Seminary'),('神学院','https://canadianreformedseminary.ca','Canadian Reformed Seminary'),('中文','https://ccifellowship.org','中国改革宗教会（敬拜手册、海德堡要理问答证道）'),('中文','https://www.ccreformed.org','洛杉矶改革宗·恩约教会'),('中文','https://www.reformedbeginner.net','改革宗初学者'),('中文','https://rtf-usa.com','RTF-USA 改革宗翻译社')]
     b.append('<div class="grid g4">'+''.join(f'<a class="card navcard" href="{u}" target="_blank" rel="noopener"><span class="pill">{k}</span><h3 style="font-size:16px">{u.replace("https://","")}</h3><p>{d}</p></a>' for k,u,d in links)+'</div>')
     b.append(h2('版本记录','🗂️','versions'))
-    b.append('<div class="tl"><div class="ev" style="--dot:var(--a3)"><span class="y">v3.5.1 · 2026-12-11</span>性能修正：图块超过 60 个的地图模式（大/小要理问答、背诵版、记忆训练、地图集地点）改为整块入场动画，手机滚动不再出现长任务。</div>'+'<div class="ev big" style="--dot:var(--a1)"><span class="y">v3.5 · 2026-11-29</span>图标记忆地图：十个页面（总览、历史、地图集、信仰告白、大/小要理问答、深度对比、背诵版、记忆训练、信经与联合信条）各加一张<b>可切换五种模式</b>的图标记忆地图（一屏图块 · 完整标题 · 分组/板块 · 结构脉络 · 关键词谱等），尽量一屏看全；图块入场错落动画、切换过渡、点按脉冲（尊重「减少动态」）；背诵进度在地图上即时显示 ✔。</div>'+'<div class="ev big" style="--dot:var(--a2)"><span class="y">v3.4 · 2026-11-29</span>经文：全站 <b>一万三千多处</b>经文出处（正文括注、证明经文脚注、信条脚注、范围与列表）都可点按，弹出经文小窗（再点一次、✕、Esc 或点空白处关闭；手机上从底部滑出）；约一千节最常引用的经文用<b>和合本修订版</b>（在香港圣经公会免申请引用范围内），其余标明为<b>和合本（1919，公有领域）</b>，经文按书卷分包、点按时才加载。说明：每页关于来源、转换、译本与许可的说明统一移到页面最底部可折叠的「说明与来源」，目录最后一项可直达，页首与正文直接从内容开始。内容：信经页新增「西敏标准对照索引」（比利时信条各条、海德堡各主日、多特各项 → 信仰告白章 → 小/大要理问号）；总览新增「最常被引用的证明经文」；记忆训练新增「信仰告白 33 章要点卡片」。配色：新增「炫彩」「春野」两套（共 12 套）。v3.3 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114" target="_blank" rel="noopener">GitHub Release v3.3-20261114</a>。</div><div class="ev big" style="--dot:var(--a1)"><span class="y">v3.3 · 2026-11-14</span>目录：每页改为<b>三级目录</b>——一级加序号（一、二、三…），二级、三级可逐级折叠（▸ 箭头），顶部「⊞ 全部展开 / ⊟ 全部折叠」；目录可<b>拖动右边缘横向拉宽拉窄</b>（220px 至屏幕 60%，鼠标、触屏、键盘 ←/→ 均可，宽度记在本机，双击恢复默认）；长标题单行显示、被截断时悬停显示全文；滚动时自动高亮当前位置并展开其上级。各页重新分组：信仰告白按七大板块分组、章为二级、每一节为三级；大/小要理按「当信什么 / 当尽本分」分组、问为三级；地图集按欧陆 / 不列颠 / 走向世界分组；总览、深度对比、记忆训练也分为三个大部分，页面上的一级标题同步加序号。v3.2 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.2-20261114" target="_blank" rel="noopener">GitHub Release v3.2-20261114</a>。</div><div class="ev big" style="--dot:var(--a3)"><span class="y">v3.2 · 2026-11-14</span>地图：实景地图改为 <b>14 个免密钥地图源</b>（OpenStreetMap 及德国/法国镜像、HOT、CyclOSM、OpenTopoMap、Esri 街道/浅灰/深灰/国家地理/卫星、NASA 蓝色弹珠、高德地图/高德卫星），「⚡自动」先并行测速、按快慢排序，失败自动换下一家；高德采用 GCJ-02，切换时标记自动校正；离线 Natural Earth 底图加经纬网与海名；右上角分组切换 + ↻ 重新测速；地图集新增「地图源体检」。新增三幅地图：多特（1618）vs 西敏（1643）、苏格兰盟约之地（1638–1690）、改革宗信仰来到东亚（1842–1885），共 8 幅；每幅图新增「🎬 情景讲解」分镜，另有三幅动画情景图（三王国关系、文件诞生流程、两场会议的组成）。内容：总览新增「救赎历史之河」动态图；深度对比新增「同一真理 · 三种密度」——称义、恩典之约、成圣、神、信心五项教义在三份文件中的原文逐字并排与字数对比；历史页新增六幕分镜。标注：新增「🔦 重点模式」（只亮标注）与「🙈 遮挡背诵」（荧光/定义/日期变空格，点击揭晓），图例加「三遍法」。体验：导航按钮、目录标题、面板、地图控件适度毛玻璃（低配设备与减少动态效果时自动关闭，可在主题面板关闭）；配色更活泼（标题图标与统计卡三色轮换）。v3.1 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.1-20261023" target="_blank" rel="noopener">GitHub Release v3.1-20261023</a>。</div><div class="ev big" style="--dot:var(--a2)"><span class="y">v3.1 · 2026-10-23</span>流畅度：长页面改为渐进加载（信仰告白首屏 DOM 节点 8572 → 约 1300，大要理 5193 → 约 1000，背诵版 7452 → 约 1200），去掉 Lenis 改用浏览器原生滚动，去掉顶栏毛玻璃与滤镜动画，阅读进度改用 CSS 滚动时间线，图片改为 WebP 并异步解码，站内链接预渲染（Speculation Rules）+ 跨页 View Transitions。新增 4 套配色（水墨 · 樱粉 · 皇家 · 北境，共 10 套 × 浅/深），主题面板改为浅/深双色预览卡。标注系统新增「红色字＝信条拒绝的错误立场」、定义自动蓝底、应用首句绿底、「而是 / 所以」双下划线，图例分组；中文排版优化（行高、字距、行宽、标题层级、中英文间距）。新增「经文版图」统计图（全部经文出处按书卷计数、新旧约占比）。</div><div class="ev big" style="--dot:var(--a1)"><span class="y">v3.0 · 2026-10-23</span>聚焦「历史 · 地图 · 文化」：新增<a href="atlas.html">🧭 地图集</a>（宗教改革欧洲、1640年代不列颠群岛、伦敦西敏区与耶路撒冷厅、西敏标准的全球旅程、欧陆改革宗 vs 长老会地理），每张图都有离线可用的手绘示意图（动画路线与地标）和可缩放的实景地图（自带 Natural Earth 底图 + 三家免密钥瓦片自动切换）、本图时间线、文化特征与来源；主要信条年代图；右下角悬浮导航（首页/目录/后退/前进/顶部/底部 + 阅读进度）；页面间视图过渡与悬停预取；新增「史卷」配色；标注系统扩充（年代、地名、人物、蓝/绿底、双下划线、左色条段落）；信仰告白页渲染分块以减少长任务。v2.1 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v2.1-20261022" target="_blank" rel="noopener">GitHub Release v2.1-20261022</a>。</div><div class="ev" style="--dot:#0891b2"><span class="y">v2.1 · 2026-10-22</span>流程图与思维导图改为构建时预渲染的 SVG（页面不再运行 Mermaid，颜色随主题切换）；Mermaid / Leaflet / Lenis 全部自托管，不依赖 CDN（只有地图底图来自 OpenStreetMap）；大、小要理问答每个板块新增「圣约神学 · 长老会正统 · 生活应用」三个视角；记忆训练新增大要理结构口诀与「十诫解释八规则」口诀。v2.0 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v2.0-20261021" target="_blank" rel="noopener">GitHub Release v2.0-20261021</a>。</div><div class="ev" style="--dot:#7c3aed"><span class="y">v2.0 · 2026-10-21</span>性能重构（移除大面积毛玻璃与模糊动画、Mermaid/Leaflet 按需懒加载、content-visibility、rAF 节流、脚本 defer、电脑端丝滑滚动）；5 套配色 × 浅/深/跟随系统；全站统一标注系统与图例；每章新增「长老会正统」与「常见误解」；1647 原文 vs 美国修订本对照；救恩次序链、篇幅统计图、环形图、韦恩图、背诵进度环；引文规范（“ ”=逐字原文，「 」=概括）并全面复核。v1.0 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v1.0-20261020" target="_blank" rel="noopener">GitHub Release v1.0-20261020</a>。</div><div class="ev" style="--dot:#16a34a"><span class="y">v1.0 · 2026-10-20</span>首次发布：总览（整本圣经/圣约神学/思维导图/欧陆视角/多视角）、历史地理（时间线/故事线/Leaflet地图/人物/文化区域）、信仰告白33章逐章精解、大要理196问与小要理107问分组精解、深度对比、背诵版、记忆训练、信经与三项联合信条原文、来源页。</div></div>')
+    b.append('<div class="tl"><div class="ev big" style="--dot:var(--a1)"><span class="y">v3.7 · 2026-12-12</span>按审查清单完成 12 项：手机问答排版、14 处经文勘误、讨论与复习、逐问要点、信经结构图与西敏对应、背诵工具条收合、背诵计划与今日复习、会议进程时间带、结构对照条、读者入口、术语词典、紧凑边距。</div><div class="ev" style="--dot:var(--a3)"><span class="y">v3.5.1 · 2026-12-11</span>性能修正：图块超过 60 个的地图模式（大/小要理问答、背诵版、记忆训练、地图集地点）改为整块入场动画，手机滚动不再出现长任务。</div>'+'<div class="ev big" style="--dot:var(--a1)"><span class="y">v3.5 · 2026-11-29</span>图标记忆地图：十个页面（总览、历史、地图集、信仰告白、大/小要理问答、深度对比、背诵版、记忆训练、信经与联合信条）各加一张<b>可切换五种模式</b>的图标记忆地图（一屏图块 · 完整标题 · 分组/板块 · 结构脉络 · 关键词谱等），尽量一屏看全；图块入场错落动画、切换过渡、点按脉冲（尊重「减少动态」）；背诵进度在地图上即时显示 ✔。</div>'+'<div class="ev big" style="--dot:var(--a2)"><span class="y">v3.4 · 2026-11-29</span>经文：全站 <b>一万三千多处</b>经文出处（正文括注、证明经文脚注、信条脚注、范围与列表）都可点按，弹出经文小窗（再点一次、✕、Esc 或点空白处关闭；手机上从底部滑出）；约一千节最常引用的经文用<b>和合本修订版</b>（在香港圣经公会免申请引用范围内），其余标明为<b>和合本（1919，公有领域）</b>，经文按书卷分包、点按时才加载。说明：每页关于来源、转换、译本与许可的说明统一移到页面最底部可折叠的「说明与来源」，目录最后一项可直达，页首与正文直接从内容开始。内容：信经页新增「西敏标准对照索引」（比利时信条各条、海德堡各主日、多特各项 → 信仰告白章 → 小/大要理问号）；总览新增「最常被引用的证明经文」；记忆训练新增「信仰告白 33 章要点卡片」。配色：新增「炫彩」「春野」两套（共 12 套）。v3.3 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114" target="_blank" rel="noopener">GitHub Release v3.3-20261114</a>。</div><div class="ev big" style="--dot:var(--a1)"><span class="y">v3.3 · 2026-11-14</span>目录：每页改为<b>三级目录</b>——一级加序号（一、二、三…），二级、三级可逐级折叠（▸ 箭头），顶部「⊞ 全部展开 / ⊟ 全部折叠」；目录可<b>拖动右边缘横向拉宽拉窄</b>（220px 至屏幕 60%，鼠标、触屏、键盘 ←/→ 均可，宽度记在本机，双击恢复默认）；长标题单行显示、被截断时悬停显示全文；滚动时自动高亮当前位置并展开其上级。各页重新分组：信仰告白按七大板块分组、章为二级、每一节为三级；大/小要理按「当信什么 / 当尽本分」分组、问为三级；地图集按欧陆 / 不列颠 / 走向世界分组；总览、深度对比、记忆训练也分为三个大部分，页面上的一级标题同步加序号。v3.2 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.2-20261114" target="_blank" rel="noopener">GitHub Release v3.2-20261114</a>。</div><div class="ev big" style="--dot:var(--a3)"><span class="y">v3.2 · 2026-11-14</span>地图：实景地图改为 <b>14 个免密钥地图源</b>（OpenStreetMap 及德国/法国镜像、HOT、CyclOSM、OpenTopoMap、Esri 街道/浅灰/深灰/国家地理/卫星、NASA 蓝色弹珠、高德地图/高德卫星），「⚡自动」先并行测速、按快慢排序，失败自动换下一家；高德采用 GCJ-02，切换时标记自动校正；离线 Natural Earth 底图加经纬网与海名；右上角分组切换 + ↻ 重新测速；地图集新增「地图源体检」。新增三幅地图：多特（1618）vs 西敏（1643）、苏格兰盟约之地（1638–1690）、改革宗信仰来到东亚（1842–1885），共 8 幅；每幅图新增「🎬 情景讲解」分镜，另有三幅动画情景图（三王国关系、文件诞生流程、两场会议的组成）。内容：总览新增「救赎历史之河」动态图；深度对比新增「同一真理 · 三种密度」——称义、恩典之约、成圣、神、信心五项教义在三份文件中的原文逐字并排与字数对比；历史页新增六幕分镜。标注：新增「🔦 重点模式」（只亮标注）与「🙈 遮挡背诵」（荧光/定义/日期变空格，点击揭晓），图例加「三遍法」。体验：导航按钮、目录标题、面板、地图控件适度毛玻璃（低配设备与减少动态效果时自动关闭，可在主题面板关闭）；配色更活泼（标题图标与统计卡三色轮换）。v3.1 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.1-20261023" target="_blank" rel="noopener">GitHub Release v3.1-20261023</a>。</div><div class="ev big" style="--dot:var(--a2)"><span class="y">v3.1 · 2026-10-23</span>流畅度：长页面改为渐进加载（信仰告白首屏 DOM 节点 8572 → 约 1300，大要理 5193 → 约 1000，背诵版 7452 → 约 1200），去掉 Lenis 改用浏览器原生滚动，去掉顶栏毛玻璃与滤镜动画，阅读进度改用 CSS 滚动时间线，图片改为 WebP 并异步解码，站内链接预渲染（Speculation Rules）+ 跨页 View Transitions。新增 4 套配色（水墨 · 樱粉 · 皇家 · 北境，共 10 套 × 浅/深），主题面板改为浅/深双色预览卡。标注系统新增「红色字＝信条拒绝的错误立场」、定义自动蓝底、应用首句绿底、「而是 / 所以」双下划线，图例分组；中文排版优化（行高、字距、行宽、标题层级、中英文间距）。新增「经文版图」统计图（全部经文出处按书卷计数、新旧约占比）。</div><div class="ev big" style="--dot:var(--a1)"><span class="y">v3.0 · 2026-10-23</span>聚焦「历史 · 地图 · 文化」：新增<a href="atlas.html">🧭 地图集</a>（宗教改革欧洲、1640年代不列颠群岛、伦敦西敏区与耶路撒冷厅、西敏标准的全球旅程、欧陆改革宗 vs 长老会地理），每张图都有离线可用的手绘示意图（动画路线与地标）和可缩放的实景地图（自带 Natural Earth 底图 + 三家免密钥瓦片自动切换）、本图时间线、文化特征与来源；主要信条年代图；右下角悬浮导航（首页/目录/后退/前进/顶部/底部 + 阅读进度）；页面间视图过渡与悬停预取；新增「史卷」配色；标注系统扩充（年代、地名、人物、蓝/绿底、双下划线、左色条段落）；信仰告白页渲染分块以减少长任务。v2.1 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v2.1-20261022" target="_blank" rel="noopener">GitHub Release v2.1-20261022</a>。</div><div class="ev" style="--dot:#0891b2"><span class="y">v2.1 · 2026-10-22</span>流程图与思维导图改为构建时预渲染的 SVG（页面不再运行 Mermaid，颜色随主题切换）；Mermaid / Leaflet / Lenis 全部自托管，不依赖 CDN（只有地图底图来自 OpenStreetMap）；大、小要理问答每个板块新增「圣约神学 · 长老会正统 · 生活应用」三个视角；记忆训练新增大要理结构口诀与「十诫解释八规则」口诀。v2.0 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v2.0-20261021" target="_blank" rel="noopener">GitHub Release v2.0-20261021</a>。</div><div class="ev" style="--dot:#7c3aed"><span class="y">v2.0 · 2026-10-21</span>性能重构（移除大面积毛玻璃与模糊动画、Mermaid/Leaflet 按需懒加载、content-visibility、rAF 节流、脚本 defer、电脑端丝滑滚动）；5 套配色 × 浅/深/跟随系统；全站统一标注系统与图例；每章新增「长老会正统」与「常见误解」；1647 原文 vs 美国修订本对照；救恩次序链、篇幅统计图、环形图、韦恩图、背诵进度环；引文规范（“ ”=逐字原文，「 」=概括）并全面复核。v1.0 存档：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v1.0-20261020" target="_blank" rel="noopener">GitHub Release v1.0-20261020</a>。</div><div class="ev" style="--dot:#16a34a"><span class="y">v1.0 · 2026-10-20</span>首次发布：总览（整本圣经/圣约神学/思维导图/欧陆视角/多视角）、历史地理（时间线/故事线/Leaflet地图/人物/文化区域）、信仰告白33章逐章精解、大要理196问与小要理107问分组精解、深度对比、背诵版、记忆训练、信经与三项联合信条原文、来源页。</div></div>')
     b.append(h2('图片署名','🖼️','credits'))
     b.append('<ul>'+''.join(f'<li><a href="{m["page"]}" target="_blank" rel="noopener">{esc(m["title"])}</a> — {esc(m["license"])}</li>' for m in CRED.values())+'</ul>')
+    b.append(h2('术语小词典','📚','glossary'))
+    b.append('<p class="lead">站内高亮的术语集中释义（取自本站已有解读）。正文中术语首次出现处可点开。</p>')
+    b.append('<div class="glossary" id="glossary">'+''.join(
+      f'<details class="gloss"><summary><span class="c-term">{esc(t)}</span></summary><div class="dbody">{esc(d)}</div></details>'
+      for t,d in GLOSSARY)+'</div>')
+    b.append(ref_fix_srcnote(_REF_NOTES))
     open(OUT+'sources.html','w').write(page('sources.html','来源 · 致谢 · 版本','\n'.join(b)))
 if __name__=='__main__':
     build_index(); build_history(); build_atlas(); build_compare(); build_memory(); build_sources(); print('pages ok')

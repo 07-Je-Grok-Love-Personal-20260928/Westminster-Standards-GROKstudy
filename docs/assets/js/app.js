@@ -26,6 +26,7 @@ $$('#modeSeg button').forEach(b=>b.addEventListener('click',()=>{LS.set('mode',b
 const GLASS_OK=()=>!RM&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)'))&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4;
 const OPTS={motion:{get:()=>LS.get('motion','on')!=='off',set:v=>{LS.set('motion',v?'on':'off');root.classList.toggle('no-motion',!v);applyGlass()}},
   glass:{get:()=>LS.get('glass','on')!=='off',set:v=>{LS.set('glass',v?'on':'off');applyGlass()}},
+  compact:{get:()=>LS.get('compact','off')==='on',set:v=>{LS.set('compact',v?'on':'off');root.classList.toggle('compact',v)}},
   skim:{get:()=>root.classList.contains('skim'),set:v=>{root.classList.toggle('skim',v);v&&OPTS.cloze.get()&&OPTS.cloze.set(false)}},
   cloze:{get:()=>root.classList.contains('cloze'),set:v=>{root.classList.toggle('cloze',v);if(!v)$$('.rev').forEach(e=>e.classList.remove('rev'));v&&OPTS.skim.get()&&OPTS.skim.set(false)}}};
 function applyGlass(){root.classList.toggle('glass',GLASS_OK()&&OPTS.glass.get()&&OPTS.motion.get())}
@@ -62,7 +63,7 @@ toc?.addEventListener('click',e=>{const tg=e.target.closest('.tg');if(tg){e.prev
 toc?.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(!a)return;const t=a.querySelector('.tt');if(!t)return;if(t.scrollWidth>t.clientWidth+1)a.title=t.textContent;else a.removeAttribute('title')});
 /* expand / collapse all; after "collapse all" the scroll-spy stops re-opening branches until the reader scrolls again */
 let holdOpen=false;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,e=>{if(holdOpen&&!(tocBox&&tocBox.contains(e.target)))holdOpen=false},{passive:true}));
-tocBox?.addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;const o=b.dataset.tc==='open';NODES.forEach(n=>n.open=o?n.kids.length>0:false);holdOpen=!o;renderToc()});
+tocBox?.addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;if(b.dataset.tc==='l1'){tocBox.classList.toggle('l1-only');b.classList.toggle('on',tocBox.classList.contains('l1-only'));return}const o=b.dataset.tc==='open';NODES.forEach(n=>n.open=o?n.kids.length>0:false);holdOpen=!o;renderToc()});
 const tf=$('#tocFilter');if(tf)tf.addEventListener('input',()=>{const v=tf.value.trim().toLowerCase();if(!v){renderToc();return}
   const hit=NODES.filter(n=>n.t.toLowerCase().includes(v)&&shownRoot(rootOf(n))).slice(0,150);
   toc.innerHTML=hit.length?hit.map(n=>`<li class="t${Math.min(n.d+1,3)} flat"><div class="tr"><span class="tg0"></span><a href="#${n.id}">${n.num?`<span class="tn">${n.num}</span>`:''}<span class="tt">${tEsc(n.t)}</span>${n.par?`<small class="tp">${tEsc(n.par.t)}</small>`:''}</a></div></li>`).join(''):'<li class="none">没有匹配的条目</li>'});
@@ -163,8 +164,8 @@ $$('.filters[data-for]').forEach(f=>{f.addEventListener('click',e=>{const b=e.ta
 
 /* ---------- memorised marks + progress rings ---------- */
 const done=LS.get('done',{});
-const paintMemo=m=>{const k=m.dataset.k;m.classList.toggle('done',!!done[k]);m.textContent=done[k]?'✔ 已背':'☆ 标记'};const paintMemos=sc=>$$('.memo',sc).forEach(paintMemo);paintMemos(document);
-document.addEventListener('click',e=>{const m=e.target.closest('.memo');if(!m)return;e.stopPropagation();const k=m.dataset.k;done[k]=!done[k];paintMemo(m);LS.set('done',done);updateCount()});
+const paintMemo=m=>{const k=m.dataset.k;const on=!!done[k];m.classList.toggle('done',on);m.textContent=on?'✔ 已背':'☆ 标记';m.setAttribute('aria-pressed',on?'true':'false')};const paintMemos=sc=>$$('.memo',sc).forEach(paintMemo);paintMemos(document);
+document.addEventListener('click',e=>{const m=e.target.closest('.memo');if(!m)return;e.stopPropagation();const k=m.dataset.k;done[k]=!done[k];paintMemo(m);LS.set('done',done);const dates=LS.get('doneDates',{});if(done[k])dates[k]=Date.now();else delete dates[k];LS.set('doneDates',dates);updateCount();if(window.__refreshPlan)window.__refreshPlan()});
 function updateCount(){$$('[data-count]').forEach(el=>{const p=el.dataset.count;el.textContent=Object.keys(done).filter(k=>done[k]&&k.startsWith(p)).length});
   $$('.pring[data-ring]').forEach(r=>{const p=r.dataset.ring,tot=+r.dataset.total;const n=Object.keys(done).filter(k=>done[k]&&k.startsWith(p)).length;const c=r.querySelector('.fgc');const L=2*Math.PI*45;c.style.strokeDasharray=L;c.style.strokeDashoffset=L*(1-Math.min(1,n/tot));r.querySelector('b').textContent=n+' / '+tot})}
 updateCount();
@@ -448,4 +449,97 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
 /* ---------- page hooks ---------- */
 if(window.__pageInit)window.__pageInit();
 const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-8}
+})();
+
+/* ---------- v3.7 features ---------- */
+(function(){
+  /* recite toolbar: expander + auto-hide on scroll down */
+  const bar=$('#rbar'), more=$('#rMore'), extra=$('#rExtra');
+  if(bar&&more&&extra){
+    const narrow=()=>matchMedia('(max-width:700px)').matches;
+    const sync=()=>{if(!narrow()){extra.hidden=false;more.setAttribute('aria-expanded','true');return}
+      const open=more.getAttribute('aria-expanded')==='true';extra.hidden=!open};
+    more.addEventListener('click',()=>{const open=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',open?'true':'false');sync()});
+    sync(); addEventListener('resize',sync,{passive:true});
+    let lastY=scrollY, cool=0;
+    addEventListener('scroll',()=>{if(!narrow()){bar.classList.remove('auto-hide');return}
+      const y=scrollY, now=performance.now();
+      if(y>lastY+8 && y>80){bar.classList.add('auto-hide'); cool=now+400}
+      else if(y<lastY-8 || y<40){if(now>cool)bar.classList.remove('auto-hide')}
+      lastY=y;
+    },{passive:true});
+  }
+
+  /* memorization plan + today review */
+  function dayStart(ts){const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()}
+  function refreshPlan(){
+    const box=$('#planStages'), list=$('#todayList'), raw=$('#memoPlanData');
+    if(!box||!raw)return;
+    let plan; try{plan=JSON.parse(raw.textContent)}catch(e){return}
+    const done=LS.get('done',{}), dates=LS.get('doneDates',{});
+    const today=dayStart(Date.now());
+    box.innerHTML=plan.stages.map(s=>{
+      const keys=Object.keys(done).filter(k=>k.startsWith(s.prefix)&&done[k]);
+      const n=s.id==='wcf'?new Set(keys.map(k=>k.split('-')[1])).size:keys.length;
+      const pct=Math.min(100,Math.round(n/s.total*100));
+      return `<div class="plan-stage"><div><b>${s.emoji} ${s.title}</b><div class="muted small">建议约 ${s.weeks} 周 · 已背 ${n}/${s.total}</div></div><div><b>${pct}%</b></div></div>`;
+    }).join('');
+    const due=[];
+    for(const [k,ts] of Object.entries(dates)){
+      if(!done[k])continue;
+      const elapsed=Math.floor((today-dayStart(ts))/86400000);
+      const hit=plan.intervals.some(iv=>elapsed===iv)||elapsed>plan.intervals[plan.intervals.length-1]&&((elapsed-plan.intervals[plan.intervals.length-1])%14===0);
+      if(hit||elapsed===0) due.push({k,elapsed});
+    }
+    due.sort((a,b)=>a.elapsed-b.elapsed);
+    if(!due.length){list.innerHTML='<li class="muted">暂无到期复习。去标记几题「已背」后，过 1/3/7/14 天会回到这里。</li>';return}
+    list.innerHTML=due.slice(0,40).map(({k,elapsed})=>{
+      const href=k.startsWith('wsc-')?`wsc.html#q${k.slice(4)}`:k.startsWith('wlc-')?`wlc.html#q${k.slice(4)}`:k.startsWith('wcf-')?`wcf.html#c${k.split('-')[1]}`:'recite.html';
+      return `<li><a href="${href}">${k}</a> <span class="muted">· 已过 ${elapsed} 天</span></li>`;
+    }).join('');
+  }
+  window.__refreshPlan=refreshPlan; refreshPlan();
+
+  /* history: assembly band ↔ timeline ↔ story */
+  const band=$$('.aband-n');
+  if(band.length){
+    const clear=()=>{$$('.aband-n.on,.tl .ev.on,.story-act.on').forEach(e=>e.classList.remove('on'))};
+    band.forEach(b=>b.addEventListener('click',()=>{
+      clear(); b.classList.add('on');
+      const id='tl'+b.dataset.tl; const ev=document.getElementById(id);
+      if(ev){ev.classList.add('on');ev.scrollIntoView({behavior:'smooth',block:'center'})}
+      const act=document.getElementById('story'+b.dataset.act);
+      if(act) act.classList.add('on');
+    }));
+    $$('.story-act').forEach(s=>s.addEventListener('click',()=>{
+      clear(); s.classList.add('on');
+      const n=s.dataset.story;
+      const btn=$(`.aband-n[data-act="${n}"]`);
+      if(btn){btn.classList.add('on');btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+    }));
+  }
+
+  /* glossary: first-occurrence clickable + popover */
+  (function(){
+    const raw=$('#glossData'); if(!raw)return;
+    let G; try{G=JSON.parse(raw.textContent)}catch(e){return}
+    const seen=new Set();
+    $$('.c-term').forEach(el=>{
+      const t=el.textContent.trim(); if(!G[t]||seen.has(t))return; seen.add(t);
+      el.dataset.gloss=t; el.title='点击查看释义';
+      el.addEventListener('click',e=>{
+        e.preventDefault(); e.stopPropagation();
+        let pop=$('.gloss-pop'); if(pop)pop.remove();
+        pop=document.createElement('div'); pop.className='gloss-pop'; pop.setAttribute('role','dialog');
+        pop.innerHTML=`<b>${t}</b><p style="margin:.4em 0 0">${G[t]}</p><p class="muted small" style="margin:.5em 0 0"><a href="sources.html#glossary">术语小词典</a></p>`;
+        document.body.appendChild(pop);
+        const r=el.getBoundingClientRect();
+        let top=r.bottom+8, left=Math.min(r.left, innerWidth-320);
+        if(top+120>innerHeight) top=Math.max(8,r.top-130);
+        pop.style.top=top+'px'; pop.style.left=Math.max(8,left)+'px';
+        const close=ev=>{if(!pop.contains(ev.target)&&ev.target!==el){pop.remove();removeEventListener('click',close,true)}};
+        setTimeout(()=>addEventListener('click',close,true),0);
+      });
+    });
+  })();
 })();

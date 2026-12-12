@@ -6,6 +6,9 @@ import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from content_wcf import WCF
 from content_more import WSC_GROUPS, WLC_GROUPS
+from content_v37 import (apply_ref_fixes, ref_fix_srcnote, wcf_discuss, cat_discuss,
+    q_annot, creed_wcf_line, BC_STRUCT, HC_STRUCT, CD_STRUCT, CREED_HC_MAP, MEMO_PLAN,
+    CREEDS_DISCUSS)
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs')+'/'
 D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','standards.json')))
 C=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','cci_struct.json')))
@@ -105,15 +108,17 @@ def build_wcf():
 {cvb(tb,0.2)}
 {cvb(f"""<div class="grid g2">{callout('mem-pt','🧠 记忆钩子',c['mem'])}{callout('warn-pt','🚫 常见误解',WARN[n])}</div>
 {am}
-{lzd('🔗 对照三项联合信条原文（ccifellowship.org）','<div class="dbody">'+contin(c)+'</div>')}""")}''')
+{lzd('🔗 对照三项联合信条原文（ccifellowship.org）','<div class="dbody">'+contin(c)+'</div>')}{wcf_discuss(n)}""")}''')
         parts.append(f'''<section class="sec" id="c{n}" data-search>
 {h2(f"第{cn(n)}章 {esc(ch['title'])}",c['icon'],None,f"{n}. {ch['title']}")}
 {chap if n<=2 else lzb(chap,pre=260)}
 </section>''')
+    parts.append(ref_fix_srcnote(_REF_NOTES))
     open(OUT+'wcf.html','w').write(page('wcf.html','西敏信仰告白 · 逐章精解','\n'.join(parts)))
 # ================= Catechisms =================
 def qa_card(doc,u):
-    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span style="flex:1">{fmt(u['ques'])}</span><button class="memo" data-k="{doc}-{u['q']}">☆ 标记</button></div><div class="a ansbody">{fmt(u['ans'])}</div>{refs_html(u['refs'])}</div>'''
+    ann=q_annot(doc,u['q'])
+    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span class="qt">{fmt(u['ques'])}</span><button class="memo" data-k="{doc}-{u['q']}" aria-pressed="false">☆ 标记</button></div><div class="a ansbody">{fmt(u['ans'])}</div>{refs_html(u['refs'])}{ann}</div>'''
 def build_cat(doc):
     data=D[doc]; groups=WSC_GROUPS if doc=='wsc' else WLC_GROUPS
     Q={u['q']:u for u in data}
@@ -166,29 +171,35 @@ def build_cat(doc):
 <div class="grid g2"><div>{tb}</div>{callout('mem-pt','🧠 记忆钩子',g['mem'])}</div>'''
         parts.append(f'''<section class="sec">{h2(f"第{a}–{b}问 · {g['title']}",g['icon'],f"g{a}",f"{a}–{b} {g['title']}")}
 {head if a==groups[0]['r'][0] else lzb(head,0.6,120)}
-<details class="grp" open data-open="1"><summary>📜 原文：第{a}–{b}问（{b-a+1}问）</summary><div class="dbody">{''.join(chunks)}</div></details></section>''')
+<details class="grp" open data-open="1"><summary>📜 原文：第{a}–{b}问（{b-a+1}问）</summary><div class="dbody">{''.join(chunks)}</div></details>{cat_discuss(doc,a)}</section>''')
+    parts.append(ref_fix_srcnote([n for n in _REF_NOTES if n.upper().startswith(doc.upper())]))
     open(OUT+f'{doc}.html','w').write(page(f'{doc}.html',title,'\n'.join(parts),js=MERMAID_JS))
 # ================= Recite =================
 def build_recite():
     W=D['wcf']
-    wcf=''.join(f'<section class="rdoc-sec" id="r-wcf-{ch["no"]}"><h3 class="h" data-toc="信条 {ch["no"]}. {esc(ch["title"])}">第{cn(ch["no"])}章 {esc(ch["title"])}</h3>'+lzb('<div class="src">'+''.join(f'<div class="qa rq" data-search><button class="memo" data-k="wcf-{ch["no"]}-{i+1}">☆ 标记</button>{wcf_section(s)}</div>' for i,s in enumerate(ch['secs']))+'</div>')+'</section>' for ch in W)
+    wcf=''.join(f'<section class="rdoc-sec" id="r-wcf-{ch["no"]}"><h3 class="h" data-toc="信条 {ch["no"]}. {esc(ch["title"])}">第{cn(ch["no"])}章 {esc(ch["title"])}</h3>'+lzb('<div class="src">'+''.join(f'<div class="qa rq" data-search><button class="memo" data-k="wcf-{ch["no"]}-{i+1}" aria-pressed="false">☆ 标记</button>{wcf_section(s)}</div>' for i,s in enumerate(ch['secs']))+'</div>')+'</section>' for ch in W)
     def cat(doc):
         items=[x for x in D[doc]]
         return ''.join(f'<h3 class="h rqh" id="r-{doc}-c{i+1}" data-toc="第{i+1}–{min(i+10,len(items))}问">第{i+1}–{min(i+10,len(items))}问</h3>'+lzb(_cat(doc,items[i:i+10])) for i in range(0,len(items),10))
     def _cat(doc,items):
-        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span style="flex:1">{fmt(u["ques"])}</span><button class="memo" data-k="{doc}-{u["q"]}">☆ 标记</button></div><div class="a ansbody">{fmt(u["ans"])}</div>{refs_html(u["refs"])}</div>' for u in items)
+        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{fmt(u["ques"])}</span><button class="memo" data-k="{doc}-{u["q"]}" aria-pressed="false">☆ 标记</button></div><div class="a ansbody">{fmt(u["ans"])}</div>{refs_html(u["refs"])}</div>' for u in items)
     wsc_groups=''.join(f'<h3 class="h" data-toc="小要理 {g["r"][0]}–{g["r"][1]} {g["title"]}">第{g["r"][0]}–{g["r"][1]}问 · {g["title"]}</h3>' for g in WSC_GROUPS)
     body=f'''<section class="hero"><div class="shine"></div><div class="floaty">🎙️</div><h1> 干净阅读版 · 背诵模式</h1>
 <p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、隐藏证明经文、标记已背进度（保存在本机浏览器）。</p>
 <div class="chips"><span class="chip">信条已背 <b data-count="wcf-">0</b></span><span class="chip">大要理已背 <b data-count="wlc-">0</b>/196</span><span class="chip">小要理已背 <b data-count="wsc-">0</b>/107</span></div></section>
 {h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
 <div class="recite-bar" id="rbar">
- <select id="rDoc"><option value="wsc">📙 小要理问答（107）</option><option value="wlc">📗 大要理问答（196）</option><option value="wcf">📘 信仰告白（33章）</option></select>
- <select id="rMode"><option value="read">📖 阅读</option><option value="hide">🙈 遮盖答案</option><option value="cloze">✍️ 首字提示</option></select>
- <label class="pill">字号 <input id="rSize" type="range" min="15" max="26" value="18" style="vertical-align:middle;width:90px"></label>
- <button class="btn" id="refsBtn">📎 经文</button>
- <input id="docFilter" type="search" placeholder="🔍 搜索/跳转" style="flex:1;min-width:120px">
- <button class="btn" id="rShowAll">👁️ 全部揭开</button>
+ <div class="rbar-main">
+  <select id="rDoc"><option value="wsc">📙 小要理问答（107）</option><option value="wlc">📗 大要理问答（196）</option><option value="wcf">📘 信仰告白（33章）</option></select>
+  <select id="rMode"><option value="read">📖 阅读</option><option value="hide">🙈 遮盖答案</option><option value="cloze">✍️ 首字提示</option></select>
+  <button type="button" class="btn rbar-more" id="rMore" aria-expanded="false" title="更多工具">⋯</button>
+ </div>
+ <div class="rbar-extra" id="rExtra" hidden>
+  <label class="pill">字号 <input id="rSize" type="range" min="15" max="26" value="18" style="vertical-align:middle;width:90px"></label>
+  <button class="btn" id="refsBtn">📎 经文</button>
+  <input id="docFilter" type="search" placeholder="🔍 搜索/跳转" style="flex:1;min-width:120px">
+  <button class="btn" id="rShowAll">👁️ 全部揭开</button>
+ </div>
 </div>
 <div class="reading">
 <div class="rdoc" data-doc="wsc">{h2('西敏小要理问答（全文）','📙','rd-wsc')}{cat('wsc')}</div>
@@ -228,6 +239,11 @@ def build_creeds():
 <div class="chips"><span class="chip">使徒信经</span><span class="chip">尼西亚信经</span><span class="chip">亚他那修信经</span><span class="chip">比利时信条 37条</span><span class="chip">海德堡要理问答 129问</span><span class="chip">多特信经 4项</span></div></section>''']
     parts.append(h2('图标记忆地图：信经与三项联合信条','🗺️','icmap'))
     parts.append(icmap.creeds_map())
+    parts.append(h2('结构总览','🗂️','structs'))
+    parts.append('<div class="grid g2"><div class="card rv"><h3 style="margin-top:0">📕 比利时信条 37 条</h3><div class="mermaid">'+esc(BC_STRUCT)+'</div></div>'
+      +'<div class="card rv"><h3 style="margin-top:0">📗 海德堡三部</h3><div class="mermaid">'+esc(HC_STRUCT)+'</div></div></div>')
+    parts.append('<div class="grid g2"><div class="card rv"><h3 style="margin-top:0">📙 多特五要点</h3><div class="mermaid">'+esc(CD_STRUCT)+'</div></div>'
+      +'<div class="card rv"><h3 style="margin-top:0">✝️ 普世信经 → 海德堡主日 7–22</h3><div class="mermaid">'+esc(CREED_HC_MAP)+'</div></div></div>')
     parts.append(h2('普世信经','🕊️','creeds'))
     parts.append(f'<div class="card rv">{C["creeds_intro"]}</div>')
     parts.append('<div class="filters"><button class="btn" id="creedHide">🙈 遮盖/显示信经正文（背诵）</button></div>')
@@ -236,7 +252,7 @@ def build_creeds():
         parts.append(f'''{h3(f"✝️ {esc(cr['title'])}",cr['id'])}<div class="card rv"><p class="muted">{cr['intro']}</p><div class="bigquote ansbody creedbody">{body}</div></div><p data-srcnote>《{esc(cr['title'])}》原文：<a href="{cr['url']}" target="_blank" rel="noopener">{cr['url']}</a></p>''')
     parts.append(h2('比利时信条（1561）','📕','bc'))
     parts.append(f'<div class="card">{C["bc_intro"]}</div>')
-    parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="bc{a["no"]}" data-lv="2"') for a in C['bc']))
+    parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{creed_wcf_line("bc",a["no"])}{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="bc{a["no"]}" data-lv="2"') for a in C['bc']))
     parts.append(h2('海德堡要理问答（1563）','📗','hc'))
     parts.append(f'<div class="card">{C["hc_intro"]}</div>')
     sec_of=lambda ld: '引言' if ld==1 else ('第一部 论人的罪和愁苦' if ld<=4 else ('第二部 论我们的得救' if ld<=31 else '第三部 论感恩'))
@@ -245,16 +261,18 @@ def build_creeds():
         s=sec_of(x['ld'])
         if s!=cur: parts.append(h3('📘 '+s,'hc-'+str(x['ld']))); cur=s
         inner=''.join(f'<div class="qa"><div class="q"><span class="n">{i["q"]}</span><span>{esc(i["ques"])}</span></div><div class="a cbox">{i["html"]}</div></div>' for i in x['items'])
-        parts.append(lzd(f'主日 {x["ld"]}（第{x["items"][0]["q"]}–{x["items"][-1]["q"]}问）· {esc(x["items"][0]["ques"])}',f'<div class="dbody">{inner}<p class="srcln"><a href="{x["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="ld{x["ld"]}" data-lv="3"'))
+        parts.append(lzd(f'主日 {x["ld"]}（第{x["items"][0]["q"]}–{x["items"][-1]["q"]}问）· {esc(x["items"][0]["ques"])}',f'<div class="dbody">{creed_wcf_line("hc",x["ld"])}{inner}<p class="srcln"><a href="{x["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="ld{x["ld"]}" data-lv="3"'))
     parts.append(h2('多特信经（1618–1619）','📙','cd'))
     parts.append(f'<div class="card">{C["cd_intro"]}</div>')
     for s in C['cd']:
         parts.append(h3('📙 '+esc(s['title']),'cd-'+s['id']))
         if s['intro'].strip(): parts.append(f'<div class="card">{s["intro"]}</div>')
-        parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="cd-{s["id"]}-{i+1}" data-lv="3"') for i,a in enumerate(s['arts'])))
+        parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{creed_wcf_line("cd",s["id"])}{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="cd-{s["id"]}-{i+1}" data-lv="3"') for i,a in enumerate(s['arts'])))
     parts.append('<p data-srcnote>比利时信条各条、海德堡各主日、多特信经各条末尾的「↗ 原文」链接到 ccifellowship.org《敬拜手册》的对应网页，可逐字核对。</p>')
     from content_v34 import creeds_xref
     parts.append(creeds_xref())
+    parts.append(h2('讨论与复习','💬','discuss'))
+    parts.append(CREEDS_DISCUSS)
     js='<script>window.__pageInit=function(){const b=document.getElementById("creedHide");let on=false;b.onclick=()=>{on=!on;document.body.classList.toggle("mode-hide",on)}}</script>'
     open(OUT+'creeds.html','w').write(page('creeds.html','三大普世信经与三项联合信条（原文）','\n'.join(parts),js=js))
 if __name__=='__main__':

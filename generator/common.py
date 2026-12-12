@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v3.5.1'; DATE='2026-12-11'
+VERSION='v3.7'; DATE='2026-12-12'
 SITE_TITLE='威斯敏斯特标准 · 深度学习站'
 PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('atlas.html','🧭','地图集'),('wcf.html','📘','信仰告白'),('wlc.html','📗','大要理问答'),('wsc.html','📙','小要理问答'),('compare.html','⚖️','深度对比'),('recite.html','🎙️','背诵版'),('memory.html','🧠','记忆训练'),('creeds.html','📜','信经与联合信条'),('sources.html','🔗','来源')]
 CATS={'rev':('启示论','📖'),'god':('神论','✨'),'man':('人论·罪','💔'),'cov':('圣约','🤝'),'chr':('基督论','✝️'),'sal':('救恩论','🌱'),'law':('律法·伦理·敬拜','📜'),'chu':('教会·圣礼','⛪'),'end':('末世论','🌅')}
@@ -102,7 +102,7 @@ def mk(s, cmp=False, app=False):
                 tok=''.join(p if p.startswith('<') else CMP.sub(lambda m:f'<span class="u-cmp">{m.group(1)}</span>' if len(m.group(1))>5 else m.group(1),p) for p in parts)
         out.append(tok)
     return _post(''.join(out),app)
-BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');}catch(e){}})();</script>'''
+BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
 MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
 BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文中的经文出处（如“罗8:28-30”）即可查看经文。弹窗标注所用译本：'
   '标「和合本修订版」的经文引自《和合本修订版》（和合本2010），© 2006, 2010, 2017 香港圣经公会，蒙允准使用'
@@ -135,6 +135,12 @@ def page(fn,title,body,head='',js='',desc=''):
     from content_v2 import LEGEND, CALLOUTS
     lg=''.join((f'<li class="lgh">{b}</li>' if a is None else f'<li><span class="lgx">{a}</span><span>{b}</span></li>') for a,b in LEGEND)
     lc=''.join(f'<li><span class="lgc {k}">{i}</span><span>{n}</span></li>' for k,i,n in CALLOUTS)
+    try:
+        from content_v37 import GLOSSARY
+        gjs='<script type="application/json" id="glossData">'+json.dumps({t:d for t,d in GLOSSARY},ensure_ascii=False)+'</script>'
+    except Exception:
+        gjs=''
+    js=(js or '')+gjs
     return f'''<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light" data-palette="aurora">
 <head>
@@ -165,7 +171,8 @@ def page(fn,title,body,head='',js='',desc=''):
 <div class="pop" id="themePanel" role="dialog" aria-label="主题">
   <h4>🎨 配色主题</h4><div class="swatches">{sw}</div>
   <h4>🌗 明暗</h4><div class="seg" id="modeSeg"><button data-mode="light">☀️ 浅色</button><button data-mode="dark">🌙 深色</button><button data-mode="auto">🖥️ 跟随系统</button></div>
-  <h4>⚙️ 体验</h4><div class="seg" id="optSeg"><button data-opt="motion">✨ 动画效果</button><button data-opt="glass">🧊 毛玻璃</button></div>
+  <h4>⚙️ 体验</h4><div class="seg" id="optSeg"><button data-opt="motion">✨ 动画效果</button><button data-opt="glass">🧊 毛玻璃</button><button data-opt="compact">📐 紧凑边距</button></div>
+  <p class="muted small" style="margin-top:4px">「紧凑边距」仅在手机宽度（≤420px）把外边距收到约 6–8px；默认关闭。</p>
   <h4>🖍️ 读与背</h4><div class="seg"><button data-opt="skim">🔦 重点模式</button><button data-opt="cloze">🙈 遮挡背诵</button></div>
   <p class="muted small">设置保存在本机浏览器。全站使用浏览器原生滚动（手机、触控板最顺滑）；毛玻璃只用于导航按钮、目录标题和面板等小元素，低配设备或「减少动态效果」时自动关闭。</p>
 </div>
@@ -176,7 +183,7 @@ def page(fn,title,body,head='',js='',desc=''):
 </div>
 <div class="layout">
   <aside class="toc" aria-label="目录">
-    <div class="toc-hd"><h4>📑 本页目录</h4><span class="toc-ctl"><button type="button" class="tc-b" data-tc="open" title="全部展开" aria-label="全部展开">⊞</button><button type="button" class="tc-b" data-tc="close" title="全部折叠" aria-label="全部折叠">⊟</button></span></div>
+    <div class="toc-hd"><h4>📑 本页目录</h4><span class="toc-ctl"><button type="button" class="tc-b" data-tc="open" title="全部展开" aria-label="全部展开">⊞</button><button type="button" class="tc-b" data-tc="close" title="全部折叠" aria-label="全部折叠">⊟</button><button type="button" class="tc-b" data-tc="l1" title="只看一级" aria-label="只看一级">1</button></span></div>
     <input id="tocFilter" type="search" placeholder="筛选目录…" aria-label="筛选目录">
     <ol id="tocList" class="tree"></ol>
     <script type="application/json" id="tocData">{tocdata}</script>
