@@ -1,18 +1,27 @@
-# 威斯敏斯特标准-20261212-v3.7-GROKstudy
+# 威斯敏斯特标准-20261212-v3.7.1-GROKstudy
 
-**Westminster-Standards-20261212-v3.7-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.7 按审查清单完成 12 项：手机问答排版、14 处经文勘误、讨论与复习、逐问要点、信经结构图与西敏对应、背诵工具条收合、背诵计划与今日复习、会议进程时间带、结构对照条、读者入口、术语词典、紧凑边距（另含目录「只看一级」与标记按钮 `aria-pressed`）。
+**Westminster-Standards-20261212-v3.7.1-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.7 按审查清单完成 12 项：手机问答排版、14 处经文勘误、讨论与复习、逐问要点、信经结构图与西敏对应、背诵工具条收合、背诵计划与今日复习、会议进程时间带、结构对照条、读者入口、术语词典、紧凑边距（另含目录「只看一级」与标记按钮 `aria-pressed`）。
 
-## 🌐 在线访问（v3.7，当前版本）
+## 🌐 在线访问（v3.7.1，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261212-v3-7-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261212-v3-7-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261212-v3-7-1-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261212-v3-7-1-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7-20261212
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7.1-20261212
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### 🩹 v3.7.1 版本说明（2026-12-12）
+
+v3.7.1 修正 v3.7 的两处遗漏，其余内容与 v3.7 相同：
+
+1. **对比页「三份文件结构对照条」**：v3.7 只准备了数据，页面上没有显示；现在深度对比页新增「📏 三份文件结构对照条」一节（目录可直达），18 个教义各用三条平行刻度显示它在信仰告白（章）、大要理问答（问）、小要理问答（问）中的位置，色块和右侧编号都可点按跳到对应的章或问。
+2. **大要理问答讨论与复习**：第12–20问、第61–65问两个板块补上「💬 讨论与复习」，15 个板块现已全部齐备。
+
+**QA**：audit 仍为已知 45 处引号非匹配；对照条 134 个链接（65 个不同目标）全部可达，实际点按色块跳到 `wlc.html#q70`、点按编号跳到 `wsc.html#q20`；对照条在 360/390/414（含紧凑边距）/768/1440 无溢出，18 行；大要理 15 个板块各有 1 个讨论块；排版检查：对比页与大要理页 × 360/390/414/768/1440 × 浅/深 = 20 次加载（展开全部折叠框），横向溢出 0、越界元素 0、JS 错误 0。
 
 ### ✨ v3.7 版本说明（2026-12-12）
 
@@ -35,6 +44,7 @@ GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminste
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
+| v3.7（2026-12-12） | [v3.7-20261212](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7-20261212) | https://westminster-standards-20261212-v3-7-grokstudy.surge.sh | https://westminster-standards-20261212-v3-7-grokstudy.netlify.app |
 | v3.5.1（2026-12-11） | [v3.5.1-20261211](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5.1-20261211) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
 | v3.5（2026-11-29） | [v3.5-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh（v3.5.1 在同一地址更新） | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app（同上） |
 | v3.4（2026-11-29） | [v3.4-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.4-20261129) | https://westminster-standards-20261129-v3-4-grokstudy.surge.sh | https://westminster-standards-20261129-v3-4-grokstudy.netlify.app |

@@ -776,6 +776,26 @@ table.xref td:first-child{white-space:nowrap}table.xref td{vertical-align:top}ta
 .sc-lab{font-size:11px;color:var(--muted);font-weight:700}
 .sc-bar{position:relative;height:18px;border-radius:999px;background:color-mix(in srgb,var(--a1) 10%,var(--card));border:1px solid var(--line)}
 .sc-tick{position:absolute;top:1px;bottom:1px;border-radius:8px;background:var(--grad);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;text-decoration:none;min-width:16px;overflow:hidden}
+/* v3.7.1: rendered structure scales */
+.scales{min-width:0;max-width:100%}
+.sc-row{min-width:0;max-width:100%;box-sizing:border-box}
+.sc-track{grid-template-columns:58px minmax(0,1fr) minmax(52px,auto)}
+.sc-ax{grid-column:2;display:flex;justify-content:space-between;font-size:10px;color:var(--muted);line-height:1;margin-top:-2px}
+.sc-ax i{font-style:normal}
+.sc-bar{display:block;min-width:0;overflow:hidden}
+.sc-tick{left:min(var(--l),calc(100% - 7px));width:var(--w);min-width:7px;max-width:100%;box-sizing:border-box;padding:0}
+.sc-tick.sc-wlc{background:linear-gradient(90deg,var(--a2),color-mix(in srgb,var(--a2) 70%,var(--a1)))}
+.sc-tick.sc-wsc{background:linear-gradient(90deg,var(--a3),color-mix(in srgb,var(--a3) 70%,var(--a2)))}
+.sc-tick:hover,.sc-tick:focus-visible{filter:brightness(1.15);outline:2px solid var(--a1);outline-offset:1px;z-index:2}
+.sc-pos{font-size:12px;font-weight:700;white-space:nowrap;text-align:right}
+.sc-pos a{text-decoration:none}
+.sc-pos a:hover{text-decoration:underline}
+.sc-h{display:flex;gap:6px;align-items:center}
+@media(max-width:480px){
+  .sc-row{padding:10px 10px}
+  .sc-track{grid-template-columns:52px minmax(0,1fr) minmax(44px,auto);gap:6px;row-gap:2px}
+  .sc-pos{font-size:11px}
+}
 .mx-cards{display:none;gap:10px;margin:12px 0}
 @media(max-width:700px){
   .tbl.rv:has(+ .mx-cards){display:none}
