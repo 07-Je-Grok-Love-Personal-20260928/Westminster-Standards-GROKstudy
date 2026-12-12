@@ -449,11 +449,9 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
 /* ---------- page hooks ---------- */
 if(window.__pageInit)window.__pageInit();
 const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-8}
-})();
 
 /* ---------- v3.7 features ---------- */
-(function(){
-  /* recite toolbar: expander + auto-hide on scroll down */
+/* recite toolbar: expander + auto-hide on scroll down */
   const bar=$('#rbar'), more=$('#rMore'), extra=$('#rExtra');
   if(bar&&more&&extra){
     const narrow=()=>matchMedia('(max-width:700px)').matches;
@@ -542,4 +540,5 @@ const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clien
       });
     });
   })();
+
 })();

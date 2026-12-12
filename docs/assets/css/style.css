@@ -753,8 +753,10 @@ table.xref td:first-child{white-space:nowrap}table.xref td{vertical-align:top}ta
   .rbar-extra[hidden]{display:flex!important}
 }
 @media(max-width:700px){
-  .recite-bar{padding:8px 10px}
-  .rbar-more{flex:none;min-width:40px}
+  .recite-bar{padding:8px 10px;max-width:100%;box-sizing:border-box}
+  .rbar-main{max-width:100%;min-width:0}
+  .rbar-main select{flex:1 1 0;min-width:0;max-width:calc(50% - 28px);font-size:13px;padding:6px 6px}
+  .rbar-more{flex:none;min-width:36px;padding:6px 8px}
   .recite-bar.is-slim .rbar-extra{display:none!important}
   .recite-bar.auto-hide{transform:translateY(-120%);opacity:0;pointer-events:none;transition:transform .25s,opacity .2s}
 }

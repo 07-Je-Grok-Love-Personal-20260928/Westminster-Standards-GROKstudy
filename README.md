@@ -1,23 +1,41 @@
-# 威斯敏斯特标准-20261211-v3.5.1-GROKstudy
+# 威斯敏斯特标准-20261212-v3.7-GROKstudy
 
-**Westminster-Standards-20261211-v3.5.1-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.5 聚焦 **十个页面的图标记忆地图（每张五种模式、尽量一屏看全、入场 / 切换 / 点按动画）**（v3.4 为全站经文弹窗与页底来源说明，v3.3 为三级目录，v3.2 为地图 · 情景讲解 · 标注模式，v3.1 为真机流畅度，v3.0 为历史 · 地图 · 文化）。
+**Westminster-Standards-20261212-v3.7-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.7 按审查清单完成 12 项：手机问答排版、14 处经文勘误、讨论与复习、逐问要点、信经结构图与西敏对应、背诵工具条收合、背诵计划与今日复习、会议进程时间带、结构对照条、读者入口、术语词典、紧凑边距（另含目录「只看一级」与标记按钮 `aria-pressed`）。
 
-## 🌐 在线访问（v3.5.1，当前版本）
+## 🌐 在线访问（v3.7，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261212-v3-7-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261212-v3-7-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5.1-20261211
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7-20261212
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v3.7 版本说明（2026-12-12）
+
+1. **手机问答排版**：大/小要理与背诵版问题文字占满编号右侧宽度（QA：宽度 ≥ 行宽 70%）。
+2. **经文勘误**：14 处脚注粘连出处按英文本与同译本用法修正，修正后可弹窗；原误形式记在页底「说明与来源」。
+3. **讨论与复习**：信仰告白每章、两部要理每板块，以及对比 / 信经 / 历史页，可折叠理解题 + 应用题。
+4. **逐问要点**：关键问答补一句话要点、对应 WCF、常见误解；其余问补关键词 + WCF 标签。
+5. **信经页**：每条/主日加「↔ 西敏对应」；比利时 / 海德堡 / 多特结构图；普世信经 → 海德堡主日 7–22。
+6. **背诵工具条**：手机收成一行（文件+模式），其余进「⋯」；向下滚动自动收起。
+7. **背诵计划**：阶梯周目标 + 「今天复习」（1/3/7/14 天），数据存本机。
+8. **历史**：横向「西敏会议进程」时间带，与时间线 / 故事线互相关亮。
+9. **对比**：三份文件结构对照条；手机位置矩阵改卡片。
+10. **总览**：初学者 / 深入 / 背诵三入口，各 3 步路线。
+11. **术语小词典**：57 个高亮术语集中释义；首次出现可点开。
+12. **紧凑边距**：主题面板可选项（≤420px）；目录「只看一级」；☆ 标记 `aria-pressed`。
+
+**QA**：feature harness 55 loads（5 宽 × 11 页）0 问题；layout 110 loads，无横向溢出（atlas SVG 内部节点不计）；经文 unresolved 由 14 → 0；audit 仍为已知 45 处引号非匹配。
 
 ### 🗄️ 历史版本存档（仍可访问）
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
+| v3.5.1（2026-12-11） | [v3.5.1-20261211](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5.1-20261211) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
 | v3.5（2026-11-29） | [v3.5-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh（v3.5.1 在同一地址更新） | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app（同上） |
 | v3.4（2026-11-29） | [v3.4-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.4-20261129) | https://westminster-standards-20261129-v3-4-grokstudy.surge.sh | https://westminster-standards-20261129-v3-4-grokstudy.netlify.app |
 | v3.3（2026-11-14） | [v3.3-20261114](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.3-20261114) | https://westminster-standards-20261114-v3-3-grokstudy.surge.sh | https://westminster-standards-20261114-v3-3-grokstudy.netlify.app |
