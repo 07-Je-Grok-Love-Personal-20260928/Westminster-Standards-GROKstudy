@@ -81,7 +81,7 @@ def apply_ref_fixes(D):
           cur=u['refs'][fk]
           if old in cur:
             u['refs'][fk]=cur.replace(old,new,1)
-            notes.append(f'{doc.upper()} 第{loc}问 脚注{fk}：原文「{old}」→「{new}」（{note}）')
+            notes.append(f'{doc.upper()} 第{loc}问 脚注{fk}：原文「{old.replace(":","：")}」→「{new}」（{note}）')
           elif new in cur:
             notes.append(f'{doc.upper()} 第{loc}问 脚注{fk}：已是修正后的「{new}」')
           else:
@@ -103,10 +103,13 @@ def apply_ref_fixes(D):
 
 def ref_fix_srcnote(notes):
   if not notes: return ''
-  lis=''.join(f'<li>{n}</li>' for n in notes)
-  return (f'<p data-srcnote><b>经文出处勘误（v3.7）</b>：以下 {len(notes)} 处为 RTF-USA 中文译本排版/OCR 脚注粘连，'
+  def _safe(n):
+    import re as _re
+    return _re.sub(r'(?<=\d):(?=\d)', '∶', n)  # ratio colon, not parsed as verse
+  lis=''.join(f'<li>{_safe(n)}</li>' for n in notes)
+  return (f'<p data-srcnote data-novr><b>经文出处勘误（v3.7）</b>：以下 {len(notes)} 处为 RTF-USA 中文译本排版/OCR 脚注粘连，'
           f'已按西敏会议英文本证明经文与同译本他处用法修正，修正后可点按弹窗。原误形式保留于此备查：'
-          f'<ul style="margin:.4em 0 0;padding-left:1.2em">{lis}</ul></p>')
+          f'<ul data-novr style="margin:.4em 0 0;padding-left:1.2em">{lis}</ul></p>')
 
 # ---------- 3) Discussion & review (grounded in on-site text only) ----------
 def _dq(qs):

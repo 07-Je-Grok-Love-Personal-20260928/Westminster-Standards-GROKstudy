@@ -11,6 +11,7 @@ from content_v37 import (apply_ref_fixes, ref_fix_srcnote, wcf_discuss, cat_disc
     CREEDS_DISCUSS)
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs')+'/'
 D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','standards.json')))
+_REF_NOTES=apply_ref_fixes(D)
 C=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','cci_struct.json')))
 BC={a['no']:a for a in C['bc']}
 HC={i['q']:dict(i,ld=x['ld'],url=x['url']) for x in C['hc'] for i in x['items']}

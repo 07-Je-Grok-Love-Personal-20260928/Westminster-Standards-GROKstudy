@@ -228,7 +228,7 @@ def build_history():
           ('第五幕 · 文件诞生（1646–1648）','信仰告白附经文于1647年呈交；苏格兰教会总会于1647年8月批准。大小要理问答于1647年秋呈交，1648年附经文；苏格兰总会于1648年7月批准。英格兰国会虽部分采纳，但政局巨变使其未能在英格兰长期实行。','📘'),
           ('第六幕 · 王冠落地之后（1649–今天）','1649年查理一世被处决；1660年王政复辟，1662年大批清教徒牧师被逐。西敏标准却在苏格兰扎根（1690年再获确认），经由移民传到北美（1729年采纳法案、1788年修订），最终成为全球长老会与众多改革宗教会的信仰准则，也进入华人教会。','🌍')]
     b.append(acts_reel())
-    b.append('<div class="grid g2">'+''.join(f'<div class="card rv"><h3>{i} {t}</h3><p>{mk(d)}</p></div>' for t,d,i in acts)+'</div>')
+    b.append('<div class="grid g2" id="storyacts">'+''.join(f'<div class="card rv story-act" id="story{n}" data-story="{n}"><h3>{i} {t}</h3><p>{mk(d)}</p></div>' for n,(t,d,i) in enumerate(acts,1))+'</div>')
     b.append(h2('总览地图：从尼西亚到西敏','📍','mapsec'))
     b.append(mapblock(OVERVIEW,intro=False))
     b.append('<p class="cta"><a class="btn" href="atlas.html">🧭 打开「历史地图集」（8幅）：宗教改革 · 多特vs西敏 · 1640年代不列颠 · 苏格兰盟约之地 · 西敏区 · 全球传播 · 东亚 · 两大家族 →</a></p>')
