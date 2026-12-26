@@ -14,7 +14,7 @@ BOOKS=[ # code, full names..., abbreviations...
 ('HAB','哈巴谷书','哈'),('ZEP','西番雅书','番'),('HAG','哈该书','该'),('ZEC','撒迦利亚书','亚'),('MAL','玛拉基书','玛'),
 ('MAT','马太福音','太'),('MRK','马可福音','可'),('LUK','路加福音','路'),('JHN','约翰福音','约'),('ACT','使徒行传','徒'),
 ('ROM','罗马书','罗'),('1CO','哥林多前书','林前'),('2CO','哥林多后书','林后'),('GAL','加拉太书','加'),('EPH','以弗所书','弗'),
-('PHP','腓立比书','腓'),('COL','歌罗西书','西'),('1TH','帖撒罗尼迦前书','帖前'),('2TH','帖撒罗尼迦后书','帖后'),
+('PHP','腓立比书','腓'),('COL','歌罗西书','西'),('1TH','帖撒罗尼迦前书','帖前','提撒罗尼迦前书'),('2TH','帖撒罗尼迦后书','帖后','提撒罗尼迦后书'),
 ('1TI','提摩太前书','提前'),('2TI','提摩太后书','提后'),('TIT','提多书','多'),('PHM','腓利门书','门'),('HEB','希伯来书','来'),
 ('JAS','雅各书','雅'),('1PE','彼得前书','彼前'),('2PE','彼得后书','彼后'),('1JN','约翰一书','约一','约壹','约翰壹书'),
 ('2JN','约翰二书','约二','约贰','约翰贰书'),('3JN','约翰三书','约三','约叁','约翰叁书'),('JUD','犹大书','犹'),('REV','启示录','启'),
@@ -73,7 +73,7 @@ def find_refs(text):
         # reject if preceded by a CJK char that would make the book name part of a word,
         # only for 1-char abbreviations (e.g. '大卫约3:1' unlikely; '第' etc.)
         prev=text[s-1] if s>0 else ''
-        if len(name)==1 and prev and '\u4e00'<=prev<='\u9fff' and prev not in '（(见参看如引：:，,；;、和与及或又并即]】》〉':
+        if len(name)==1 and prev and '\u4e00'<=prev<='\u9fff' and prev not in '（(见参看如引：:，,；;、和与及或又并即从到照在以由经读背据按对同于自至含]】》〉':
             pos=s+1; continue
         if prev.isdigit(): pos=e; continue
         code=NAME[name]

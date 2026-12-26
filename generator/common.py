@@ -1,8 +1,33 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v3.7.1'; DATE='2026-12-12'
-SITE_TITLE='威斯敏斯特标准 · 深度学习站'
-PAGES=[('index.html','🏠','总览'),('history.html','🗺️','历史·地理'),('atlas.html','🧭','地图集'),('wcf.html','📘','信仰告白'),('wlc.html','📗','大要理问答'),('wsc.html','📙','小要理问答'),('compare.html','⚖️','深度对比'),('recite.html','🎙️','背诵版'),('memory.html','🧠','记忆训练'),('creeds.html','📜','信经与联合信条'),('sources.html','🔗','来源')]
+VERSION='v3.8'; DATE='2026-12-26'
+SITE_TITLE='威斯敏斯特标准'
+NAV_GROUPS=[
+  ('①','📘','威斯敏斯特标准',[
+    ('1.1','index.html','📘','威斯敏斯特标准','核心全景·三份文件·圣约架构'),
+    ('1.2','wcf.html','📜','信仰告白','33章全文·逐章精解'),
+    ('1.3','wlc.html','📗','大要理问答','196问·15板块精解'),
+    ('1.4','wsc.html','📙','小要理问答','107问·10板块精解'),
+  ]),
+  ('②','⚖️','专题与对比',[
+    ('2.1','covenant.html','🤝','圣约与敬拜','三约·律法与福音·规范原则'),
+    ('2.2','compare.html','⚖️','深度对比','三份文件对照·欧陆×西敏'),
+    ('2.3','creeds.html','🕊️','信经与联合信条','三大普世信经·三项联合信条'),
+  ]),
+  ('③','🗺️','历史与地图',[
+    ('3.1','history.html','⏳','历史·地理','1643–1649会议·人物与处境'),
+    ('3.2','atlas.html','🧭','历史地图集','14源实景地图·全球传播'),
+  ]),
+  ('④','🧠','背诵与记忆',[
+    ('4.1','recite.html','🎙️','背诵版','干净原文·遮挡自测'),
+    ('4.2','memory.html','🧠','记忆训练','背诵计划·间隔复习·闪卡'),
+  ]),
+  ('⑤','🧭','导览与来源',[
+    ('5.1','guide.html','🧭','导览与学习路线','三条路线·全站板块·使用说明'),
+    ('5.2','sources.html','🔗','来源与术语','57条术语词典·文本来源·版本'),
+  ]),
+]
+PAGES=[(u,ic,t) for _,_,_,items in NAV_GROUPS for _,u,ic,t,_ in items]
 CATS={'rev':('启示论','📖'),'god':('神论','✨'),'man':('人论·罪','💔'),'cov':('圣约','🤝'),'chr':('基督论','✝️'),'sal':('救恩论','🌱'),'law':('律法·伦理·敬拜','📜'),'chu':('教会·圣礼','⛪'),'end':('末世论','🌅')}
 PALETTES=[('aurora','晨曦','#4f46e5','#9333ea','#f59e0b'),('jade','翡翠','#059669','#0d9488','#84cc16'),('crimson','绛红金','#b91c1c','#9a3412','#ca8a04'),('ocean','深海','#0369a1','#4338ca','#06b6d4'),('sunset','暮光','#e11d48','#f97316','#a855f7'),('parchment','史卷','#8a5a2b','#9f1239','#0f766e'),('ink','水墨','#334155','#b91c1c','#a16207'),('sakura','樱粉','#be185d','#7e22ce','#f472b6'),('royal','皇家','#1e3a8a','#a16207','#eab308'),('nord','北境','#4c6a92','#2e6f6f','#d08770'),('prism','炫彩','#7c3aed','#db2777','#0891b2'),('meadow','春野','#15803d','#0369a1','#ea580c')]
 # light / dark page base used by the picker previews
@@ -104,11 +129,9 @@ def mk(s, cmp=False, app=False):
     return _post(''.join(out),app)
 BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
 MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
-BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文中的经文出处（如“罗8:28-30”）即可查看经文。弹窗标注所用译本：'
-  '标「和合本修订版」的经文引自《和合本修订版》（和合本2010），© 2006, 2010, 2017 香港圣经公会，蒙允准使用'
-  '（文字据 BibleGateway RCU17SS 版本取得；全站只收录约一千节，在香港圣经公会「引用不超过 1000 节、不含完整书卷、少于作品一半，无须预先申请」的范围内）；'
-  '其余经文标「和合本（1919）」，为 1919 年官话和合本译文（公有领域），文字取自 <a href="https://github.com/Ezra-Zhao/bible-cuv-dataset" target="_blank" rel="noopener">bible-cuv-dataset</a>（CC BY 4.0）。'
-  '「上下文 ↗」链接到 YouVersion 上的和合本修订版全文。只有整章引用（如“创3”）不弹窗。')
+BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文或括号中的经文出处（如“罗9:11”“罗8:28-30”）即可弹出对应经文，再次点击该出处或点击空白处/✕即可关闭。'
+  '全站经文默认使用<b>《中文和合本修订版》（和合本 2010 / RCUV）</b>，© 2006, 2010 香港圣经公会；极少数未收录节次自动回退至 1919 年官话和合本（公有领域）。'
+  '弹窗底部「上下文 ↗」可跳转阅读整章。')
 def srcnotes(fn,body):
     """v3.4: pull every source / conversion / licensing note (marked data-srcnote) out of the body
     and gather them, de-duplicated, in one collapsible 「说明与来源」 section at the very bottom."""
@@ -122,7 +145,8 @@ def srcnotes(fn,body):
       '三大普世信经与三项联合信条原文：<a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会《敬拜手册》），逐字照录。'
       '网页由本站脚本从上述来源转为 HTML（分段、脚注经文与排版为本站整理，文字未改）。')
     tail=['解读、图表、记忆法、地图与故事线为本站学习整理，仅供学习，不代表任何教会的官方解释；“ ”内为逐字原文，「 」内为术语或概括。','完整来源与致谢、版本记录见 <a href="sources.html">来源与致谢</a> 页。']
-    items=notes+[common]+([BIBLE_NOTE] if 'class="vr"' in body else [])+tail
+    cat_lg = ('<b>主题色标说明</b>：' + legend()) if ('class="tag t-' in body or 'bl-rev' in body) else ''
+    items=notes+([cat_lg] if cat_lg else [])+[common]+([BIBLE_NOTE] if 'class="vr"' in body else [])+tail
     li=''.join(f'<li>{x}</li>' for x in items)
     return body+f'''<section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（{len(items)} 条）</span></summary><ol class="sn-l">{li}</ol></details></section>'''
 def page(fn,title,body,head='',js='',desc=''):
@@ -130,7 +154,12 @@ def page(fn,title,body,head='',js='',desc=''):
     import verses; body=verses.link(fn,body)
     body=srcnotes(fn,body)
     body,tocdata=outline(fn,body)
-    nav=''.join(f'<a href="{p}" class="{"on" if p==fn else ""}"><span class="ni">{i}</span>{t}</a>' for p,i,t in PAGES)
+    nav_parts=[]
+    for gn,gic,gt,items in NAV_GROUPS:
+        gon=any(u==fn for _,u,_,_,_ in items)
+        links=''.join(f'<a href="{u}" class="{"on" if u==fn else ""}"><span class="pn">{pn}</span><span class="pi2">{ic}</span><span class="pt2"><b>{t}</b><small>{sub}</small></span></a>' for pn,u,ic,t,sub in items)
+        nav_parts.append(f'<div class="ng{" on" if gon else ""}"><button type="button" class="ngb" aria-haspopup="true" aria-expanded="false"><span class="gn">{gn}</span><span class="gi">{gic}</span><span class="gt">{gt}</span><i>▾</i></button><div class="ndd" role="menu"><b class="ndh">{gn} {gt}</b>{links}</div></div>')
+    nav=''.join(nav_parts)
     sw=''.join(f'<button class="sw" data-pal="{k}" title="{n}" aria-label="配色：{n}" style="--s1:{a};--s2:{b};--s3:{c};--l:{PBASE[k][0]};--d:{PBASE[k][1]}"><span class="pv" aria-hidden="true"><i class="pv-l"><em></em><u></u><u></u></i><i class="pv-d"><em></em><u></u><u></u></i></span><span class="nm">{n}</span></button>' for k,n,a,b,c in PALETTES)
     from content_v2 import LEGEND, CALLOUTS
     lg=''.join((f'<li class="lgh">{b}</li>' if a is None else f'<li><span class="lgx">{a}</span><span>{b}</span></li>') for a,b in LEGEND)
@@ -161,7 +190,7 @@ def page(fn,title,body,head='',js='',desc=''):
 <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="topbar">
   <button class="iconbtn" id="tocBtn" title="显示/隐藏目录" aria-label="目录">☰</button>
-  <a class="brand" href="index.html"><span class="logo">W</span><span class="t">西敏标准·GROKstudy</span></a>
+  <a class="brand" href="index.html"><span class="logo">📘</span><span class="t"><b>威斯敏斯特标准</b><small>GROKstudy {VERSION}</small></span></a>
   <nav class="topnav">{nav}</nav>
   <button class="iconbtn" id="legendBtn" title="标注图例" aria-label="标注图例">🖍️</button>
   <button class="iconbtn" id="themeBtn" title="主题与显示" aria-label="主题">🎨</button>
@@ -183,8 +212,9 @@ def page(fn,title,body,head='',js='',desc=''):
 </div>
 <div class="layout">
   <aside class="toc" aria-label="目录">
-    <div class="toc-hd"><h4>📑 本页目录</h4><span class="toc-ctl"><button type="button" class="tc-b" data-tc="open" title="全部展开" aria-label="全部展开">⊞</button><button type="button" class="tc-b" data-tc="close" title="全部折叠" aria-label="全部折叠">⊟</button><button type="button" class="tc-b" data-tc="l1" title="只看一级" aria-label="只看一级">1</button></span></div>
-    <input id="tocFilter" type="search" placeholder="筛选目录…" aria-label="筛选目录">
+    <div class="toc-hd"><h4>📑 本页目录</h4><button type="button" class="tc-x" id="tocClose" title="隐藏目录" aria-label="隐藏目录">✕</button></div>
+    <div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" data-lv="1" aria-pressed="false">1级</button><button type="button" data-lv="2" aria-pressed="false">2级</button><button type="button" data-lv="3" aria-pressed="false">3级</button><button type="button" data-lv="9" aria-pressed="false">全部</button></div>
+    <input id="tocFilter" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录">
     <ol id="tocList" class="tree"></ol>
     <script type="application/json" id="tocData">{tocdata}</script>
   </aside>

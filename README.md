@@ -1,18 +1,29 @@
-# 威斯敏斯特标准-20261212-v3.7.1-GROKstudy
+# Westminster-Standards-20261226-v3.8-GROKstudy
 
-**Westminster-Standards-20261212-v3.7.1-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.7 按审查清单完成 12 项：手机问答排版、14 处经文勘误、讨论与复习、逐问要点、信经结构图与西敏对应、背诵工具条收合、背诵计划与今日复习、会议进程时间带、结构对照条、读者入口、术语词典、紧凑边距（另含目录「只看一级」与标记按钮 `aria-pressed`）。
+**威斯敏斯特标准-20261226-v3.8-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.8 参考 [whole-bible-study-continental-GROKstudy](https://07-je-grok-love-personal-20260928.github.io/whole-bible-study-continental-GROKstudy/index.html) 完成目录导航体系重构、首页重定位、正文减噪、全站中文和合本修订版（2010）经文弹窗升级、新增「圣约与敬拜」专题页及多主题对比度优化。
 
-## 🌐 在线访问（v3.7.1，当前版本）
+## 🌐 在线访问（v3.8，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261212-v3-7-1-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261212-v3-7-1-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261226-v3-8-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261226-v3-8-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7.1-20261212
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.8-20261226
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v3.8 版本说明（2026-12-26）
+
+1. **五组编号下拉导航与多级目录重构**：顶栏重构为 5 组编号下拉菜单（① 威斯敏斯特标准 · ② 专题与对比 · ③ 历史与地图 · ④ 背诵与记忆 · ⑤ 导览与来源，页面编号 `1.1`–`5.2`），弹窗采用 `body` 传送与视口边界钳制，电脑与手机端均零裁切、零溢出；侧边目录新增「展开到 1级 / 2级 / 3级 / 全部」层级条与三级编号（一、/ 1. / 1.1），与页面标题和顶栏激活态同步。
+2. **首页重定位与导览页独立**：`index.html` 精简标题为「威斯敏斯特标准」，直入三份核心文件全景、篇幅对比、5模式记忆地图、整本圣经红线与圣约架构；原导航说明、三条学习路线与标注图例迁至末组 `5.1 导览与学习路线`（`guide.html`）。
+3. **清理正文干扰与底部统一归档**：移除信仰告白、大/小要理问答正文上方内嵌图例及搜索栏冗余提示，所有色标图例与说明统一归入每页最底部可折叠的「📎 说明与来源」板块（全站 13 页正文内嵌图例 = 0）。
+4. **全站经文弹窗升级为中文和合本修订版（2010）**：接入全套 1,189 章和合本修订版（2010）经文数据并扩展经文链接规则，全站共 **13,865 处**可点击经文引用（9,416 / 9,432 唯一出处 = **99.83% 和合本修订版 2010**，0 处未解析）；点击打开弹窗，再次点击同一出处、空白处、✕ 或 Esc 即关闭。
+5. **新增「2.1 圣约与敬拜」专题页（`covenant.html`）**：结合威斯敏斯特标准与欧陆三项联合信条，以 2 幅预渲染流程图、对照表、经文弹窗与 6 道讨论题系统梳理三约架构、律法三分法与律法三用、基督徒良心自由及规范性敬拜原则。
+6. **排版与 12 套配色对比度优化**：修正深色模式下彩色 Mermaid 节点文字、经文弹窗徽章、下拉菜单与目录编号对比度，保持原生 60fps 顺滑滚动与克制毛玻璃效果。
+
+**QA**：`audit.py` 保持已知 45 处引文非匹配（0 新增不一致）；Playwright 多端多主题检查 13 页 × 4 组（1440 浅色晨曦 / 390 深色晨曦 / 360 浅色北境 / 768 深色史卷 = **52 次加载**），JS 错误 0、横向溢出 0、正文内嵌图例 0；实测电脑与手机端下拉导航、目录层级条及和合本修订版（2010）经文弹窗开/合均通过。
 
 ### 🩹 v3.7.1 版本说明（2026-12-12）
 
@@ -44,6 +55,7 @@ v3.7.1 修正 v3.7 的两处遗漏，其余内容与 v3.7 相同：
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
+| v3.7.1（2026-12-12） | [v3.7.1-20261212](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7.1-20261212) | https://westminster-standards-20261212-v3-7-1-grokstudy.surge.sh | https://westminster-standards-20261212-v3-7-1-grokstudy.netlify.app |
 | v3.7（2026-12-12） | [v3.7-20261212](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7-20261212) | https://westminster-standards-20261212-v3-7-grokstudy.surge.sh | https://westminster-standards-20261212-v3-7-grokstudy.netlify.app |
 | v3.5.1（2026-12-11） | [v3.5.1-20261211](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5.1-20261211) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
 | v3.5（2026-11-29） | [v3.5-20261129](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5-20261129) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh（v3.5.1 在同一地址更新） | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app（同上） |

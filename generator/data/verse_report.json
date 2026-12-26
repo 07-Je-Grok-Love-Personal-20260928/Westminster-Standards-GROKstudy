@@ -2,56 +2,92 @@
 "wcf": {
 "refs": 4176,
 "unique": 2262,
+"rcuv": 2259,
+"cuv": 3,
 "unresolved": []
 },
 "wsc": {
-"refs": 627,
-"unique": 567,
+"refs": 632,
+"unique": 569,
+"rcuv": 568,
+"cuv": 1,
 "unresolved": []
 },
 "wlc": {
-"refs": 2320,
-"unique": 1945,
+"refs": 2325,
+"unique": 1949,
+"rcuv": 1945,
+"cuv": 4,
 "unresolved": []
 },
 "recite": {
-"refs": 4465,
-"unique": 2980,
+"refs": 4472,
+"unique": 2982,
+"rcuv": 2977,
+"cuv": 5,
 "unresolved": []
 },
 "creeds": {
 "refs": 2056,
 "unique": 1485,
+"rcuv": 1483,
+"cuv": 2,
 "unresolved": []
 },
 "index": {
 "refs": 25,
 "unique": 23,
+"rcuv": 23,
+"cuv": 0,
+"unresolved": []
+},
+"covenant": {
+"refs": 75,
+"unique": 61,
+"rcuv": 61,
+"cuv": 0,
 "unresolved": []
 },
 "history": {
 "refs": 0,
 "unique": 0,
+"rcuv": 0,
+"cuv": 0,
 "unresolved": []
 },
 "atlas": {
 "refs": 0,
 "unique": 0,
+"rcuv": 0,
+"cuv": 0,
 "unresolved": []
 },
 "compare": {
 "refs": 0,
 "unique": 0,
+"rcuv": 0,
+"cuv": 0,
 "unresolved": []
 },
 "memory": {
 "refs": 102,
 "unique": 99,
+"rcuv": 98,
+"cuv": 1,
+"unresolved": []
+},
+"guide": {
+"refs": 2,
+"unique": 2,
+"rcuv": 2,
+"cuv": 0,
 "unresolved": []
 },
 "sources": {
 "refs": 0,
 "unique": 0,
+"rcuv": 0,
+"cuv": 0,
 "unresolved": []
 }
 }

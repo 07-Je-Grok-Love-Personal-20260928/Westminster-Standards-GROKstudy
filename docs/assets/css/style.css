@@ -823,3 +823,84 @@ html.compact{--pad-x:8px}
 .plan-stages{display:grid;gap:8px}
 .plan-stage{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
 .today-list{padding-left:1.2em}
+
+/* ---------- v3.8 navigation, TOC level bar, layout & contrast polish ---------- */
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex:none}
+.brand .logo{font-size:20px;line-height:1;background:none;box-shadow:none;width:auto;height:auto;padding:0}
+.brand .t{display:flex;flex-direction:column;line-height:1.15}
+.brand .t b{font-size:15px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+.brand .t small{font-size:10.5px;color:var(--muted);font-weight:600}
+@media (max-width:520px){.brand .t small{display:none}.brand .t b{font-size:14px}}
+
+.topnav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px 0}
+.topnav::-webkit-scrollbar{display:none}
+.ng{position:relative;flex:none}
+.ngb{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink2);font:600 13.5px/1.2 var(--sans);cursor:pointer;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.ngb:hover,.ng.open .ngb{background:color-mix(in srgb,var(--a1) 12%,transparent);color:var(--ink)}
+.ng.on .ngb{background:color-mix(in srgb,var(--a1) 16%,transparent);color:var(--a1);border-color:color-mix(in srgb,var(--a1) 30%,transparent)}
+html[data-theme=dark] .ng.on .ngb{color:color-mix(in srgb,var(--a1) 60%,#fff);background:color-mix(in srgb,var(--a1) 24%,transparent);border-color:color-mix(in srgb,var(--a1) 45%,transparent)}
+.ngb .gn{font-size:13px;opacity:.9}
+.ngb .gi{font-size:14px}
+.ngb i{font-style:normal;font-size:11px;opacity:.7;transition:transform .18s}
+.ng.open .ngb i{transform:rotate(180deg)}
+
+.ndd{position:fixed;display:none;flex-direction:column;gap:3px;padding:8px;border-radius:14px;background:var(--card2);border:1px solid var(--line);box-shadow:0 18px 44px -12px rgba(15,23,42,.28);z-index:260;max-height:min(76vh,480px);overflow-y:auto}
+html[data-theme=dark] .ndd{box-shadow:0 20px 50px -10px rgba(0,0,0,.65);border-color:color-mix(in srgb,var(--a1) 28%,var(--line))}
+html.glass .ndd{background:color-mix(in srgb,var(--card2) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ng.open .ndd,.ndd.open{display:flex;animation:nddIn .16s cubic-bezier(.2,.8,.2,1)}
+@keyframes nddIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.ndh{font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 8px 6px;border-bottom:1px solid var(--line);margin-bottom:3px;letter-spacing:.03em}
+.ndd a{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);transition:background .15s}
+.ndd a:hover{background:color-mix(in srgb,var(--a1) 11%,transparent)}
+.ndd a.on{background:color-mix(in srgb,var(--a1) 18%,transparent);color:var(--a1)}
+html[data-theme=dark] .ndd a.on{color:color-mix(in srgb,var(--a1) 65%,#fff);background:color-mix(in srgb,var(--a1) 26%,transparent)}
+.ndd .pn,.navcard .pn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;padding:1px 5px;border-radius:6px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--a1);flex:none;margin-top:2px}
+html[data-theme=dark] .ndd .pn,html[data-theme=dark] .navcard .pn{color:color-mix(in srgb,var(--a1) 70%,#fff);background:color-mix(in srgb,var(--a1) 28%,transparent)}
+.ndd .pi2{font-size:16px;line-height:1.25;flex:none}
+.ndd .pt2{display:flex;flex-direction:column;min-width:0}
+.ndd .pt2 b{font-size:13.5px;font-weight:700;line-height:1.3}
+.ndd .pt2 small{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+
+/* TOC header + level bar modeled on whole-bible-study-continental-GROKstudy */
+.toc-hd .tc-x{border:1px solid var(--line);background:var(--card2);color:var(--ink2);width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:13px;display:grid;place-items:center;transition:background .15s,color .15s}
+.toc-hd .tc-x:hover{background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--ink)}
+.toclv{display:flex;align-items:center;gap:4px;padding:0 10px 8px;flex-wrap:wrap}
+.toclv span{font-size:11.5px;color:var(--muted);margin-right:2px;font-weight:600}
+.toclv button{border:1px solid var(--line);background:var(--card2);color:var(--ink2);padding:3px 7px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.toclv button:hover{border-color:var(--a1);color:var(--ink)}
+.toclv button[aria-pressed="true"]{background:var(--a1);color:#fff;border-color:var(--a1)}
+.toc.l1-only ol.tree > li > ol{display:none}
+.toc .tn{font-weight:700;color:var(--a1);margin-right:4px;font-size:12px;flex:none}
+html[data-theme=dark] .toc .tn{color:color-mix(in srgb,var(--a1) 65%,#fff)}
+
+/* High-contrast verse trigger & popover across all 12 palettes × light/dark */
+.vr{color:var(--a1);border-bottom:1.5px dotted color-mix(in srgb,var(--a1) 65%,transparent);cursor:pointer;border-radius:4px;padding:0 2px;transition:background .15s,color .15s}
+.vr:hover,.vr[aria-expanded="true"]{background:color-mix(in srgb,var(--a1) 16%,transparent)}
+html[data-theme=dark] .vr{color:color-mix(in srgb,var(--a1) 68%,#fff);border-bottom-color:color-mix(in srgb,var(--a1) 65%,#fff)}
+html[data-theme=dark] .vr:hover,html[data-theme=dark] .vr[aria-expanded="true"]{background:color-mix(in srgb,var(--a1) 28%,transparent)}
+.vpop{color:var(--ink);background:var(--card2);border:1px solid color-mix(in srgb,var(--a1) 30%,var(--line))}
+.vpop .vp-hd b{color:var(--ink)}
+.vpop .vp-tr{background:color-mix(in srgb,var(--a1) 16%,transparent);color:var(--a1);font-weight:700}
+html[data-theme=dark] .vpop .vp-tr{background:color-mix(in srgb,var(--a1) 30%,transparent);color:color-mix(in srgb,var(--a1) 75%,#fff)}
+.vpop .vp-bd{color:var(--ink)}
+.vpop .vp-ft{color:var(--muted)}
+.vpop .vp-ft a{color:var(--a1);font-weight:600}
+html[data-theme=dark] .vpop .vp-ft a{color:color-mix(in srgb,var(--a1) 70%,#fff)}
+
+/* Contrast guard for Mermaid diagrams & colored nodes in BOTH light and dark themes */
+html[data-theme=dark] .mermaid svg .node.a .nodeLabel,
+html[data-theme=dark] .mermaid svg .node.w .nodeLabel,
+html[data-theme=dark] .mermaid svg .node.g .nodeLabel,
+html[data-theme=dark] .mermaid svg .node.o .nodeLabel,
+html[data-theme=dark] .mermaid svg .node.n .nodeLabel,
+html[data-theme=dark] .mermaid svg .node.a text,
+html[data-theme=dark] .mermaid svg .node.w text,
+html[data-theme=dark] .mermaid svg .node.g text,
+html[data-theme=dark] .mermaid svg .node.o text,
+html[data-theme=dark] .mermaid svg .node.n text{fill:#1f2937!important;color:#1f2937!important}
+html[data-theme=dark] .mermaid svg .edgeLabel{color:var(--ink)!important;background:var(--card2)!important}
+
+/* High-contrast pills, tags & bottom srcnotes legend */
+.tag{text-shadow:0 1px 1px rgba(0,0,0,.22)}
+.srcnotes .legend{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.searchbar-card{padding:14px 18px}

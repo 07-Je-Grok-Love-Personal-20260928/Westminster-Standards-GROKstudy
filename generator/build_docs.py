@@ -92,7 +92,7 @@ def build_wcf():
     parts.append(h3('🔗 救恩的次序（第10–18章 + 第32–33章）','ordo'))
     parts.append('<div class="chain">'+''.join(f'<a class="rv" href="#c{r.split("–")[0].split(".")[0]}"><span class="e">{e}</span><b>{t}</b><small>WCF {r} · {w}</small></a>' for e,t,r,w in ORDO)+'</div>')
     parts.append(callout('hard-pt','🔍 读法提示','这是<span class="u-err">逻辑次序</span>，不是一定的时间先后：称义、收养在信的那一刻同时发生；成圣、信心与悔改贯穿一生。',raw=True))
-    parts.append('<div class="card"><input id="docFilter" type="search" placeholder="🔍 搜索信条正文与解读（如：称义、安息日、圣约）" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px"><div class="muted" style="margin-top:6px">☰ 隐藏/显示目录 · 🖍️ 查看标注图例 · <button class="btn" id="refsBtn">📎 显示/隐藏证明经文</button></div>'+legend()+'</div>')
+    parts.append('<div class="card searchbar-card"><input id="docFilter" type="search" placeholder="🔍 搜索信条正文与解读（如：称义、安息日、圣约）" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px"><div class="muted" style="margin-top:8px"><button class="btn" id="refsBtn">📎 显示/隐藏证明经文</button></div></div>')
     AM={r[0].split('.')[0] for r in AMREV}
     for ch in W:
         n=ch['no']; c=WCF[n]; cat=c['cat']
@@ -152,7 +152,6 @@ def build_cat(doc):
     if doc=='wlc':
         parts.append(callout('key-pt','📜 苏格兰教会总会批准法案（1648年7月2日，本站所用译本所附）',f'<div class="src" style="font-size:15px">{esc(D["wlc_act"].replace("西敏大要理问答","").strip())}</div>'))
     parts.append('<div class="card"><input id="docFilter" type="search" placeholder="🔍 搜索问答（如：称义、圣餐、第五诫）" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font-size:15px"><div class="muted" style="margin-top:6px"><button class="btn" id="refsBtn">📎 显示/隐藏证明经文</button> · 想遮盖答案自测？请到 <a href="recite.html">背诵版</a>。</div></div>')
-    parts.append(legend())
     parts.append('<div class="grid g2">'+'<div class="card rv"><h3 style="margin-top:0">🍩 “信”与“行”的比例</h3>'+(donut([('序言 1–3',3,'var(--a3)'),('当信什么 4–38',35,'var(--a1)'),('当尽本分 39–107',69,'var(--a2)')],'107','问') if doc=='wsc' else donut([('序言 1–5',5,'var(--a3)'),('当信什么 6–90',85,'var(--a1)'),('当尽本分 91–196',106,'var(--a2)')],'196','问'))+'<p class="muted small">按问答编号统计。近三分之二篇幅讲“本分”——十诫、蒙恩之道与祷告，显示西敏传统「教义必须落实为敬虔」。</p></div>'
       +'<div class="card rv"><h3 style="margin-top:0">📊 各板块问数（点击跳转）</h3>'+bars([(f"{g['r'][0]}–{g['r'][1]} {g['title']}",g['r'][1]-g['r'][0]+1,f"var(--c-{g['cat']})",f"#g{g['r'][0]}") for g in groups],cls='rv')+'</div></div>')
     LAST_BELIEVE=38 if doc=='wsc' else 90
