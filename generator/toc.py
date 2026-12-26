@@ -1,19 +1,25 @@
-"""v3.3: build-time hierarchical outline (3 levels) for every page.
-Scans the page body (including content parked in <template> for progressive hydration),
-assigns ids where missing, numbers level-1 entries (一、二、…) in the page and the TOC,
-and returns compact JSON [[level,id,label,num],...] that app.js renders as a collapsible tree."""
+"""v3.8: build-time hierarchical outline (3 levels) for every page.
+Modeled on whole-bible-study-continental-GROKstudy:
+- Level 1: 一、二、三、… (in both page heading .hn and TOC)
+- Level 2: 1. 2. 3. … (unless label already carries a number like 第1章 / Q1)
+- Level 3: 1.1 1.2 … (when parent Level 2 has a numeric index and child has no leading number)
+Returns compact JSON [[level,id,label,num],...] rendered by app.js as a collapsible tree."""
 import re, json, html as H
 CN='零一二三四五六七八九十'
 def cnum(n):
     if n<=10: return CN[n]
     if n<20: return '十'+CN[n-10]
     return CN[n//10]+'十'+(CN[n%10] if n%10 else '')
-LEVELS={'default':{'h2':1,'h3':2},
+LEVELS={'default':{'h2':1,'h3':2,'h4':3},
         'atlas.html':{'h2':2,'h4':3},
         'wcf.html':{'h2':2,'h3':3},
         'wlc.html':{'h2':2,'h3':3},
         'wsc.html':{'h2':2,'h3':3},
-        'index.html':{'h2':2,'h3':3},'compare.html':{'h2':2,'h3':3},'memory.html':{'h2':2,'h3':3},
+        'index.html':{'h2':2,'h3':3},
+        'covenant.html':{'h2':2,'h3':3},
+        'guide.html':{'h2':2,'h3':3},
+        'compare.html':{'h2':2,'h3':3},
+        'memory.html':{'h2':2,'h3':3},
         'history.html':{'h2':1,'h3':2,'h4':3}}
 OPEN=re.compile(r'<(h2|h3|h4|div|section|details|p|li|article)\b([^>]*)>')
 def _label(raw):
@@ -51,18 +57,29 @@ def outline(fn, body):
             while id_ in used: n+=1; id_=f't{n}'
             used.add(id_); edits.append((m.start()+1+len(tag),f' id="{id_}"'))
         items.append([lv,id_,label,'',m.end(),tag,attrs])
-    # numbering: level-1 -> 一、二…; level-2 -> 1, 2… inside its parent unless the labels already carry numbers
-    k1=0;groups={};cur1=None
+    k1=0; groups2={}; groups3={}; cur1=None; cur2=None
     for it in items:
-        if it[0]==1: k1+=1; it[3]=cnum(k1); cur1=it[1]; groups[cur1]=[]
-        elif it[0]==2 and cur1: groups[cur1].append(it)
+        if it[0]==1:
+            k1+=1; it[3]=cnum(k1)+'、'; cur1=it[1]; cur2=None; groups2[cur1]=[]
+        elif it[0]==2 and cur1:
+            groups2[cur1].append(it); cur2=it[1]; groups3[cur2]=[]
+        elif it[0]==3 and cur2:
+            groups3[cur2].append(it)
     NUMRE=re.compile(r'^\W*(第|\d|Q\d|[一二三四五六七八九十]+[、.])')
-    for g in groups.values():
+    l2_idx={}
+    for g in groups2.values():
         if g and not any(NUMRE.match(x[2]) for x in g):
-            for i,x in enumerate(g,1): x[3]=str(i)
+            for i,x in enumerate(g,1):
+                x[3]=f'{i}.'
+                l2_idx[x[1]]=i
+    for pid, g in groups3.items():
+        pnum=l2_idx.get(pid)
+        if pnum and g and not any(NUMRE.match(x[2]) for x in g):
+            for j,x in enumerate(g,1):
+                x[3]=f'{pnum}.{j}'
     for it in items:
         if it[0]==1 and (it[5] in ('h2',) or 'class="part' in it[6]):
-            edits.append((it[4],f'<span class="hn" aria-hidden="true">{it[3]}</span>'))
+            edits.append((it[4],f'<span class="hn" aria-hidden="true">{it[3].rstrip("、")}</span>'))
     for pos,ins in sorted(edits,key=lambda e:-e[0]): body=body[:pos]+ins+body[pos:]
     data=[[a,b,c,d] if d else [a,b,c] for a,b,c,d,*_ in items]
     return body, json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')

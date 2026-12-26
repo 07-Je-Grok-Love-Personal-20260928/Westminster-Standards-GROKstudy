@@ -63,7 +63,24 @@ toc?.addEventListener('click',e=>{const tg=e.target.closest('.tg');if(tg){e.prev
 toc?.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(!a)return;const t=a.querySelector('.tt');if(!t)return;if(t.scrollWidth>t.clientWidth+1)a.title=t.textContent;else a.removeAttribute('title')});
 /* expand / collapse all; after "collapse all" the scroll-spy stops re-opening branches until the reader scrolls again */
 let holdOpen=false;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,e=>{if(holdOpen&&!(tocBox&&tocBox.contains(e.target)))holdOpen=false},{passive:true}));
-tocBox?.addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;if(b.dataset.tc==='l1'){tocBox.classList.toggle('l1-only');b.classList.toggle('on',tocBox.classList.contains('l1-only'));return}const o=b.dataset.tc==='open';NODES.forEach(n=>n.open=o?n.kids.length>0:false);holdOpen=!o;renderToc()});
+tocBox?.addEventListener('click',e=>{
+  if(e.target.closest('#tocClose')){if(isMobile())body.classList.remove('toc-open');else body.classList.add('toc-off');return}
+  const lvBtn=e.target.closest('.toclv button[data-lv]');
+  if(lvBtn){
+    const lv=+lvBtn.dataset.lv;
+    tocBox.classList.toggle('l1-only',lv===1);
+    NODES.forEach(n=>{
+      if(lv===1) n.open=false;
+      else if(lv===2) n.open=(n.d===0&&n.kids.length>0);
+      else if(lv===3) n.open=(n.d<=1&&n.kids.length>0);
+      else n.open=n.kids.length>0;
+    });
+    $('.toclv button[data-lv]',tocBox).forEach(x=>x.setAttribute('aria-pressed',x===lvBtn?'true':'false'));
+    holdOpen=(lv<=2);
+    renderToc();
+    return;
+  }
+});
 const tf=$('#tocFilter');if(tf)tf.addEventListener('input',()=>{const v=tf.value.trim().toLowerCase();if(!v){renderToc();return}
   const hit=NODES.filter(n=>n.t.toLowerCase().includes(v)&&shownRoot(rootOf(n))).slice(0,150);
   toc.innerHTML=hit.length?hit.map(n=>`<li class="t${Math.min(n.d+1,3)} flat"><div class="tr"><span class="tg0"></span><a href="#${n.id}">${n.num?`<span class="tn">${n.num}</span>`:''}<span class="tt">${tEsc(n.t)}</span>${n.par?`<small class="tp">${tEsc(n.par.t)}</small>`:''}</a></div></li>`).join(''):'<li class="none">没有匹配的条目</li>'});
@@ -392,10 +409,10 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
   function get(k){const j=cache[k.split('.')[0]],e=j&&j.refs[k];if(!e)return null;const D=e[1]?j.R:j.C;return{t:e[0],r:e[1],v:e[2].map(n=>[n,D[n.replace(':','.')]||''])}}
   function fill(k,t){const d=get(k);const T=pop.querySelector('#vpopT'),B=pop.querySelector('.vp-bd'),F=pop.querySelector('.vp-ft'),R=pop.querySelector('.vp-tr');
     if(!d){T.textContent=t.textContent;R.textContent='';B.innerHTML='<p class="vp-msg">'+(cache[k.split('.')[0]]?'未找到这段经文。':'经文加载中…')+'</p>';F.textContent='';return}
-    T.textContent=d.t;R.textContent=d.r?'和合本修订版':'和合本（1919）';R.className='vp-tr'+(d.r?'':' cuv');
+    T.textContent=d.t;R.textContent=d.r?'和合本修订版（2010）':'和合本（1919）';R.className='vp-tr'+(d.r?'':' cuv');
     B.innerHTML=d.v.map(([n,x])=>'<p><sup>'+esc(n.split(':')[1])+'</sup>'+esc(x)+'</p>').join('');
     const [c,ch,v]=k.split(/[.,-]/);
-    F.innerHTML=(d.r?'经文引自《和合本修订版》，香港圣经公会出版，蒙允准使用。':'和合本 1919 年译文（公有领域）。本站和合本修订版引文已用至版权方免申请上限，此处以和合本显示。')+' <a href="https://www.bible.com/bible/140/'+c+'.'+ch+'.'+v+'.RCUVSS" target="_blank" rel="noopener">上下文 ↗</a>'}
+    F.innerHTML=(d.r?'中文和合本修订版（2010 / RCUV），香港圣经公会。再次点击经文出处或 ✕ 关闭。':'和合本 1919 年译文（公有领域）。')+' <a href="https://www.bible.com/bible/140/'+c+'.'+ch+'.'+v+'.RCUVSS" target="_blank" rel="noopener">上下文 ↗</a>'}
   function open(t){if(!pop)mk();if(cur)cur.setAttribute('aria-expanded','false');cur=t;t.setAttribute('aria-expanded','true');t.setAttribute('aria-controls','vpop');
     const k=t.dataset.v;fill(k,t);pop.classList.add('open');place(t);addEventListener('scroll',onScr,{passive:true});
     const bk=k.split('.')[0];if(!cache[bk])load(bk).then(()=>{if(cur===t){fill(k,t);place(t)}}).catch(()=>{if(cur===t){pop.querySelector('.vp-bd').innerHTML='<p class="vp-msg">经文加载失败，请检查网络后再点一次。</p>'}})}
@@ -541,4 +558,51 @@ const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clien
     });
   })();
 
+})();
+/* ---------- v3.8 grouped dropdown navigation (①–⑤) ---------- */
+(function(){
+  const groups=$$('.topnav .ng');
+  if(!groups.length)return;
+  let openG=null;
+  const closeAll=()=>{
+    if(!openG)return;
+    openG.classList.remove('open');
+    const b=$('.ngb',openG); if(b)b.setAttribute('aria-expanded','false');
+    openG=null;
+  };
+  const placeMenu=g=>{
+    const b=$('.ngb',g), m=$('.ndd',g);
+    if(!b||!m)return;
+    const r=b.getBoundingClientRect(), vw=document.documentElement.clientWidth;
+    const w=Math.min(300, vw-24);
+    m.style.width=w+'px';
+    const x=Math.max(12, Math.min(r.left, vw-w-12));
+    const y=Math.min(r.bottom+6, innerHeight-120);
+    m.style.left=x+'px';
+    m.style.top=y+'px';
+  };
+  groups.forEach(g=>{
+    const b=$('.ngb',g);
+    if(!b)return;
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      const was=openG===g;
+      closeAll();
+      if(!was){
+        openG=g;
+        g.classList.add('open');
+        b.setAttribute('aria-expanded','true');
+        placeMenu(g);
+      }
+    });
+  });
+  document.addEventListener('click',e=>{if(openG&&!e.target.closest('.ng'))closeAll()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG)closeAll()});
+  addEventListener('resize',()=>{if(openG)placeMenu(openG)},{passive:true});
+  const tn=$('.topnav');
+  if(tn)tn.addEventListener('scroll',()=>{if(openG)placeMenu(openG)},{passive:true});
+  const actG=$('.topnav .ng.on');
+  if(actG&&tn&&tn.scrollWidth>tn.clientWidth){
+    tn.scrollLeft=Math.max(0, actG.offsetLeft-tn.offsetLeft-8);
+  }
 })();
