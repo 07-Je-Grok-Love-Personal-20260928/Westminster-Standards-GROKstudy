@@ -69,7 +69,7 @@ def build_index():
       ('wsc.html','📙','威斯敏斯特小要理问答','107问 · 10个主题板块：精炼准确、最适合个人与家庭敬拜背诵的改革宗入门经典。','bl-cov'),
       ('covenant.html','🤝','圣约与敬拜专题','三约架构、律法与福音、基督徒良心自由、规范性敬拜原则与主日安息深度梳理。','bl-law'),
     ]
-    b.append('<div class="grid g4">'+''.join(f'<a class="card navcard rv {cls}" href="{u}"><div class="big">{i}</div><h3>{t}</h3><p>{d}</p></a>' for u,i,t,d,cls in core_cards)+'</div>')
+    b.append('<div class="grid g4">'+''.join(f'<a class="card navcard rv {cls}" href="{u}"><div class="big">{i}</div><h3 data-notoc>{t}</h3><p>{d}</p></a>' for u,i,t,d,cls in core_cards)+'</div>')
     b.append('<div class="card rv"><h3 data-notoc style="margin-top:0">📏 三份文件篇幅对比（正文字数，不含证明经文）</h3>'+bars([('📜 信仰告白',nw,'var(--a1)','wcf.html'),('📗 大要理问答',nl,'var(--a2)','wlc.html'),('📙 小要理问答',ns,'var(--a3)','wsc.html')],cls='rv')+f'<p data-srcnote>首页篇幅条按本站正文（问+答/条文，不含证明经文）统计；大要理约为小要理的 {nl/ns:.1f} 倍。</p></div>')
     b.append(h2('图标记忆地图：全站一屏','🗺️','icmap'))
     b.append(icmap.index_map(PAGES))

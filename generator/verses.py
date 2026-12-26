@@ -21,15 +21,46 @@ _rcuv_loaded = set()
 
 _RE_H = re.compile(r'<h[1-6][^>]*>.*?</h[1-6]>', re.S | re.I)
 _RE_XREF = re.compile(r'[（(]#[^|）)]*|[）)]')
-_RE_FN = re.compile(r'\(\[\d+\.\d+\][^)]*\)')
+_RE_FN_START = re.compile(r'\(\s*\[\s*\d+\.\d+\s*\]')
 _RE_TAG = re.compile(r'<[^>]+>')
+
+def _strip_footnotes(s):
+    out = []
+    i = 0
+    n = len(s)
+    while i < n:
+        m = _RE_FN_START.search(s, i)
+        if not m:
+            out.append(s[i:])
+            break
+        out.append(s[i:m.start()])
+        depth = 1
+        j = m.start() + 1
+        while j < n and depth > 0:
+            if s[j] in '(（':
+                depth += 1
+            elif s[j] in ')）':
+                depth -= 1
+            j += 1
+        if depth > 0:
+            # Unclosed footnote in raw RCUV source: terminate after the footnote's closing period '。'
+            dot2 = s.find('」。', m.end())
+            dot1 = s.find('。', m.end())
+            if dot2 != -1 and (dot1 == -1 or dot2 - dot1 < 40):
+                j = dot2 + 2
+            elif dot1 != -1:
+                j = dot1 + 1
+            else:
+                j = n
+        i = j
+    return ''.join(out)
 
 def _clean_rcuv(s):
     if not s:
         return ''
     s = _RE_H.sub('', s)
     s = _RE_XREF.sub('', s)
-    s = _RE_FN.sub('', s)
+    s = _strip_footnotes(s)
     s = s.replace('<br/>', ' ').replace('<br>', ' ').replace('<br />', ' ')
     s = _RE_TAG.sub('', s)
     s = H.unescape(s)

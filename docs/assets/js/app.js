@@ -561,47 +561,53 @@ const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clien
 })();
 /* ---------- v3.8 grouped dropdown navigation (①–⑤) ---------- */
 (function(){
-  const groups=$$('.topnav .ng');
+  const groups=[...document.querySelectorAll('.topnav .ng')];
   if(!groups.length)return;
-  let openG=null;
+  let openG=null, openM=null;
   const closeAll=()=>{
     if(!openG)return;
     openG.classList.remove('open');
-    const b=$('.ngb',openG); if(b)b.setAttribute('aria-expanded','false');
+    const b=openG.querySelector('.ngb'); if(b)b.setAttribute('aria-expanded','false');
+    if(openM){openM.classList.remove('open'); openG.appendChild(openM); openM=null;}
     openG=null;
   };
-  const placeMenu=g=>{
-    const b=$('.ngb',g), m=$('.ndd',g);
-    if(!b||!m)return;
+  const placeMenu=()=>{
+    if(!openG||!openM)return;
+    const b=openG.querySelector('.ngb');
+    if(!b)return;
     const r=b.getBoundingClientRect(), vw=document.documentElement.clientWidth;
     const w=Math.min(300, vw-24);
-    m.style.width=w+'px';
+    openM.style.width=w+'px';
     const x=Math.max(12, Math.min(r.left, vw-w-12));
     const y=Math.min(r.bottom+6, innerHeight-120);
-    m.style.left=x+'px';
-    m.style.top=y+'px';
+    openM.style.left=x+'px';
+    openM.style.top=y+'px';
   };
   groups.forEach(g=>{
-    const b=$('.ngb',g);
+    const b=g.querySelector('.ngb');
     if(!b)return;
     b.addEventListener('click',e=>{
       e.stopPropagation();
       const was=openG===g;
       closeAll();
       if(!was){
-        openG=g;
+        const m=g.querySelector('.ndd');
+        if(!m)return;
+        openG=g; openM=m;
         g.classList.add('open');
         b.setAttribute('aria-expanded','true');
-        placeMenu(g);
+        document.body.appendChild(m);
+        m.classList.add('open');
+        placeMenu();
       }
     });
   });
-  document.addEventListener('click',e=>{if(openG&&!e.target.closest('.ng'))closeAll()});
+  document.addEventListener('click',e=>{if(openG&&!e.target.closest('.ng')&&!e.target.closest('.ndd'))closeAll()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG)closeAll()});
-  addEventListener('resize',()=>{if(openG)placeMenu(openG)},{passive:true});
-  const tn=$('.topnav');
-  if(tn)tn.addEventListener('scroll',()=>{if(openG)placeMenu(openG)},{passive:true});
-  const actG=$('.topnav .ng.on');
+  addEventListener('resize',placeMenu,{passive:true});
+  const tn=document.querySelector('.topnav');
+  if(tn)tn.addEventListener('scroll',placeMenu,{passive:true});
+  const actG=document.querySelector('.topnav .ng.on');
   if(actG&&tn&&tn.scrollWidth>tn.clientWidth){
     tn.scrollLeft=Math.max(0, actG.offsetLeft-tn.offsetLeft-8);
   }

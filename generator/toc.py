@@ -60,7 +60,7 @@ def outline(fn, body):
     k1=0; groups2={}; groups3={}; cur1=None; cur2=None
     for it in items:
         if it[0]==1:
-            k1+=1; it[3]=cnum(k1)+'、'; cur1=it[1]; cur2=None; groups2[cur1]=[]
+            k1+=1; it[3]=cnum(k1); cur1=it[1]; cur2=None; groups2[cur1]=[]
         elif it[0]==2 and cur1:
             groups2[cur1].append(it); cur2=it[1]; groups3[cur2]=[]
         elif it[0]==3 and cur2:
@@ -70,7 +70,7 @@ def outline(fn, body):
     for g in groups2.values():
         if g and not any(NUMRE.match(x[2]) for x in g):
             for i,x in enumerate(g,1):
-                x[3]=f'{i}.'
+                x[3]=f'{i}'
                 l2_idx[x[1]]=i
     for pid, g in groups3.items():
         pnum=l2_idx.get(pid)
