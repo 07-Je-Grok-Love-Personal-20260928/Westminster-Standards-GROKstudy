@@ -122,7 +122,7 @@ def build_wcf():
 # ================= Catechisms =================
 def qa_card(doc,u):
     ann=q_annot(doc,u['q'])
-    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span class="qt">{mark_ws(fmt(u['ques']),'ques')}</span></div><div class="a ansbody">{mark_ws(fmt(u['ans']),'ans')}</div>{qa_meta_details(u['refs'],ann)}</div>'''
+    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span class="qt">{mark_ws(fmt(u['ques']),'ques')}</span></div><div class="a ansbody">{mark_ws(fmt(u['ans']),'ans',doc=doc,q=u['q'])}</div>{qa_meta_details(u['refs'],ann)}</div>'''
 def build_cat(doc):
     data=D[doc]; groups=WSC_GROUPS if doc=='wsc' else WLC_GROUPS
     Q={u['q']:u for u in data}
@@ -190,7 +190,7 @@ def build_recite():
         items=[x for x in D[doc]]
         return ''.join(f'<h3 class="h rqh" id="r-{doc}-c{i+1}" data-toc="第{i+1}–{min(i+10,len(items))}问">第{i+1}–{min(i+10,len(items))}问</h3>'+lzb(_cat(doc,items[i:i+10])) for i in range(0,len(items),10))
     def _cat(doc,items):
-        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{mark_ws(fmt(u["ques"]),'ques')}</span></div><div class="a ansbody">{mark_ws(fmt(u["ans"]),'ans')}</div>{qa_meta_details(u["refs"])}</div>' for u in items)
+        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{mark_ws(fmt(u["ques"]),'ques')}</span></div><div class="a ansbody">{mark_ws(fmt(u["ans"]),'ans',doc=doc,q=u["q"])}</div>{qa_meta_details(u["refs"])}</div>' for u in items)
     wsc_groups=''.join(f'<h3 class="h" data-toc="小要理 {g["r"][0]}–{g["r"][1]} {g["title"]}">第{g["r"][0]}–{g["r"][1]}问 · {g["title"]}</h3>' for g in WSC_GROUPS)
     body=f'''<section class="hero"><div class="shine"></div><div class="floaty">🎙️</div><h1> 干净阅读版 · 背诵模式</h1>
 <p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、展开或收起证明经文。</p></section>

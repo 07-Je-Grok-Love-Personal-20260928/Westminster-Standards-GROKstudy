@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v4.0'; DATE='2026-12-31'
+VERSION='v4.1'; DATE='2026-12-31'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
   ('①','📘','WS',[
@@ -103,7 +103,7 @@ def _post(s,app=False):
         parts[i]=NEGRE.sub(ng,p)
     s=''.join(parts)
     s=_wrapq(s,'“','”','q-src',220); s=_wrapq(s,'「','」','q-sum',60)
-    # v4.0: highlight logical connectors in commentary plain segments
+    # v4.1: highlight genuine reasoning hinges in commentary plain segments
     _LRE=re.compile(r'因此|所以|因为|因着|以致|故此|借着|凭着|唯独|唯有|只有|并非|不是|而是|乃是|不仅|不但|而且|并且|然而|但是|首先|其次|最后|第一|第二|第三|一方面|另一方面')
     _p2=re.split(r'(<[^>]+>)',s); _d2=0
     for _i,_t in enumerate(_p2):
@@ -150,7 +150,7 @@ def mk(s, cmp=False, app=False):
                 tok=''.join(p if p.startswith('<') else CMP.sub(lambda m:f'<span class="u-cmp">{m.group(1)}</span>' if len(m.group(1))>5 else m.group(1),p) for p in parts)
         out.append(tok)
     return _post(''.join(out),app)
-BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';d.dataset.mark=g('mark')||'full';if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
+BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';d.dataset.mark=g('mark')||'full';d.dataset.mpal=g('mpal')||'fresh';var mo=g('mkoff');if(Array.isArray(mo))mo.forEach(function(c){d.setAttribute('data-mk-no-'+c,'1')});if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
 MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
 BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文或括号中的经文出处（如“罗9:11”“罗8:28-30”）即可弹出对应经文，再次点击该出处或点击空白处/✕即可关闭。'
   '全站经文默认使用<b>《中文和合本修订版》（和合本 2010 / RCUV）</b>，© 2006, 2010 香港圣经公会；极少数未收录节次自动回退至 1919 年官话和合本（公有领域）。'
@@ -174,12 +174,21 @@ def srcnotes(fn,body):
     return body+f'''<section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（{len(items)} 条）</span></summary><ol class="sn-l">{li}</ol></details></section>'''
 def mark_strip():
     return ('<div class="mark-strip" role="group" aria-label="全文标记体系">'
+      '<div class="ms-row">'
       '<span class="ms-lbl">🖍️ 标记</span>'
       '<button type="button" data-mark="full" aria-pressed="true">✨ 精读全标</button>'
       '<button type="button" data-mark="logic" aria-pressed="false">🧭 逻辑骨架</button>'
       '<button type="button" data-mark="memory" aria-pressed="false">🧠 背诵抓手</button>'
       '<button type="button" data-mark="off" aria-pressed="false">⬜ 纯净无标</button>'
       '<button type="button" class="ms-cloze" data-opt="cloze" aria-pressed="false">🙈 遮挡自测</button>'
+      '</div>'
+      '<div class="ms-row ms-pal" role="group" aria-label="标记配色方案">'
+      '<span class="ms-lbl">🎨 标色</span>'
+      '<button type="button" data-mpal="fresh" aria-pressed="true"><i class="mp-dots" style="--d1:#fef08a;--d2:#38bdf8;--d3:#10b981;--d4:#fb7185"></i>清新马卡龙</button>'
+      '<button type="button" data-mpal="botanical" aria-pressed="false"><i class="mp-dots" style="--d1:#fde68a;--d2:#14b8a6;--d3:#22c55e;--d4:#f97316"></i>森系水彩</button>'
+      '<button type="button" data-mpal="jewel" aria-pressed="false"><i class="mp-dots" style="--d1:#fcd34d;--d2:#2563eb;--d3:#059669;--d4:#db2777"></i>宝石手账</button>'
+      '<button type="button" data-mpal="ink" aria-pressed="false"><i class="mp-dots" style="--d1:#f3e5ab;--d2:#1e3a5f;--d3:#166534;--d4:#991b1b"></i>学术墨韵</button>'
+      '</div>'
       '</div>')
 def page(fn,title,body,head='',js='',desc='',bottom=''):
     from toc import outline
@@ -206,7 +215,7 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
         gjs=''
     js=(js or '')+gjs
     return f'''<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="aurora" data-mark="full">
+<html lang="zh-CN" data-theme="light" data-palette="aurora" data-mark="full" data-mpal="fresh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -237,17 +246,29 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
   <p class="muted small" style="margin-top:4px">「紧凑边距」仅在手机宽度（≤420px）把外边距收到约 6–8px；默认关闭。</p>
   <h4>🖍️ 全文标记系统（不暗化正文 · 一键切换/关闭）</h4>
   <div class="seg" id="markSeg"><button type="button" data-mark="full">✨ 精读全标</button><button type="button" data-mark="logic">🧭 逻辑骨架</button><button type="button" data-mark="memory">🧠 背诵抓手</button><button type="button" data-mark="off">⬜ 纯净无标</button></div>
-  <div class="lgmodes" style="margin-top:8px"><button type="button" data-opt="cloze">🙈 遮挡背诵<small>仅遮挡核心重点与锚点，上下文保持清晰，点一下揭晓</small></button></div>
+  <h4>🌈 标记配色方案（清新多色可自选）</h4>
+  <div class="seg" id="mpalSeg"><button type="button" data-mpal="fresh">🌸 马卡龙</button><button type="button" data-mpal="botanical">🌿 森系</button><button type="button" data-mpal="jewel">💎 宝石</button><button type="button" data-mpal="ink">🖋️ 墨韵</button></div>
+  <h4>🎛️ 分层独立开关（点击隐藏/显示某类标记）</h4>
+  <div class="mk-cats" id="mkCatToggles">
+    <button type="button" data-mkcat="thesis" aria-pressed="true"><span class="mk-thesis">核心金句</span></button>
+    <button type="button" data-mkcat="term" aria-pressed="true"><span class="mk-term">神学概念</span></button>
+    <button type="button" data-mkcat="logic" aria-pressed="true"><span class="mk-logic">逻辑枢纽</span></button>
+    <button type="button" data-mkcat="enum" aria-pressed="true"><span class="mk-enum">结构分点</span></button>
+    <button type="button" data-mkcat="duty" aria-pressed="true"><span class="mk-duty">本分要求</span></button>
+    <button type="button" data-mkcat="warn" aria-pressed="true"><span class="mk-warn">禁止警示</span></button>
+  </div>
+  <div class="lgmodes" style="margin-top:8px"><button type="button" data-opt="cloze">🙈 遮挡背诵<small>仅遮挡核心金句与教义锚点，上下文保持清晰，点一下揭晓</small></button></div>
   <details class="tp-leg">
-    <summary>🖊 标注系统（全站统一）</summary>
+    <summary>🖊 标注系统（全站统一 · 6层可视化图例）</summary>
     <div class="tp-leg-body">
       <ul class="lglist">
-        <li class="lgh">WS 正文与全站逻辑标记（默认全标 · 不暗化正文）</li>
-        <li><span class="lgx"><span class="mk-core">核心定义/主旨</span></span><span>问答与条文的本质结论、核心定义句</span></li>
-        <li><span class="lgx"><span class="mk-term">神学锚点</span></span><span>关键教义概念（三位一体、恩典之约、称义、三职等）</span></li>
-        <li><span class="lgx"><span class="mk-logic">逻辑骨架</span></span><span>因果/转折/序数连接词（因为、所以、唯独、不是…而是、一、二…）</span></li>
-        <li><span class="lgx"><span class="mk-duty">本分/动词</span></span><span>核心命令与回应动作（荣耀、喜乐、信靠、顺服、敬拜、治死）</span></li>
-        <li><span class="lgx"><span class="mk-key">对比/强调</span></span><span>正反对照与关键论证转折句</span></li>
+        <li class="lgh">WS 正文与全站 6 层语义标记（字号 · 底纹 · 字体色 · 波浪/虚线/点线 · 胶囊）</li>
+        <li><span class="lgx"><span class="mk-thesis">核心本质金句</span></span><span>放大字号 + 荧光水彩底纹，直指每问/每节神学本质</span></li>
+        <li><span class="lgx"><span class="mk-term">神学核心概念</span></span><span>柔和色块徽章，锁定关键教义锚点（称义、恩典之约、三职等）</span></li>
+        <li><span class="lgx"><span class="mk-logic">逻辑枢纽</span></span><span>彩色虚线下划线，一眼看清因果、转折与唯独限定</span></li>
+        <li><span class="lgx"><span class="mk-enum">结构分点</span></span><span>精巧圆角胶囊，标明一二三并列与先知/祭司/君王架构</span></li>
+        <li><span class="lgx"><span class="mk-duty">信徒本分要求</span></span><span>清新翡翠波浪下划线，突出诫命要求与信仰回应</span></li>
+        <li><span class="lgx"><span class="mk-warn">禁止与警示</span></span><span>柔粉底纹 + 点状底线，与「本分要求」形成鲜明正反对立</span></li>
         {lg}
       </ul>
       <h4>🧠 用标注记忆：三遍法</h4><ol class="lgsteps"><li><b>读</b>：先只看<mark>黄色荧光</mark>与<span class="u-key">双下划线</span>，抓结论与论证。</li><li><b>理</b>：切到「🧭 逻辑骨架」或「🧠 背诵抓手」，顺着因果连接词与神学锚点 30 秒复述结构；需纯粹阅读可随时切「⬜ 纯净无标」。</li><li><b>背</b>：开「🙈 遮挡背诵」，先说出空格内容，再点开核对。</li></ol>
