@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v4.1'; DATE='2026-12-31'
+VERSION='v4.2'; DATE='2026-12-31'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
   ('①','📘','WS',[
@@ -150,7 +150,7 @@ def mk(s, cmp=False, app=False):
                 tok=''.join(p if p.startswith('<') else CMP.sub(lambda m:f'<span class="u-cmp">{m.group(1)}</span>' if len(m.group(1))>5 else m.group(1),p) for p in parts)
         out.append(tok)
     return _post(''.join(out),app)
-BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';d.dataset.mark=g('mark')||'full';d.dataset.mpal=g('mpal')||'fresh';var mo=g('mkoff');if(Array.isArray(mo))mo.forEach(function(c){d.setAttribute('data-mk-no-'+c,'1')});if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
+BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';var ms=g('msys')||(g('mark')==='off'?'off':'highlighter');d.dataset.msys=ms;d.dataset.mpal=g('mpal')||'fresh';var mo=g('mkoff');if(Array.isArray(mo))mo.forEach(function(c){d.setAttribute('data-mk-no-'+c,'1')});if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
 MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
 BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文或括号中的经文出处（如“罗9:11”“罗8:28-30”）即可弹出对应经文，再次点击该出处或点击空白处/✕即可关闭。'
   '全站经文默认使用<b>《中文和合本修订版》（和合本 2010 / RCUV）</b>，© 2006, 2010 香港圣经公会；极少数未收录节次自动回退至 1919 年官话和合本（公有领域）。'
@@ -173,13 +173,16 @@ def srcnotes(fn,body):
     li=''.join(f'<li>{x}</li>' for x in items)
     return body+f'''<section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（{len(items)} 条）</span></summary><ol class="sn-l">{li}</ol></details></section>'''
 def mark_strip():
-    return ('<div class="mark-strip" role="group" aria-label="全文标记体系">'
-      '<div class="ms-row">'
-      '<span class="ms-lbl">🖍️ 标记</span>'
-      '<button type="button" data-mark="full" aria-pressed="true">✨ 精读全标</button>'
-      '<button type="button" data-mark="logic" aria-pressed="false">🧭 逻辑骨架</button>'
-      '<button type="button" data-mark="memory" aria-pressed="false">🧠 背诵抓手</button>'
-      '<button type="button" data-mark="off" aria-pressed="false">⬜ 纯净无标</button>'
+    return ('<div class="mark-strip" role="group" aria-label="六大全文标记体系">'
+      '<div class="ms-row ms-sys">'
+      '<span class="ms-lbl">🖍️ 标记体系</span>'
+      '<button type="button" data-msys="highlighter" aria-pressed="true">🌈 荧光手账</button>'
+      '<button type="button" data-msys="blueprint" aria-pressed="false">📐 逻辑导图</button>'
+      '<button type="button" data-msys="editorial" aria-pressed="false">🏛️ 典雅书卷</button>'
+      '<button type="button" data-msys="neon" aria-pressed="false">💎 霓虹聚焦</button>'
+      '<button type="button" data-msys="minimal" aria-pressed="false">🌿 清新极简</button>'
+      '<button type="button" data-msys="flashcard" aria-pressed="false">🧠 卡片记忆</button>'
+      '<button type="button" data-msys="off" aria-pressed="false">⬜ 纯净无标</button>'
       '<button type="button" class="ms-cloze" data-opt="cloze" aria-pressed="false">🙈 遮挡自测</button>'
       '</div>'
       '<div class="ms-row ms-pal" role="group" aria-label="标记配色方案">'
@@ -188,13 +191,16 @@ def mark_strip():
       '<button type="button" data-mpal="botanical" aria-pressed="false"><i class="mp-dots" style="--d1:#fde68a;--d2:#14b8a6;--d3:#22c55e;--d4:#f97316"></i>森系水彩</button>'
       '<button type="button" data-mpal="jewel" aria-pressed="false"><i class="mp-dots" style="--d1:#fcd34d;--d2:#2563eb;--d3:#059669;--d4:#db2777"></i>宝石手账</button>'
       '<button type="button" data-mpal="ink" aria-pressed="false"><i class="mp-dots" style="--d1:#f3e5ab;--d2:#1e3a5f;--d3:#166534;--d4:#991b1b"></i>学术墨韵</button>'
+      '<span class="ms-fc-tip">💡 卡片记忆模式下，点击任意高亮卡片可单独遮挡/揭晓</span>'
       '</div>'
       '</div>')
 def page(fn,title,body,head='',js='',desc='',bottom=''):
     from toc import outline
-    if fn in ('ws.html','memory.html','guide.html','history.html','compare.html','covenant.html','atlas.html','sources.html'):
+    if fn not in ('creeds.html','wsc.html'):
         from markup import mark_page_prose
         body=mark_page_prose(body)
+        if 'class="mark-strip"' not in body:
+            body=re.sub(r'(</section>)', r'\1'+mark_strip(), body, count=1)
     import verses; body=verses.link(fn,body)
     body=srcnotes(fn,body)
     body,tocdata=outline(fn,body)
@@ -215,7 +221,7 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
         gjs=''
     js=(js or '')+gjs
     return f'''<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="aurora" data-mark="full" data-mpal="fresh">
+<html lang="zh-CN" data-theme="light" data-palette="aurora" data-msys="highlighter" data-mpal="fresh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -244,8 +250,8 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
   <h4>🌗 明暗</h4><div class="seg" id="modeSeg"><button data-mode="light">☀️ 浅色</button><button data-mode="dark">🌙 深色</button><button data-mode="auto">🖥️ 跟随系统</button></div>
   <h4>⚙️ 体验</h4><div class="seg" id="optSeg"><button data-opt="motion">✨ 动画效果</button><button data-opt="glass">🧊 毛玻璃</button><button data-opt="compact">📐 紧凑边距</button></div>
   <p class="muted small" style="margin-top:4px">「紧凑边距」仅在手机宽度（≤420px）把外边距收到约 6–8px；默认关闭。</p>
-  <h4>🖍️ 全文标记系统（不暗化正文 · 一键切换/关闭）</h4>
-  <div class="seg" id="markSeg"><button type="button" data-mark="full">✨ 精读全标</button><button type="button" data-mark="logic">🧭 逻辑骨架</button><button type="button" data-mark="memory">🧠 背诵抓手</button><button type="button" data-mark="off">⬜ 纯净无标</button></div>
+  <h4>🖍️ 六大全文标记体系（风格迥异 · 一键切换/关闭）</h4>
+  <div class="seg seg-sys" id="markSeg"><button type="button" data-msys="highlighter">🌈 荧光手账</button><button type="button" data-msys="blueprint">📐 逻辑导图</button><button type="button" data-msys="editorial">🏛️ 典雅书卷</button><button type="button" data-msys="neon">💎 霓虹聚焦</button><button type="button" data-msys="minimal">🌿 清新极简</button><button type="button" data-msys="flashcard">🧠 卡片记忆</button><button type="button" data-msys="off">⬜ 纯净无标</button></div>
   <h4>🌈 标记配色方案（清新多色可自选）</h4>
   <div class="seg" id="mpalSeg"><button type="button" data-mpal="fresh">🌸 马卡龙</button><button type="button" data-mpal="botanical">🌿 森系</button><button type="button" data-mpal="jewel">💎 宝石</button><button type="button" data-mpal="ink">🖋️ 墨韵</button></div>
   <h4>🎛️ 分层独立开关（点击隐藏/显示某类标记）</h4>

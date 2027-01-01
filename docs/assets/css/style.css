@@ -948,203 +948,367 @@ details.qa-meta.ch-meta .qm-body .grid{margin:0}
 
 .fab-ic{font-size:16px;letter-spacing:2px;font-weight:900}
 
-/* ========== v4.0: Full-width horizontal text flow + Multi-mode semantic marking + TOC level polish ========== */
+/* ========== v4.2: Full-width flow · Refined typography · 6 Dramatically Distinct Marking Systems ========== */
 main{padding:18px clamp(10px,1.8vw,24px) 80px}
 .wrap{width:100%;max-width:none;margin:0}
 details.grp>.dbody{padding:10px 12px}
-.qa{padding:14px 16px}
-.qa .q{padding:8px 12px;gap:10px}
-.qa .q .qt{flex:1 1 0;min-width:0;width:auto}
-.qa .a{padding:6px 4px 2px 6px}
+
+/* Refined Q&A, Confession & Prose Rhythm — generous 1.9 line-height prevents underline collisions */
+.qa{padding:16px 18px;border-radius:16px;transition:border-color .18s,box-shadow .18s}
+.qa .q{padding:9px 13px;gap:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);margin-bottom:8px}
+.qa .q .qt{flex:1 1 0;min-width:0;width:auto;font-size:1.06em;font-weight:660;line-height:1.65}
+.qa .a,.ansbody,.wcf-sec,.card p,.callout p,.tp p,main li{line-height:1.92}
+.qa .a{padding:4px 4px 6px 6px;font-size:15.5px}
+.qa-meta{margin-top:10px}
+.wcf-sec{padding:10px 12px;border-radius:12px}
 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 @media(max-width:600px){
   main{padding:14px 8px 76px}
   details.grp>.dbody{padding:8px 6px}
   .dbody.src{padding:10px 8px}
-  .qa{padding:12px 10px;border-radius:14px}
-  .qa .q{padding:7px 9px;gap:8px;flex-wrap:nowrap}
+  .qa{padding:13px 11px;border-radius:14px}
+  .qa .q{padding:8px 9px;gap:8px;flex-wrap:nowrap;margin-bottom:6px}
   .qa .q .n{min-width:34px;height:24px;padding:0 6px;font-size:12px;border-radius:7px}
   .qa .q .qt{flex:1 1 0;min-width:0}
-  .qa .a{padding:5px 2px 2px 2px}
+  .qa .a{padding:4px 2px 4px 2px;font-size:15px}
   .card{padding:14px 12px}
 }
 
 /* TOC level buttons active state */
 .toclv button[aria-pressed="true"]{background:var(--a1);color:#fff;border-color:var(--a1);font-weight:700}
 
-/* Compact inline marking mode + palette switcher strip (v4.1) */
-.mark-strip{display:flex;flex-direction:column;gap:7px;margin:12px 0 8px;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 12px -6px rgba(15,23,42,.1)}
+/* Sleek frosted 6-system marking switcher bar (v4.2) */
+.mark-strip{display:flex;flex-direction:column;gap:8px;margin:12px 0 10px;padding:10px 13px;border-radius:15px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 3px 14px -8px rgba(15,23,42,.14)}
+html.glass .mark-strip{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .mark-strip .ms-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.mark-strip .ms-pal{padding-top:6px;border-top:1px dashed var(--line)}
+.mark-strip .ms-pal{padding-top:7px;border-top:1px dashed var(--line)}
 .mark-strip .ms-lbl{font-size:12px;font-weight:750;color:var(--muted);margin-right:2px;white-space:nowrap}
-.mark-strip button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.35;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.mark-strip button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:620;cursor:pointer;line-height:1.35;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
 .mark-strip button:hover{border-color:var(--a1);color:var(--a1)}
-.mark-strip button.on,.mark-strip button[aria-pressed="true"]{background:var(--a1);color:#fff;border-color:var(--a1)}
+.mark-strip button.on,.mark-strip button[aria-pressed="true"]{background:var(--a1);color:#fff;border-color:var(--a1);box-shadow:0 2px 8px -3px color-mix(in srgb,var(--a1) 55%,transparent)}
 .mark-strip button.ms-cloze{margin-left:auto}
-.mp-dots{display:inline-flex;align-items:center;gap:2px;width:28px;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--d1) 0 25%,var(--d2) 25% 50%,var(--d3) 50% 75%,var(--d4) 75% 100%);border:1px solid rgba(15,23,42,.18);flex-shrink:0}
-.mark-strip button.on .mp-dots,.mark-strip button[aria-pressed="true"] .mp-dots{border-color:rgba(255,255,255,.7)}
-
-/* Per-category independent toggles in Theme Panel */
-.mk-cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
-.mk-cats button{border:1px solid var(--line);background:var(--card2);padding:4px 8px;border-radius:10px;font-size:12.5px;cursor:pointer;transition:opacity .15s,border-color .15s,background .15s}
-.mk-cats button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--a1) 50%,var(--line));background:var(--card)}
-.mk-cats button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.mark-strip .mp-dots{display:inline-flex;width:28px;height:10px;border-radius:999px;overflow:hidden;background:linear-gradient(90deg,var(--d1) 0 25%,var(--d2) 25% 50%,var(--d3) 50% 75%,var(--d4) 75% 100%);border:1px solid rgba(15,23,42,.15);flex:none}
+.mark-strip .ms-fc-tip{display:none;margin-left:auto;font-size:12px;color:var(--a1);font-weight:600}
+html[data-msys="flashcard"] .mark-strip .ms-fc-tip{display:inline-flex;align-items:center}
 @media(max-width:600px){
-  .mark-strip{padding:7px 9px;gap:5px}
+  .mark-strip{padding:8px 9px;gap:6px}
   .mark-strip .ms-row{gap:5px}
   .mark-strip button{padding:4px 8px;font-size:12px}
   .mark-strip button.ms-cloze{margin-left:0}
+  .mark-strip .ms-fc-tip{margin-left:0;width:100%}
 }
 
-/* ============================================================================
-   v4.1 Editorial 6-Layer Semantic Marking System (4 Fresh Palettes · Light+Dark)
-   100% crisp text (NEVER dims non-marked prose), 100% natural full-width wrap!
-   ============================================================================ */
+/* Theme panel 6-system selector & per-category toggles */
+.seg-sys{flex-wrap:wrap}
+.mk-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mk-cats button{border:1px solid var(--line);background:var(--card2);padding:4px 9px;border-radius:9px;cursor:pointer;font-size:12.5px;transition:opacity .15s,border-color .15s}
+.mk-cats button[aria-pressed="false"]{opacity:.42;text-decoration:line-through}
+.mk-cats button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--a1) 45%,var(--line))}
 
-/* Palette 1: 🌸 清新马卡龙 (fresh · default) */
+/* ===== 4 Fresh Color Palettes (Light & Dark tuned; used by Highlighter & Flashcard) ===== */
 :root,html[data-mpal="fresh"]{
-  --mt-bg:#fef08a;--mt-ink:#713f12;--mt-line:#eab308;
-  --mc-bg:#e0f2fe;--mc-ink:#0369a1;--mc-bd:#bae6fd;
-  --ml-ink:#6d28d9;--ml-line:#8b5cf6;--ml-bg:#f3e8ff;
-  --me-bg:#eef2ff;--me-ink:#4338ca;--me-bd:#c7d2fe;
-  --md-ink:#047857;--md-line:#10b981;--md-bg:#d1fae5;
-  --mw-bg:#ffe4e6;--mw-ink:#be123c;--mw-line:#fb7185;
-  --mq-ink:#4338ca;--mq-bg:#e0e7ff;
+  --mt-bg:rgba(254,240,138,.66);--mt-ink:#713f12;
+  --mc-bg:rgba(224,242,254,.84);--mc-ink:#0369a1;--mc-bd:rgba(56,189,248,.46);
+  --ml-ink:#7c3aed;--ml-line:#a855f7;--ml-bg:rgba(243,232,255,.78);
+  --me-bg:rgba(238,242,255,.90);--me-ink:#4338ca;--me-bd:rgba(129,140,248,.46);
+  --md-ink:#047857;--md-line:#10b981;--md-bg:rgba(209,250,229,.68);
+  --mw-bg:rgba(255,228,230,.80);--mw-ink:#be123c;--mw-line:#fb7185;
+  --mq-bg:rgba(224,231,255,.74);--mq-ink:#3730a3;
 }
 html[data-theme="dark"],html[data-theme="dark"][data-mpal="fresh"]{
-  --mt-bg:rgba(250,204,21,.28);--mt-ink:#fef08a;--mt-line:#facc15;
-  --mc-bg:rgba(56,189,248,.16);--mc-ink:#7dd3fc;--mc-bd:rgba(56,189,248,.34);
-  --ml-ink:#c4b5fd;--ml-line:#a78bfa;--ml-bg:rgba(167,139,250,.18);
-  --me-bg:rgba(129,140,248,.18);--me-ink:#c7d2fe;--me-bd:rgba(129,140,248,.38);
-  --md-ink:#6ee7b7;--md-line:#34d399;--md-bg:rgba(52,211,153,.18);
-  --mw-bg:rgba(251,113,133,.18);--mw-ink:#fda4af;--mw-line:#fb7185;
-  --mq-ink:#a5b4fc;--mq-bg:rgba(129,140,248,.22);
+  --mt-bg:rgba(250,204,21,.26);--mt-ink:#fef08a;
+  --mc-bg:rgba(14,165,233,.20);--mc-ink:#7dd3fc;--mc-bd:rgba(56,189,248,.42);
+  --ml-ink:#d8b4fe;--ml-line:#c084fc;--ml-bg:rgba(168,85,247,.22);
+  --me-bg:rgba(99,102,241,.24);--me-ink:#c7d2fe;--me-bd:rgba(129,140,248,.44);
+  --md-ink:#6ee7b7;--md-line:#34d399;--md-bg:rgba(16,185,129,.20);
+  --mw-bg:rgba(244,63,94,.20);--mw-ink:#fda4af;--mw-line:#fb7185;
+  --mq-bg:rgba(99,102,241,.26);--mq-ink:#c7d2fe;
 }
-
-/* Palette 2: 🌿 森系水彩 (botanical) */
 html[data-mpal="botanical"]{
-  --mt-bg:#fde68a;--mt-ink:#78350f;--mt-line:#d97706;
-  --mc-bg:#ccfbf1;--mc-ink:#0f766e;--mc-bd:#99f6e4;
-  --ml-ink:#0e7490;--ml-line:#06b6d4;--ml-bg:#cffafe;
-  --me-bg:#ecfccb;--me-ink:#3f6212;--me-bd:#bef264;
-  --md-ink:#15803d;--md-line:#22c55e;--md-bg:#dcfce7;
-  --mw-bg:#ffedd5;--mw-ink:#c2410c;--mw-line:#fb923c;
-  --mq-ink:#0f766e;--mq-bg:#ccfbf1;
+  --mt-bg:rgba(253,230,138,.66);--mt-ink:#78350f;
+  --mc-bg:rgba(204,251,241,.80);--mc-ink:#0f766e;--mc-bd:rgba(45,212,191,.48);
+  --ml-ink:#b45309;--ml-line:#d97706;--ml-bg:rgba(254,243,199,.82);
+  --me-bg:rgba(220,252,231,.86);--me-ink:#15803d;--me-bd:rgba(74,222,128,.48);
+  --md-ink:#166534;--md-line:#22c55e;--md-bg:rgba(220,252,231,.68);
+  --mw-bg:rgba(255,237,213,.84);--mw-ink:#c2410c;--mw-line:#f97316;
+  --mq-bg:rgba(204,251,241,.76);--mq-ink:#115e59;
 }
 html[data-theme="dark"][data-mpal="botanical"]{
-  --mt-bg:rgba(251,191,36,.26);--mt-ink:#fde68a;--mt-line:#fbbf24;
-  --mc-bg:rgba(45,212,191,.16);--mc-ink:#5eead4;--mc-bd:rgba(45,212,191,.34);
-  --ml-ink:#67e8f9;--ml-line:#22d3ee;--ml-bg:rgba(34,211,238,.16);
-  --me-bg:rgba(163,230,53,.16);--me-ink:#d9f99d;--me-bd:rgba(163,230,53,.36);
-  --md-ink:#86efac;--md-line:#4ade80;--md-bg:rgba(74,222,128,.16);
-  --mw-bg:rgba(251,146,60,.18);--mw-ink:#fdba74;--mw-line:#fb923c;
-  --mq-ink:#5eead4;--mq-bg:rgba(45,212,191,.2);
+  --mt-bg:rgba(245,158,11,.24);--mt-ink:#fde68a;
+  --mc-bg:rgba(20,184,166,.20);--mc-ink:#5eead4;--mc-bd:rgba(45,212,191,.42);
+  --ml-ink:#fcd34d;--ml-line:#f59e0b;--ml-bg:rgba(245,158,11,.20);
+  --me-bg:rgba(34,197,94,.20);--me-ink:#86efac;--me-bd:rgba(74,222,128,.42);
+  --md-ink:#86efac;--md-line:#4ade80;--md-bg:rgba(34,197,94,.18);
+  --mw-bg:rgba(249,115,22,.22);--mw-ink:#fdba74;--mw-line:#fb923c;
+  --mq-bg:rgba(20,184,166,.24);--mq-ink:#99f6e4;
 }
-
-/* Palette 3: 💎 宝石手账 (jewel) */
 html[data-mpal="jewel"]{
-  --mt-bg:#fcd34d;--mt-ink:#7c2d12;--mt-line:#f59e0b;
-  --mc-bg:#dbeafe;--mc-ink:#1d4ed8;--mc-bd:#93c5fd;
-  --ml-ink:#7e22ce;--ml-line:#a855f7;--ml-bg:#f3e8ff;
-  --me-bg:#cffafe;--me-ink:#0e7490;--me-bd:#67e8f9;
-  --md-ink:#059669;--md-line:#10b981;--md-bg:#d1fae5;
-  --mw-bg:#fce7f3;--mw-ink:#be185d;--mw-line:#ec4899;
-  --mq-ink:#1d4ed8;--mq-bg:#dbeafe;
+  --mt-bg:rgba(252,211,77,.62);--mt-ink:#78350f;
+  --mc-bg:rgba(219,234,254,.84);--mc-ink:#1d4ed8;--mc-bd:rgba(96,165,250,.50);
+  --ml-ink:#6d28d9;--ml-line:#8b5cf6;--ml-bg:rgba(237,233,254,.82);
+  --me-bg:rgba(224,231,255,.90);--me-ink:#3730a3;--me-bd:rgba(99,102,241,.48);
+  --md-ink:#065f46;--md-line:#059669;--md-bg:rgba(209,250,229,.70);
+  --mw-bg:rgba(252,231,243,.84);--mw-ink:#be185d;--mw-line:#ec4899;
+  --mq-bg:rgba(219,234,254,.82);--mq-ink:#1e40af;
 }
 html[data-theme="dark"][data-mpal="jewel"]{
-  --mt-bg:rgba(245,158,11,.32);--mt-ink:#fde047;--mt-line:#fbbf24;
-  --mc-bg:rgba(96,165,250,.2);--mc-ink:#93c5fd;--mc-bd:rgba(96,165,250,.4);
-  --ml-ink:#d8b4fe;--ml-line:#c084fc;--ml-bg:rgba(192,132,252,.2);
-  --me-bg:rgba(34,211,238,.18);--me-ink:#67e8f9;--me-bd:rgba(34,211,238,.4);
-  --md-ink:#34d399;--md-line:#10b981;--md-bg:rgba(16,185,129,.2);
-  --mw-bg:rgba(244,114,182,.2);--mw-ink:#f9a8d4;--mw-line:#f472b6;
-  --mq-ink:#93c5fd;--mq-bg:rgba(96,165,250,.24);
+  --mt-bg:rgba(251,191,36,.24);--mt-ink:#fde68a;
+  --mc-bg:rgba(59,130,246,.22);--mc-ink:#93c5fd;--mc-bd:rgba(96,165,250,.44);
+  --ml-ink:#c4b5fd;--ml-line:#a78bfa;--ml-bg:rgba(139,92,246,.22);
+  --me-bg:rgba(99,102,241,.24);--me-ink:#c7d2fe;--me-bd:rgba(129,140,248,.46);
+  --md-ink:#6ee7b7;--md-line:#10b981;--md-bg:rgba(5,150,105,.22);
+  --mw-bg:rgba(236,72,153,.20);--mw-ink:#f9a8d4;--mw-line:#f472b6;
+  --mq-bg:rgba(59,130,246,.24);--mq-ink:#bfdbfe;
 }
-
-/* Palette 4: 🖋️ 学术墨韵 (ink) */
 html[data-mpal="ink"]{
-  --mt-bg:#f3e5ab;--mt-ink:#451a03;--mt-line:#b45309;
-  --mc-bg:#e2e8f0;--mc-ink:#1e3a5f;--mc-bd:#cbd5e1;
-  --ml-ink:#6b2150;--ml-line:#a8558a;--ml-bg:#f5e6ef;
-  --me-bg:#f5f5f4;--me-ink:#44403c;--me-bd:#d6d3d1;
-  --md-ink:#166534;--md-line:#22c55e;--md-bg:#dcfce7;
-  --mw-bg:#fee2e2;--mw-ink:#991b1b;--mw-line:#dc2626;
-  --mq-ink:#1e3a5f;--mq-bg:#e2e8f0;
+  --mt-bg:rgba(243,229,171,.66);--mt-ink:#5c3d0e;
+  --mc-bg:rgba(226,232,240,.78);--mc-ink:#1e3a5f;--mc-bd:rgba(100,116,139,.40);
+  --ml-ink:#6b21a8;--ml-line:#9333ea;--ml-bg:rgba(243,232,255,.72);
+  --me-bg:rgba(241,245,249,.92);--me-ink:#334155;--me-bd:rgba(148,163,184,.52);
+  --md-ink:#166534;--md-line:#15803d;--md-bg:rgba(220,252,231,.62);
+  --mw-bg:rgba(254,226,226,.76);--mw-ink:#991b1b;--mw-line:#dc2626;
+  --mq-bg:rgba(226,232,240,.78);--mq-ink:#1e293b;
 }
 html[data-theme="dark"][data-mpal="ink"]{
-  --mt-bg:rgba(217,179,108,.26);--mt-ink:#f5e6c4;--mt-line:#d4a759;
+  --mt-bg:rgba(217,119,6,.24);--mt-ink:#fde68a;
   --mc-bg:rgba(148,163,184,.18);--mc-ink:#cbd5e1;--mc-bd:rgba(148,163,184,.36);
-  --ml-ink:#e2a8cc;--ml-line:#c882ae;--ml-bg:rgba(200,130,174,.18);
-  --me-bg:rgba(168,162,158,.18);--me-ink:#e7e5e4;--me-bd:rgba(168,162,158,.36);
-  --md-ink:#86efac;--md-line:#4ade80;--md-bg:rgba(74,222,128,.16);
-  --mw-bg:rgba(248,113,113,.18);--mw-ink:#fca5a5;--mw-line:#f87171;
-  --mq-ink:#cbd5e1;--mq-bg:rgba(148,163,184,.22);
+  --ml-ink:#d8b4fe;--ml-line:#a855f7;--ml-bg:rgba(147,51,234,.20);
+  --me-bg:rgba(100,116,139,.24);--me-ink:#e2e8f0;--me-bd:rgba(148,163,184,.42);
+  --md-ink:#86efac;--md-line:#22c55e;--md-bg:rgba(22,163,74,.20);
+  --mw-bg:rgba(220,38,38,.22);--mw-ink:#fca5a5;--mw-line:#ef4444;
+  --mq-bg:rgba(100,116,139,.26);--mq-ink:#e2e8f0;
 }
 
-/* Base inline wrapping guarantee (zero premature line breaks) */
-.mk-thesis,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword,.mk-core,.mk-key{
+/* ALL inline marks wrap naturally across full width — ZERO premature line wrapping */
+:is(.mk-thesis,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword){
   display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:normal;
 }
-
-/* Elevated question typography + focus word */
-.qa .q .qt{font-size:1.06em;font-weight:660;line-height:1.6}
 .mk-qword{color:var(--mq-ink);background:var(--mq-bg);padding:0.04em 0.32em;border-radius:5px;font-weight:720}
 
-/* Mode 1: FULL (✨ 精读全标 · 默认开启) — 6 genuinely diverse visual treatments */
-.mk-thesis{
+/* =====================================================================
+   SYSTEM 1: 🌈 荧光手账 (highlighter · default) — Japanese Mildliner feel
+   ===================================================================== */
+html[data-msys="highlighter"] .mk-thesis, .mk-thesis{
   font-size:1.07em;font-weight:680;color:var(--mt-ink);
-  background:linear-gradient(transparent 42%,var(--mt-bg) 42%,var(--mt-bg) 94%,transparent 94%);
+  background:linear-gradient(transparent 38%,var(--mt-bg) 38%,var(--mt-bg) 92%,transparent 92%);
   padding:0 3px;border-radius:3px;
 }
-.mk-term{
+html[data-msys="highlighter"] .mk-term, .mk-term{
   font-size:1.02em;font-weight:620;color:var(--mc-ink);
   background:var(--mc-bg);border:1px solid var(--mc-bd);
-  padding:0.04em 0.34em;border-radius:5px;
+  padding:0.03em 0.34em;border-radius:5px;
 }
-.mk-logic{
+html[data-msys="highlighter"] .mk-logic, .mk-logic{
   font-weight:680;color:var(--ml-ink);
-  text-decoration-line:underline;text-decoration-style:dashed;
-  text-decoration-color:var(--ml-line);text-decoration-thickness:1.7px;text-underline-offset:4px;
-  padding:0 1px;
+  text-decoration:underline dashed var(--ml-line) 1.7px;text-underline-offset:4px;padding:0 1px;
 }
-.mk-enum{
-  font-size:0.91em;font-weight:720;color:var(--me-ink);
+html[data-msys="highlighter"] .mk-enum, .mk-enum{
+  font-size:0.90em;font-weight:720;color:var(--me-ink);
   background:var(--me-bg);border:1px solid var(--me-bd);
-  padding:0.05em 0.42em;border-radius:999px;margin:0 1px;
+  padding:0.04em 0.42em;border-radius:999px;margin:0 1px;
 }
-.mk-duty{
+html[data-msys="highlighter"] .mk-duty, .mk-duty{
   font-size:1.02em;font-weight:620;color:var(--md-ink);
-  text-decoration-line:underline;text-decoration-style:wavy;
-  text-decoration-color:var(--md-line);text-decoration-thickness:1.45px;text-underline-offset:4px;
+  text-decoration:underline wavy var(--md-line) 1.45px;text-underline-offset:4px;
 }
-.mk-warn{
+html[data-msys="highlighter"] .mk-warn, .mk-warn{
   font-weight:630;color:var(--mw-ink);
   background:var(--mw-bg);border-bottom:1.6px dotted var(--mw-line);
   padding:0.02em 0.26em;border-radius:4px;
 }
 
-/* Mode 2: LOGIC (🧭 逻辑骨架) — spotlights reasoning hinges, enumerations & thesis outline */
-html[data-mark="logic"] .mk-logic{background:var(--ml-bg);color:var(--ml-ink);padding:0.04em 0.32em;border-radius:5px;text-decoration-style:double;text-decoration-thickness:1.8px;font-weight:740}
-html[data-mark="logic"] .mk-enum{font-size:0.94em;font-weight:760}
-html[data-mark="logic"] .mk-thesis{background:none;color:inherit;font-size:1.03em;border-bottom:2px solid var(--mt-line);padding:0 1px;border-radius:0}
-html[data-mark="logic"] .mk-term,html[data-mark="logic"] .c-term{background:none;border:none;color:inherit;font-size:inherit;font-weight:600;padding:0}
-html[data-mark="logic"] .mk-duty,html[data-mark="logic"] .mk-warn,html[data-mark="logic"] .m-blue,html[data-mark="logic"] .m-green,html[data-mark="logic"] mark{background:none;border:none;color:inherit;font-size:inherit;text-decoration:none;font-weight:inherit;padding:0}
+/* =====================================================================
+   SYSTEM 2: 📐 逻辑导图 (blueprint) — Architectural Logic & Structure
+   ===================================================================== */
+html[data-msys="blueprint"] .mk-thesis{
+  font-size:1.05em;font-weight:710;color:#1e3a8a;
+  background:rgba(37,99,235,.08);border:none;border-left:3.5px solid #2563eb;
+  padding:0.05em 0.42em;border-radius:2px;
+}
+html[data-msys="blueprint"] .mk-logic{
+  font-size:0.98em;font-weight:740;color:#92400e;
+  background:rgba(245,158,11,.11);border:1.5px solid #d97706;border-radius:3px;
+  padding:0.02em 0.34em;text-decoration:none;margin:0 1px;
+}
+html[data-msys="blueprint"] .mk-enum{
+  font-size:0.88em;font-weight:760;color:#ffffff;
+  background:#1d4ed8;border:1px solid #1d4ed8;border-radius:4px;
+  padding:0.04em 0.40em;margin:0 2px;
+}
+html[data-msys="blueprint"] .mk-term{
+  font-size:1.01em;font-weight:650;color:#0369a1;
+  background:none;border:none;border-bottom:3px double #0284c7;
+  padding:0 1px;border-radius:0;
+}
+html[data-msys="blueprint"] .mk-duty{
+  font-size:1.01em;font-weight:650;color:#0f766e;
+  background:none;text-decoration:none;border-bottom:2px solid #0d9488;padding-bottom:1px;
+}
+html[data-msys="blueprint"] .mk-warn{
+  font-weight:660;color:#b91c1c;
+  background:rgba(220,38,38,.06);border:1.25px dashed #dc2626;border-radius:3px;
+  padding:0.02em 0.30em;
+}
+html[data-theme="dark"][data-msys="blueprint"] .mk-thesis{color:#93c5fd;background:rgba(59,130,246,.18);border-left-color:#60a5fa}
+html[data-theme="dark"][data-msys="blueprint"] .mk-logic{color:#fde68a;background:rgba(245,158,11,.18);border-color:#f59e0b}
+html[data-theme="dark"][data-msys="blueprint"] .mk-enum{background:#2563eb;color:#ffffff;border-color:#3b82f6}
+html[data-theme="dark"][data-msys="blueprint"] .mk-term{color:#7dd3fc;border-bottom-color:#38bdf8}
+html[data-theme="dark"][data-msys="blueprint"] .mk-duty{color:#5eead4;border-bottom-color:#2dd4bf}
+html[data-theme="dark"][data-msys="blueprint"] .mk-warn{color:#fca5a5;background:rgba(239,68,68,.15);border-color:#f87171}
 
-/* Mode 3: MEMORY (🧠 背诵抓手) — spotlights thesis punchlines + concepts + duty/warn contrast */
-html[data-mark="memory"] .mk-thesis,html[data-mark="memory"] mark{font-size:1.08em;font-weight:720;background:linear-gradient(transparent 30%,var(--mt-bg) 30%,var(--mt-bg) 95%,transparent 95%);color:var(--mt-ink);padding:0 4px;border-radius:4px}
-html[data-mark="memory"] .mk-term,html[data-mark="memory"] .c-term{font-weight:700}
-html[data-mark="memory"] .mk-duty{background:var(--md-bg);padding:0.03em 0.28em;border-radius:4px;text-decoration-style:wavy;font-weight:680}
-html[data-mark="memory"] .mk-warn{font-weight:700}
-html[data-mark="memory"] .mk-logic{background:none;border:none;color:inherit;text-decoration:none;font-weight:inherit;padding:0}
-html[data-mark="memory"] .hl-place,html[data-mark="memory"] .hl-person,html[data-mark="memory"] .u-bib{text-decoration:none;border:none;color:inherit}
+/* =====================================================================
+   SYSTEM 3: 🏛️ 典雅书卷 (editorial) — Classical Seminary Monograph Serif
+   ===================================================================== */
+html[data-msys="editorial"] .mk-thesis{
+  font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:1.11em;font-weight:700;color:#7c2d12;
+  background:rgba(180,130,60,.11);border:none;border-bottom:1.5px solid #b45309;
+  padding:0.02em 0.26em;border-radius:2px;
+}
+html[data-msys="editorial"] .mk-term{
+  font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:1.02em;font-weight:680;color:#1e3a5f;
+  background:none;border:none;padding:0;
+  text-decoration:underline solid rgba(30,58,95,.46) 1px;text-underline-offset:4px;
+}
+html[data-msys="editorial"] .mk-logic{
+  font-style:italic;font-weight:650;color:#6b21a8;
+  background:none;border:none;padding:0 1px;
+  text-decoration:underline dotted rgba(107,33,168,.55) 1.3px;text-underline-offset:4px;
+}
+html[data-msys="editorial"] .mk-enum{
+  font-family:Georgia,"Noto Serif SC",serif;
+  font-size:0.88em;font-weight:700;color:#78350f;
+  background:transparent;border:1px solid currentColor;border-radius:2px;
+  padding:0 0.30em;margin:0 2px;
+}
+html[data-msys="editorial"] .mk-duty{
+  font-family:"Noto Serif SC","Songti SC",Georgia,serif;
+  font-weight:650;color:#166534;background:none;
+  text-decoration:underline solid rgba(22,101,52,.52) 1.2px;text-underline-offset:4px;
+}
+html[data-msys="editorial"] .mk-warn{
+  font-weight:660;color:#991b1b;background:none;border:none;padding:0;
+  text-decoration:underline wavy rgba(153,27,27,.62) 1.2px;text-underline-offset:4px;
+}
+html[data-theme="dark"][data-msys="editorial"] .mk-thesis{color:#fde68a;background:rgba(217,119,6,.16);border-bottom-color:#d97706}
+html[data-theme="dark"][data-msys="editorial"] .mk-term{color:#bae6fd;text-decoration-color:rgba(186,230,253,.48)}
+html[data-theme="dark"][data-msys="editorial"] .mk-logic{color:#e9d5ff;text-decoration-color:rgba(233,213,255,.55)}
+html[data-theme="dark"][data-msys="editorial"] .mk-enum{color:#fcd34d}
+html[data-theme="dark"][data-msys="editorial"] .mk-duty{color:#86efac;text-decoration-color:rgba(134,239,172,.52)}
+html[data-theme="dark"][data-msys="editorial"] .mk-warn{color:#fca5a5;text-decoration-color:rgba(252,165,165,.62)}
 
-/* Mode 4: OFF (⬜ 纯净无标) — 100% pure, unadorned text */
-html[data-mark="off"] :is(.mk-thesis,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword,.mk-core,.mk-key,mark,.hl,.c-term,.key,.m-blue,.m-green,.u-key,.u-cmp,.u-bib,.c-ref,.c-neg,.hl-date,.hl-place,.hl-person,.q-src,.q-sum){
+/* =====================================================================
+   SYSTEM 4: 💎 霓虹聚焦 (neon) — Vivid High-Impact Jewel Contrast
+   ===================================================================== */
+html[data-msys="neon"] .mk-thesis{
+  font-size:1.09em;font-weight:760;color:#1e1b4b;
+  background:linear-gradient(120deg,rgba(250,204,21,.50),rgba(251,146,60,.36));
+  border:none;border-bottom:2.5px solid #ea580c;border-radius:6px;
+  padding:0.04em 0.34em;box-shadow:0 2px 8px rgba(234,88,12,.18);
+}
+html[data-msys="neon"] .mk-term{
+  font-size:1.03em;font-weight:700;color:#1d4ed8;
+  background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(99,102,241,.18));
+  border:1.25px solid rgba(59,130,246,.52);border-radius:6px;
+  padding:0.04em 0.38em;box-shadow:0 1px 4px rgba(37,99,235,.16);
+}
+html[data-msys="neon"] .mk-logic{
+  font-weight:760;color:#7c3aed;background:none;
+  text-decoration:underline double #8b5cf6 2px;text-underline-offset:4px;
+}
+html[data-msys="neon"] .mk-enum{
+  font-size:0.89em;font-weight:760;color:#ffffff;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:999px;
+  padding:0.05em 0.48em;box-shadow:0 2px 6px rgba(99,102,241,.34);margin:0 2px;
+}
+html[data-msys="neon"] .mk-duty{
+  font-size:1.02em;font-weight:700;color:#047857;
+  text-decoration:underline solid #10b981 2.2px;text-underline-offset:4px;
+}
+html[data-msys="neon"] .mk-warn{
+  font-weight:700;color:#be123c;
+  background:rgba(225,29,72,.14);border:1.3px solid rgba(225,29,72,.52);border-radius:6px;
+  padding:0.03em 0.34em;
+}
+html[data-theme="dark"][data-msys="neon"] .mk-thesis{color:#fef08a;background:linear-gradient(120deg,rgba(245,158,11,.34),rgba(236,72,153,.26));border-bottom-color:#f59e0b;box-shadow:0 2px 10px rgba(245,158,11,.24)}
+html[data-theme="dark"][data-msys="neon"] .mk-term{color:#93c5fd;background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(99,102,241,.28));border-color:rgba(96,165,250,.56);box-shadow:0 1px 6px rgba(59,130,246,.26)}
+html[data-theme="dark"][data-msys="neon"] .mk-logic{color:#d8b4fe;text-decoration-color:#a855f7}
+html[data-theme="dark"][data-msys="neon"] .mk-enum{background:linear-gradient(135deg,#818cf8,#a855f7);color:#ffffff}
+html[data-theme="dark"][data-msys="neon"] .mk-duty{color:#6ee7b7;text-decoration-color:#34d399}
+html[data-theme="dark"][data-msys="neon"] .mk-warn{color:#fda4af;background:rgba(244,63,94,.24);border-color:rgba(251,113,133,.56)}
+
+/* =====================================================================
+   SYSTEM 5: 🌿 清新极简 (minimal) — Zero-Box Apple-Notes Feather Minimalism
+   ===================================================================== */
+html[data-msys="minimal"] .mk-thesis{
+  font-size:1.07em;font-weight:720;color:#0f4c81;
+  background:none;border:none;padding:0;box-shadow:none;
+  text-decoration:underline solid #2563eb 2px;text-underline-offset:5px;
+}
+html[data-msys="minimal"] .mk-term{
+  font-size:1em;font-weight:620;color:#0d9488;
+  background:none;border:none;padding:0;box-shadow:none;text-decoration:none;
+}
+html[data-msys="minimal"] .mk-logic{
+  font-weight:660;color:#b45309;background:none;border:none;padding:0;
+  text-decoration:underline dotted #d97706 1.5px;text-underline-offset:4px;
+}
+html[data-msys="minimal"] .mk-enum{
+  font-size:0.96em;font-weight:740;color:#4f46e5;
+  background:none;border:none;padding:0;margin:0 2px;box-shadow:none;
+}
+html[data-msys="minimal"] .mk-enum::before{content:"• ";color:#6366f1;font-weight:800}
+html[data-msys="minimal"] .mk-duty{
+  font-size:1em;font-weight:610;color:#15803d;background:none;border:none;
+  text-decoration:underline wavy #22c55e 1.3px;text-underline-offset:4px;
+}
+html[data-msys="minimal"] .mk-warn{
+  font-weight:620;color:#dc2626;background:none;border:none;padding:0;
+  text-decoration:underline dashed #ef4444 1.3px;text-underline-offset:4px;
+}
+html[data-theme="dark"][data-msys="minimal"] .mk-thesis{color:#93c5fd;text-decoration-color:#60a5fa}
+html[data-theme="dark"][data-msys="minimal"] .mk-term{color:#5eead4}
+html[data-theme="dark"][data-msys="minimal"] .mk-logic{color:#fcd34d;text-decoration-color:#f59e0b}
+html[data-theme="dark"][data-msys="minimal"] .mk-enum{color:#a5b4fc}
+html[data-theme="dark"][data-msys="minimal"] .mk-enum::before{color:#818cf8}
+html[data-theme="dark"][data-msys="minimal"] .mk-duty{color:#86efac;text-decoration-color:#4ade80}
+html[data-theme="dark"][data-msys="minimal"] .mk-warn{color:#fca5a5;text-decoration-color:#f87171}
+
+/* =====================================================================
+   SYSTEM 6: 🧠 卡片记忆 (flashcard) — Tactile Interactive Recall Chips
+   ===================================================================== */
+html[data-msys="flashcard"] :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn){
+  background:var(--card);border:1px solid var(--line);border-bottom-width:2.5px;
+  border-radius:6px;padding:0.04em 0.38em;margin:0 1px;
+  box-shadow:0 1px 3px rgba(15,23,42,.08);text-decoration:none;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+html[data-msys="flashcard"] .mk-thesis{font-size:1.05em;font-weight:700;color:var(--mt-ink);border-bottom-color:#eab308}
+html[data-msys="flashcard"] .mk-term{font-size:1.01em;font-weight:640;color:var(--mc-ink);border-bottom-color:#38bdf8}
+html[data-msys="flashcard"] .mk-duty{font-size:1.01em;font-weight:640;color:var(--md-ink);border-bottom-color:#10b981}
+html[data-msys="flashcard"] .mk-warn{font-weight:650;color:var(--mw-ink);border-bottom-color:#fb7185}
+html[data-msys="flashcard"] .mk-logic{font-weight:700;color:var(--ml-ink);text-decoration:underline dotted var(--ml-line) 1.5px;text-underline-offset:4px}
+html[data-msys="flashcard"] .mk-enum{font-size:0.89em;font-weight:740;color:var(--me-ink);background:var(--me-bg);border:1px solid var(--me-bd);border-radius:5px;padding:0.03em 0.38em}
+html[data-msys="flashcard"] :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn):hover{border-color:var(--a1)}
+html[data-msys="flashcard"] .fc-hidden{
+  color:transparent!important;
+  background:color-mix(in srgb,var(--a1) 16%,var(--card2))!important;
+  border:1.5px dashed var(--a1)!important;border-bottom-width:2.5px!important;
+  user-select:none;
+}
+html[data-msys="flashcard"] .fc-hidden *{color:transparent!important;background:none!important}
+
+/* =====================================================================
+   SYSTEM 7: ⬜ 纯净无标 (off) — 100% Pure, Unadorned Text
+   ===================================================================== */
+html[data-msys="off"] :is(.mk-thesis,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword,.mk-core,.mk-key,mark,.hl,.c-term,.key,.m-blue,.m-green,.u-key,.u-cmp,.u-bib,.c-ref,.c-neg,.hl-date,.hl-place,.hl-person,.q-src,.q-sum){
   background:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;
+  font-family:inherit!important;font-style:inherit!important;
   text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;box-shadow:none!important;
 }
-html[data-mark="off"] .c-neg::before{display:none!important}
+html[data-msys="off"] .c-neg::before,html[data-msys="off"] .mk-enum::before{display:none!important}
 
 /* Per-category independent off toggles */
 html[data-mk-no-thesis] main .mk-thesis,
@@ -1154,8 +1318,10 @@ html[data-mk-no-enum]   main .mk-enum,
 html[data-mk-no-duty]   main .mk-duty,
 html[data-mk-no-warn]   main .mk-warn{
   background:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;
+  font-family:inherit!important;font-style:inherit!important;
   text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;box-shadow:none!important;
 }
+html[data-mk-no-enum] main .mk-enum::before{display:none!important}
 
 /* Cloze self-test (only blanks core hooks; surrounding prose stays 100% crisp) */
 html.cloze main .wrap :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn,mark,.u-key,.m-blue,.m-green,.hl-date):not(.rev){
