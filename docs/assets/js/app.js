@@ -27,31 +27,41 @@ const GLASS_OK=()=>!RM&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.suppor
 const OPTS={motion:{get:()=>LS.get('motion','on')!=='off',set:v=>{LS.set('motion',v?'on':'off');root.classList.toggle('no-motion',!v);applyGlass()}},
   glass:{get:()=>LS.get('glass','on')!=='off',set:v=>{LS.set('glass',v?'on':'off');applyGlass()}},
   compact:{get:()=>LS.get('compact','off')==='on',set:v=>{LS.set('compact',v?'on':'off');root.classList.toggle('compact',v)}},
-  cloze:{get:()=>root.classList.contains('cloze'),set:v=>{root.classList.toggle('cloze',v);if(!v){$$('.rev').forEach(e=>e.classList.remove('rev'));$$('.fc-hidden').forEach(e=>e.classList.remove('fc-hidden'));}else{if(root.dataset.msys==='off')applyMsys('flashcard');if(root.dataset.msys==='flashcard')$$('main :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn)').forEach(e=>e.classList.add('fc-hidden'));}}}};
-const MSYS_VALID=['highlighter','blueprint','editorial','neon','minimal','flashcard','off'];
+  cloze:{get:()=>root.classList.contains('cloze'),set:v=>{root.classList.toggle('cloze',v);if(!v){$$('.rev').forEach(e=>e.classList.remove('rev'));$$('.fc-hidden').forEach(e=>e.classList.remove('fc-hidden'));}else{if(root.dataset.msys==='off')applyMsys('flashcard');if(root.dataset.msys==='flashcard')$$('main :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn)').forEach(e=>e.classList.add('fc-hidden'));}}}};
+const MSYS_VALID=['highlighter','blueprint','editorial','neon','minimal','flashcard','morandi','speedread','glass','vermilion','off'];
 function applyMsys(m){const v=MSYS_VALID.includes(m)?m:'highlighter';root.dataset.msys=v;LS.set('msys',v);
   $$('button[data-msys]').forEach(b=>{const on=b.dataset.msys===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   if(v!=='flashcard')$$('.fc-hidden').forEach(e=>e.classList.remove('fc-hidden'));
   if(v==='off'&&OPTS.cloze.get()){OPTS.cloze.set(false);syncOpts();}}
 function applyMpal(p){const valid=['fresh','botanical','jewel','ink'];const v=valid.includes(p)?p:'fresh';root.dataset.mpal=v;LS.set('mpal',v);
   $$('button[data-mpal]').forEach(b=>{const on=b.dataset.mpal===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});}
-const MK_CATS=['thesis','term','logic','enum','duty','warn'];
+const MK_CATS=['thesis','divine','term','logic','enum','duty','warn'];
 function applyMkCats(offArr){const off=new Set((Array.isArray(offArr)?offArr:[]).filter(c=>MK_CATS.includes(c)));
   MK_CATS.forEach(c=>{if(off.has(c))root.setAttribute('data-mk-no-'+c,'1');else root.removeAttribute('data-mk-no-'+c)});
   LS.set('mkoff',[...off]);
   $$('button[data-mkcat]').forEach(b=>{const on=!off.has(b.dataset.mkcat);b.setAttribute('aria-pressed',on?'true':'false')});}
+const MK_CKEYS=['thesis','divine','term','logic','duty','warn'];
+const MK_CDEF={thesis:'#b45309',divine:'#92400e',term:'#0369a1',logic:'#7c3aed',duty:'#047857',warn:'#be123c'};
+function applyCustomColors(map){const clean={};const src=(map&&typeof map==='object')?map:{};
+  MK_CKEYS.forEach(k=>{const hex=src[k];if(typeof hex==='string'&&/^#[0-9a-f]{6}$/i.test(hex)){clean[k]=hex;root.setAttribute('data-mk-c-'+k,'1');root.style.setProperty('--uc-'+k,hex);}
+    else{root.removeAttribute('data-mk-c-'+k);root.style.removeProperty('--uc-'+k);}});
+  LS.set('mkc',clean);
+  $$('input[data-mkcolor]').forEach(inp=>{const k=inp.dataset.mkcolor;inp.value=clean[k]||MK_CDEF[k]||'#4f46e5';});}
 applyMsys(LS.get('msys',LS.get('mark','')==='off'?'off':'highlighter'));
 applyMpal(LS.get('mpal','fresh'));
 applyMkCats(LS.get('mkoff',[]));
+applyCustomColors(LS.get('mkc',{}));
+document.addEventListener('input',e=>{const inp=e.target.closest('input[data-mkcolor]');if(!inp)return;const cur=LS.get('mkc',{});cur[inp.dataset.mkcolor]=inp.value;applyCustomColors(cur);});
 function applyGlass(){root.classList.toggle('glass',GLASS_OK()&&OPTS.glass.get()&&OPTS.motion.get())}
 function syncOpts(){$$('[data-opt]').forEach(b=>{const o=OPTS[b.dataset.opt];if(o){const on=o.get();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}
 document.addEventListener('click',e=>{
   const mb=e.target.closest('button[data-msys]');if(mb){applyMsys(mb.dataset.msys);return}
   const mp=e.target.closest('button[data-mpal]');if(mp){applyMpal(mp.dataset.mpal);return}
   const mc=e.target.closest('button[data-mkcat]');if(mc){const c=mc.dataset.mkcat;const cur=new Set(LS.get('mkoff',[]));if(cur.has(c))cur.delete(c);else cur.add(c);applyMkCats([...cur]);return}
+  if(e.target.closest('#mkColorReset')){applyCustomColors({});return}
   const b=e.target.closest('[data-opt]');if(b&&OPTS[b.dataset.opt]){const o=OPTS[b.dataset.opt];o.set(!o.get());syncOpts();return}
-  if(root.dataset.msys==='flashcard'){const fc=e.target.closest('main :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn)');if(fc&&!e.target.closest('a,button,.vr')){fc.classList.toggle('fc-hidden');e.preventDefault();return}}
-  if(root.classList.contains('cloze')){const m=e.target.closest('main :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn,mark,.u-key,.m-blue,.m-green,.hl-date)');if(m){m.classList.toggle('rev');e.preventDefault()}}},true);
+  if(root.dataset.msys==='flashcard'){const fc=e.target.closest('main :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn)');if(fc&&!e.target.closest('a,button,.vr')){fc.classList.toggle('fc-hidden');e.preventDefault();return}}
+  if(root.classList.contains('cloze')){const m=e.target.closest('main :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn,mark,.u-key,.m-blue,.m-green,.hl-date)');if(m){m.classList.toggle('rev');e.preventDefault()}}},true);
 applyGlass();
 syncOpts();
 /* popovers */
