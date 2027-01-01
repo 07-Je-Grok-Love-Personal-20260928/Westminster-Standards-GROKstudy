@@ -999,16 +999,32 @@ html[data-msys="flashcard"] .mark-strip .ms-fc-tip{display:inline-flex;align-ite
   .mark-strip .ms-fc-tip{margin-left:0;width:100%}
 }
 
-/* Theme panel 6-system selector & per-category toggles */
-.seg-sys{flex-wrap:wrap}
+/* Theme panel 10-system selector, custom color pickers & 7-category toggles */
+.seg-sys{flex-wrap:wrap;gap:4px}
+.seg-sys button{padding:5px 8px;font-size:12px}
+.mk-pickers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;align-items:center}
+.mk-pickers label{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11.5px;padding:3px 6px;border-radius:7px;background:var(--card2);border:1px solid var(--line);cursor:pointer}
+.mk-pickers input[type="color"]{width:20px;height:18px;padding:0;border:none;background:none;cursor:pointer;border-radius:4px}
+.mk-pickers .mk-reset{grid-column:1 / -1;border:1px dashed var(--line);background:var(--card2);color:var(--ink2);font-size:11.5px;padding:4px 8px;border-radius:7px;cursor:pointer;transition:border-color .15s,color .15s}
+.mk-pickers .mk-reset:hover{border-color:var(--a1);color:var(--a1)}
 .mk-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .mk-cats button{border:1px solid var(--line);background:var(--card2);padding:4px 9px;border-radius:9px;cursor:pointer;font-size:12.5px;transition:opacity .15s,border-color .15s}
 .mk-cats button[aria-pressed="false"]{opacity:.42;text-decoration:line-through}
 .mk-cats button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--a1) 45%,var(--line))}
 
+/* Compact responsive mark-strip for 10 systems */
+.mark-strip .ms-sys{gap:5px}
+.mark-strip .ms-sys button{padding:4px 9px;font-size:12.5px;border-radius:999px}
+@media(max-width:480px){
+  .mark-strip .ms-sys{gap:4px}
+  .mark-strip .ms-sys button{padding:3.5px 7px;font-size:11.5px}
+  .mk-pickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* ===== 4 Fresh Color Palettes (Light & Dark tuned; used by Highlighter & Flashcard) ===== */
 :root,html[data-mpal="fresh"]{
   --mt-bg:rgba(254,240,138,.66);--mt-ink:#713f12;
+  --mdv-bg:rgba(254,243,199,.82);--mdv-ink:#92400e;--mdv-bd:rgba(245,158,11,.46);
   --mc-bg:rgba(224,242,254,.84);--mc-ink:#0369a1;--mc-bd:rgba(56,189,248,.46);
   --ml-ink:#7c3aed;--ml-line:#a855f7;--ml-bg:rgba(243,232,255,.78);
   --me-bg:rgba(238,242,255,.90);--me-ink:#4338ca;--me-bd:rgba(129,140,248,.46);
@@ -1018,6 +1034,7 @@ html[data-msys="flashcard"] .mark-strip .ms-fc-tip{display:inline-flex;align-ite
 }
 html[data-theme="dark"],html[data-theme="dark"][data-mpal="fresh"]{
   --mt-bg:rgba(250,204,21,.26);--mt-ink:#fef08a;
+  --mdv-bg:rgba(245,158,11,.20);--mdv-ink:#fcd34d;--mdv-bd:rgba(251,191,36,.44);
   --mc-bg:rgba(14,165,233,.20);--mc-ink:#7dd3fc;--mc-bd:rgba(56,189,248,.42);
   --ml-ink:#d8b4fe;--ml-line:#c084fc;--ml-bg:rgba(168,85,247,.22);
   --me-bg:rgba(99,102,241,.24);--me-ink:#c7d2fe;--me-bd:rgba(129,140,248,.44);
@@ -1027,6 +1044,7 @@ html[data-theme="dark"],html[data-theme="dark"][data-mpal="fresh"]{
 }
 html[data-mpal="botanical"]{
   --mt-bg:rgba(253,230,138,.66);--mt-ink:#78350f;
+  --mdv-bg:rgba(254,249,195,.84);--mdv-ink:#854d0e;--mdv-bd:rgba(234,179,8,.48);
   --mc-bg:rgba(204,251,241,.80);--mc-ink:#0f766e;--mc-bd:rgba(45,212,191,.48);
   --ml-ink:#b45309;--ml-line:#d97706;--ml-bg:rgba(254,243,199,.82);
   --me-bg:rgba(220,252,231,.86);--me-ink:#15803d;--me-bd:rgba(74,222,128,.48);
@@ -1036,6 +1054,7 @@ html[data-mpal="botanical"]{
 }
 html[data-theme="dark"][data-mpal="botanical"]{
   --mt-bg:rgba(245,158,11,.24);--mt-ink:#fde68a;
+  --mdv-bg:rgba(234,179,8,.20);--mdv-ink:#fef08a;--mdv-bd:rgba(250,204,21,.42);
   --mc-bg:rgba(20,184,166,.20);--mc-ink:#5eead4;--mc-bd:rgba(45,212,191,.42);
   --ml-ink:#fcd34d;--ml-line:#f59e0b;--ml-bg:rgba(245,158,11,.20);
   --me-bg:rgba(34,197,94,.20);--me-ink:#86efac;--me-bd:rgba(74,222,128,.42);
@@ -1045,6 +1064,7 @@ html[data-theme="dark"][data-mpal="botanical"]{
 }
 html[data-mpal="jewel"]{
   --mt-bg:rgba(252,211,77,.62);--mt-ink:#78350f;
+  --mdv-bg:rgba(254,243,199,.86);--mdv-ink:#a16207;--mdv-bd:rgba(217,119,6,.50);
   --mc-bg:rgba(219,234,254,.84);--mc-ink:#1d4ed8;--mc-bd:rgba(96,165,250,.50);
   --ml-ink:#6d28d9;--ml-line:#8b5cf6;--ml-bg:rgba(237,233,254,.82);
   --me-bg:rgba(224,231,255,.90);--me-ink:#3730a3;--me-bd:rgba(99,102,241,.48);
@@ -1054,6 +1074,7 @@ html[data-mpal="jewel"]{
 }
 html[data-theme="dark"][data-mpal="jewel"]{
   --mt-bg:rgba(251,191,36,.24);--mt-ink:#fde68a;
+  --mdv-bg:rgba(245,158,11,.22);--mdv-ink:#fde68a;--mdv-bd:rgba(251,191,36,.46);
   --mc-bg:rgba(59,130,246,.22);--mc-ink:#93c5fd;--mc-bd:rgba(96,165,250,.44);
   --ml-ink:#c4b5fd;--ml-line:#a78bfa;--ml-bg:rgba(139,92,246,.22);
   --me-bg:rgba(99,102,241,.24);--me-ink:#c7d2fe;--me-bd:rgba(129,140,248,.46);
@@ -1063,6 +1084,7 @@ html[data-theme="dark"][data-mpal="jewel"]{
 }
 html[data-mpal="ink"]{
   --mt-bg:rgba(243,229,171,.66);--mt-ink:#5c3d0e;
+  --mdv-bg:rgba(245,235,210,.82);--mdv-ink:#78350f;--mdv-bd:rgba(180,83,9,.42);
   --mc-bg:rgba(226,232,240,.78);--mc-ink:#1e3a5f;--mc-bd:rgba(100,116,139,.40);
   --ml-ink:#6b21a8;--ml-line:#9333ea;--ml-bg:rgba(243,232,255,.72);
   --me-bg:rgba(241,245,249,.92);--me-ink:#334155;--me-bd:rgba(148,163,184,.52);
@@ -1072,6 +1094,7 @@ html[data-mpal="ink"]{
 }
 html[data-theme="dark"][data-mpal="ink"]{
   --mt-bg:rgba(217,119,6,.24);--mt-ink:#fde68a;
+  --mdv-bg:rgba(217,119,6,.20);--mdv-ink:#fcd34d;--mdv-bd:rgba(245,158,11,.38);
   --mc-bg:rgba(148,163,184,.18);--mc-ink:#cbd5e1;--mc-bd:rgba(148,163,184,.36);
   --ml-ink:#d8b4fe;--ml-line:#a855f7;--ml-bg:rgba(147,51,234,.20);
   --me-bg:rgba(100,116,139,.24);--me-ink:#e2e8f0;--me-bd:rgba(148,163,184,.42);
@@ -1081,18 +1104,23 @@ html[data-theme="dark"][data-mpal="ink"]{
 }
 
 /* ALL inline marks wrap naturally across full width — ZERO premature line wrapping */
-:is(.mk-thesis,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword){
+:is(.mk-thesis,.mk-divine,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword){
   display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:normal;
 }
 .mk-qword{color:var(--mq-ink);background:var(--mq-bg);padding:0.04em 0.32em;border-radius:5px;font-weight:720}
 
 /* =====================================================================
-   SYSTEM 1: 🌈 荧光手账 (highlighter · default) — Japanese Mildliner feel
+   SYSTEM 1: 🌸 晨露手账 (highlighter · default) — Japanese Mildliner Stationery
    ===================================================================== */
 html[data-msys="highlighter"] .mk-thesis, .mk-thesis{
   font-size:1.07em;font-weight:680;color:var(--mt-ink);
   background:linear-gradient(transparent 38%,var(--mt-bg) 38%,var(--mt-bg) 92%,transparent 92%);
   padding:0 3px;border-radius:3px;
+}
+html[data-msys="highlighter"] .mk-divine, .mk-divine{
+  font-size:1.03em;font-weight:680;color:var(--mdv-ink);
+  background:var(--mdv-bg);border-bottom:1.5px solid var(--mdv-bd);
+  padding:0.02em 0.28em;border-radius:4px;
 }
 html[data-msys="highlighter"] .mk-term, .mk-term{
   font-size:1.02em;font-weight:620;color:var(--mc-ink);
@@ -1119,12 +1147,17 @@ html[data-msys="highlighter"] .mk-warn, .mk-warn{
 }
 
 /* =====================================================================
-   SYSTEM 2: 📐 逻辑导图 (blueprint) — Architectural Logic & Structure
+   SYSTEM 2: 📐 逻辑蓝图 (blueprint) — Architectural Logic Diagram
    ===================================================================== */
 html[data-msys="blueprint"] .mk-thesis{
   font-size:1.05em;font-weight:710;color:#1e3a8a;
   background:rgba(37,99,235,.08);border:none;border-left:3.5px solid #2563eb;
   padding:0.05em 0.42em;border-radius:2px;
+}
+html[data-msys="blueprint"] .mk-divine{
+  font-size:1.02em;font-weight:740;color:#92400e;
+  background:rgba(217,119,6,.10);border:none;border-left:3px solid #d97706;
+  padding:0.02em 0.34em;border-radius:2px;
 }
 html[data-msys="blueprint"] .mk-logic{
   font-size:0.98em;font-weight:740;color:#92400e;
@@ -1151,6 +1184,7 @@ html[data-msys="blueprint"] .mk-warn{
   padding:0.02em 0.30em;
 }
 html[data-theme="dark"][data-msys="blueprint"] .mk-thesis{color:#93c5fd;background:rgba(59,130,246,.18);border-left-color:#60a5fa}
+html[data-theme="dark"][data-msys="blueprint"] .mk-divine{color:#fcd34d;background:rgba(245,158,11,.18);border-left-color:#fbbf24}
 html[data-theme="dark"][data-msys="blueprint"] .mk-logic{color:#fde68a;background:rgba(245,158,11,.18);border-color:#f59e0b}
 html[data-theme="dark"][data-msys="blueprint"] .mk-enum{background:#2563eb;color:#ffffff;border-color:#3b82f6}
 html[data-theme="dark"][data-msys="blueprint"] .mk-term{color:#7dd3fc;border-bottom-color:#38bdf8}
@@ -1158,160 +1192,360 @@ html[data-theme="dark"][data-msys="blueprint"] .mk-duty{color:#5eead4;border-bot
 html[data-theme="dark"][data-msys="blueprint"] .mk-warn{color:#fca5a5;background:rgba(239,68,68,.15);border-color:#f87171}
 
 /* =====================================================================
-   SYSTEM 3: 🏛️ 典雅书卷 (editorial) — Classical Seminary Monograph Serif
+   SYSTEM 3: 🏛️ 改革宗古籍 (editorial) — Geneva/Leiden Seminary Monograph Serif
    ===================================================================== */
 html[data-msys="editorial"] .mk-thesis{
   font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
-  font-size:1.11em;font-weight:700;color:#7c2d12;
-  background:rgba(180,130,60,.11);border:none;border-bottom:1.5px solid #b45309;
-  padding:0.02em 0.26em;border-radius:2px;
+  font-size:1.12em;font-weight:700;color:#7c2d12;
+  background:rgba(180,130,60,.12);border:none;border-bottom:1.5px solid #b45309;
+  padding:0.02em 0.28em;border-radius:2px;
+}
+html[data-msys="editorial"] .mk-divine{
+  font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:1.05em;font-weight:700;color:#78350f;
+  background:none;border:none;border-bottom:1.25px double #b45309;padding:0 1px;
 }
 html[data-msys="editorial"] .mk-term{
-  font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
-  font-size:1.02em;font-weight:680;color:#1e3a5f;
-  background:none;border:none;padding:0;
-  text-decoration:underline solid rgba(30,58,95,.46) 1px;text-underline-offset:4px;
+  font-weight:640;color:#1e3a5f;background:none;border:none;
+  border-bottom:1.25px solid rgba(30,58,95,.55);padding:0 1px;border-radius:0;
 }
 html[data-msys="editorial"] .mk-logic{
-  font-style:italic;font-weight:650;color:#6b21a8;
-  background:none;border:none;padding:0 1px;
-  text-decoration:underline dotted rgba(107,33,168,.55) 1.3px;text-underline-offset:4px;
+  font-style:italic;font-weight:660;color:#6b21a8;
+  text-decoration:none;border-bottom:1px dotted #9333ea;padding:0 1px;
 }
 html[data-msys="editorial"] .mk-enum{
-  font-family:Georgia,"Noto Serif SC",serif;
-  font-size:0.88em;font-weight:700;color:#78350f;
-  background:transparent;border:1px solid currentColor;border-radius:2px;
-  padding:0 0.30em;margin:0 2px;
+  font-family:"Noto Serif SC","Songti SC",Georgia,serif;
+  font-size:0.93em;font-weight:700;color:#57534e;
+  background:none;border:1px solid #a8a29e;border-radius:3px;padding:0.02em 0.34em;
 }
 html[data-msys="editorial"] .mk-duty{
-  font-family:"Noto Serif SC","Songti SC",Georgia,serif;
-  font-weight:650;color:#166534;background:none;
-  text-decoration:underline solid rgba(22,101,52,.52) 1.2px;text-underline-offset:4px;
+  font-weight:620;color:#14532d;background:none;
+  text-decoration:underline solid rgba(21,128,61,.55) 1.25px;text-underline-offset:4px;
 }
 html[data-msys="editorial"] .mk-warn{
-  font-weight:660;color:#991b1b;background:none;border:none;padding:0;
-  text-decoration:underline wavy rgba(153,27,27,.62) 1.2px;text-underline-offset:4px;
+  font-weight:640;color:#991b1b;background:none;border:none;
+  text-decoration:underline wavy rgba(185,28,28,.55) 1.25px;text-underline-offset:4px;padding:0;
 }
-html[data-theme="dark"][data-msys="editorial"] .mk-thesis{color:#fde68a;background:rgba(217,119,6,.16);border-bottom-color:#d97706}
-html[data-theme="dark"][data-msys="editorial"] .mk-term{color:#bae6fd;text-decoration-color:rgba(186,230,253,.48)}
-html[data-theme="dark"][data-msys="editorial"] .mk-logic{color:#e9d5ff;text-decoration-color:rgba(233,213,255,.55)}
-html[data-theme="dark"][data-msys="editorial"] .mk-enum{color:#fcd34d}
-html[data-theme="dark"][data-msys="editorial"] .mk-duty{color:#86efac;text-decoration-color:rgba(134,239,172,.52)}
-html[data-theme="dark"][data-msys="editorial"] .mk-warn{color:#fca5a5;text-decoration-color:rgba(252,165,165,.62)}
+html[data-theme="dark"][data-msys="editorial"] .mk-thesis{color:#fdba74;background:rgba(217,119,6,.16);border-bottom-color:#f59e0b}
+html[data-theme="dark"][data-msys="editorial"] .mk-divine{color:#fde68a;border-bottom-color:#d97706}
+html[data-theme="dark"][data-msys="editorial"] .mk-term{color:#93c5fd;border-bottom-color:rgba(147,197,253,.55)}
+html[data-theme="dark"][data-msys="editorial"] .mk-logic{color:#d8b4fe;border-bottom-color:#c084fc}
+html[data-theme="dark"][data-msys="editorial"] .mk-enum{color:#d6d3d1;border-color:#78716c}
+html[data-theme="dark"][data-msys="editorial"] .mk-duty{color:#86efac;text-decoration-color:rgba(134,239,172,.55)}
+html[data-theme="dark"][data-msys="editorial"] .mk-warn{color:#fca5a5;text-decoration-color:rgba(252,165,165,.6)}
 
 /* =====================================================================
-   SYSTEM 4: 💎 霓虹聚焦 (neon) — Vivid High-Impact Jewel Contrast
+   SYSTEM 4: 💎 宝石高光 (neon) — High-Impact Vivid Jewel Punch
    ===================================================================== */
 html[data-msys="neon"] .mk-thesis{
-  font-size:1.09em;font-weight:760;color:#1e1b4b;
-  background:linear-gradient(120deg,rgba(250,204,21,.50),rgba(251,146,60,.36));
-  border:none;border-bottom:2.5px solid #ea580c;border-radius:6px;
-  padding:0.04em 0.34em;box-shadow:0 2px 8px rgba(234,88,12,.18);
+  font-size:1.09em;font-weight:760;color:#78350f;
+  background:linear-gradient(120deg,rgba(253,224,71,.74),rgba(251,146,60,.42));
+  border:none;border-bottom:2px solid #f59e0b;
+  padding:0.04em 0.36em;border-radius:6px;box-shadow:0 2px 8px rgba(245,158,11,.22);
+}
+html[data-msys="neon"] .mk-divine{
+  font-size:1.04em;font-weight:740;color:#7c2d12;
+  background:linear-gradient(120deg,rgba(254,215,170,.85),rgba(253,230,138,.78));
+  border:1.2px solid #ea580c;padding:0.03em 0.36em;border-radius:7px;
 }
 html[data-msys="neon"] .mk-term{
-  font-size:1.03em;font-weight:700;color:#1d4ed8;
-  background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(99,102,241,.18));
-  border:1.25px solid rgba(59,130,246,.52);border-radius:6px;
-  padding:0.04em 0.38em;box-shadow:0 1px 4px rgba(37,99,235,.16);
+  font-size:1.02em;font-weight:680;color:#1e40af;
+  background:rgba(59,130,246,.16);border:1.3px solid rgba(37,99,235,.55);
+  padding:0.04em 0.38em;border-radius:7px;
 }
 html[data-msys="neon"] .mk-logic{
-  font-weight:760;color:#7c3aed;background:none;
-  text-decoration:underline double #8b5cf6 2px;text-underline-offset:4px;
+  font-weight:760;color:#6d28d9;background:rgba(139,92,246,.12);
+  text-decoration:underline double #7c3aed 1.8px;text-underline-offset:4px;
+  padding:0.01em 0.20em;border-radius:4px;
 }
 html[data-msys="neon"] .mk-enum{
-  font-size:0.89em;font-weight:760;color:#ffffff;
-  background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:999px;
-  padding:0.05em 0.48em;box-shadow:0 2px 6px rgba(99,102,241,.34);margin:0 2px;
+  font-size:0.90em;font-weight:760;color:#ffffff;
+  background:linear-gradient(135deg,#6366f1,#9333ea);border:none;
+  padding:0.05em 0.48em;border-radius:999px;box-shadow:0 1px 4px rgba(99,102,241,.35);
 }
 html[data-msys="neon"] .mk-duty{
-  font-size:1.02em;font-weight:700;color:#047857;
-  text-decoration:underline solid #10b981 2.2px;text-underline-offset:4px;
+  font-size:1.03em;font-weight:680;color:#047857;background:rgba(16,185,129,.13);
+  border-bottom:2.2px solid #10b981;text-decoration:none;padding:0.02em 0.28em;border-radius:4px;
 }
 html[data-msys="neon"] .mk-warn{
-  font-weight:700;color:#be123c;
-  background:rgba(225,29,72,.14);border:1.3px solid rgba(225,29,72,.52);border-radius:6px;
-  padding:0.03em 0.34em;
+  font-weight:700;color:#be123c;background:rgba(244,63,94,.16);
+  border:1.3px solid rgba(225,29,72,.48);padding:0.03em 0.34em;border-radius:6px;
 }
-html[data-theme="dark"][data-msys="neon"] .mk-thesis{color:#fef08a;background:linear-gradient(120deg,rgba(245,158,11,.34),rgba(236,72,153,.26));border-bottom-color:#f59e0b;box-shadow:0 2px 10px rgba(245,158,11,.24)}
-html[data-theme="dark"][data-msys="neon"] .mk-term{color:#93c5fd;background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(99,102,241,.28));border-color:rgba(96,165,250,.56);box-shadow:0 1px 6px rgba(59,130,246,.26)}
-html[data-theme="dark"][data-msys="neon"] .mk-logic{color:#d8b4fe;text-decoration-color:#a855f7}
-html[data-theme="dark"][data-msys="neon"] .mk-enum{background:linear-gradient(135deg,#818cf8,#a855f7);color:#ffffff}
-html[data-theme="dark"][data-msys="neon"] .mk-duty{color:#6ee7b7;text-decoration-color:#34d399}
-html[data-theme="dark"][data-msys="neon"] .mk-warn{color:#fda4af;background:rgba(244,63,94,.24);border-color:rgba(251,113,133,.56)}
+html[data-theme="dark"][data-msys="neon"] .mk-thesis{color:#fef08a;background:linear-gradient(120deg,rgba(250,204,21,.34),rgba(249,115,22,.28));border-bottom-color:#fbbf24;box-shadow:0 2px 10px rgba(251,191,36,.24)}
+html[data-theme="dark"][data-msys="neon"] .mk-divine{color:#fed7aa;background:rgba(234,88,12,.26);border-color:#fb923c}
+html[data-theme="dark"][data-msys="neon"] .mk-term{color:#93c5fd;background:rgba(59,130,246,.24);border-color:rgba(96,165,250,.55)}
+html[data-theme="dark"][data-msys="neon"] .mk-logic{color:#ddd6fe;background:rgba(139,92,246,.24);text-decoration-color:#a78bfa}
+html[data-theme="dark"][data-msys="neon"] .mk-duty{color:#6ee7b7;background:rgba(16,185,129,.22);border-bottom-color:#34d399}
+html[data-theme="dark"][data-msys="neon"] .mk-warn{color:#fda4af;background:rgba(244,63,94,.24);border-color:rgba(251,113,133,.55)}
 
 /* =====================================================================
-   SYSTEM 5: 🌿 清新极简 (minimal) — Zero-Box Apple-Notes Feather Minimalism
+   SYSTEM 5: 🌿 极简青瓷 (minimal) — Zero-Box Celadon Minimalism
    ===================================================================== */
 html[data-msys="minimal"] .mk-thesis{
-  font-size:1.07em;font-weight:720;color:#0f4c81;
-  background:none;border:none;padding:0;box-shadow:none;
-  text-decoration:underline solid #2563eb 2px;text-underline-offset:5px;
+  font-size:1.08em;font-weight:700;color:#0f5132;
+  background:none;border:none;border-bottom:2px solid #0d9488;
+  padding:0 1px;border-radius:0;
+}
+html[data-msys="minimal"] .mk-divine{
+  font-size:1.03em;font-weight:700;color:#9a3412;background:none;border:none;padding:0;
 }
 html[data-msys="minimal"] .mk-term{
-  font-size:1em;font-weight:620;color:#0d9488;
-  background:none;border:none;padding:0;box-shadow:none;text-decoration:none;
+  font-weight:660;color:#0369a1;background:none;border:none;padding:0;
 }
 html[data-msys="minimal"] .mk-logic{
-  font-weight:660;color:#b45309;background:none;border:none;padding:0;
-  text-decoration:underline dotted #d97706 1.5px;text-underline-offset:4px;
+  font-weight:680;color:#7e22ce;background:none;
+  text-decoration:underline dotted #a855f7 1.4px;text-underline-offset:4px;padding:0;
 }
 html[data-msys="minimal"] .mk-enum{
-  font-size:0.96em;font-weight:740;color:#4f46e5;
-  background:none;border:none;padding:0;margin:0 2px;box-shadow:none;
+  font-weight:740;color:#334155;background:none;border:none;padding:0 2px;
 }
-html[data-msys="minimal"] .mk-enum::before{content:"• ";color:#6366f1;font-weight:800}
+html[data-msys="minimal"] .mk-enum::before{content:"• ";color:#0d9488}
 html[data-msys="minimal"] .mk-duty{
-  font-size:1em;font-weight:610;color:#15803d;background:none;border:none;
-  text-decoration:underline wavy #22c55e 1.3px;text-underline-offset:4px;
+  font-weight:640;color:#047857;background:none;border:none;
+  text-decoration:underline wavy rgba(16,185,129,.7) 1.3px;text-underline-offset:4px;padding:0;
 }
 html[data-msys="minimal"] .mk-warn{
-  font-weight:620;color:#dc2626;background:none;border:none;padding:0;
-  text-decoration:underline dashed #ef4444 1.3px;text-underline-offset:4px;
+  font-weight:650;color:#be123c;background:none;border:none;
+  text-decoration:underline dotted rgba(225,29,72,.75) 1.4px;text-underline-offset:4px;padding:0;
 }
-html[data-theme="dark"][data-msys="minimal"] .mk-thesis{color:#93c5fd;text-decoration-color:#60a5fa}
-html[data-theme="dark"][data-msys="minimal"] .mk-term{color:#5eead4}
-html[data-theme="dark"][data-msys="minimal"] .mk-logic{color:#fcd34d;text-decoration-color:#f59e0b}
-html[data-theme="dark"][data-msys="minimal"] .mk-enum{color:#a5b4fc}
-html[data-theme="dark"][data-msys="minimal"] .mk-enum::before{color:#818cf8}
-html[data-theme="dark"][data-msys="minimal"] .mk-duty{color:#86efac;text-decoration-color:#4ade80}
-html[data-theme="dark"][data-msys="minimal"] .mk-warn{color:#fca5a5;text-decoration-color:#f87171}
+html[data-theme="dark"][data-msys="minimal"] .mk-thesis{color:#5eead4;border-bottom-color:#2dd4bf}
+html[data-theme="dark"][data-msys="minimal"] .mk-divine{color:#fdba74}
+html[data-theme="dark"][data-msys="minimal"] .mk-term{color:#7dd3fc}
+html[data-theme="dark"][data-msys="minimal"] .mk-logic{color:#d8b4fe;text-decoration-color:#c084fc}
+html[data-theme="dark"][data-msys="minimal"] .mk-enum{color:#e2e8f0}
+html[data-theme="dark"][data-msys="minimal"] .mk-duty{color:#6ee7b7}
+html[data-theme="dark"][data-msys="minimal"] .mk-warn{color:#fda4af}
 
 /* =====================================================================
-   SYSTEM 6: 🧠 卡片记忆 (flashcard) — Tactile Interactive Recall Chips
+   SYSTEM 6: 🧠 记忆闪卡 (flashcard) — Interactive Active-Recall Memory Cards
    ===================================================================== */
-html[data-msys="flashcard"] :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn){
-  background:var(--card);border:1px solid var(--line);border-bottom-width:2.5px;
-  border-radius:6px;padding:0.04em 0.38em;margin:0 1px;
-  box-shadow:0 1px 3px rgba(15,23,42,.08);text-decoration:none;cursor:pointer;
-  transition:background .15s,color .15s,border-color .15s;
+html[data-msys="flashcard"] :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn){
+  background:var(--card);border:1px solid var(--line);
+  border-bottom:2.5px solid var(--a1);border-radius:7px;
+  padding:0.05em 0.38em;margin:0 1px;
+  box-shadow:0 1px 3px rgba(15,23,42,.08);cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s;
 }
-html[data-msys="flashcard"] .mk-thesis{font-size:1.05em;font-weight:700;color:var(--mt-ink);border-bottom-color:#eab308}
-html[data-msys="flashcard"] .mk-term{font-size:1.01em;font-weight:640;color:var(--mc-ink);border-bottom-color:#38bdf8}
-html[data-msys="flashcard"] .mk-duty{font-size:1.01em;font-weight:640;color:var(--md-ink);border-bottom-color:#10b981}
+html[data-msys="flashcard"] .mk-thesis{font-size:1.05em;font-weight:710;color:var(--mt-ink);border-bottom-color:#f59e0b}
+html[data-msys="flashcard"] .mk-divine{font-size:1.02em;font-weight:700;color:var(--mdv-ink);border-bottom-color:#ea580c}
+html[data-msys="flashcard"] .mk-term{font-weight:650;color:var(--mc-ink);border-bottom-color:#38bdf8}
+html[data-msys="flashcard"] .mk-duty{font-weight:650;color:var(--md-ink);border-bottom-color:#10b981;text-decoration:none}
 html[data-msys="flashcard"] .mk-warn{font-weight:650;color:var(--mw-ink);border-bottom-color:#fb7185}
-html[data-msys="flashcard"] .mk-logic{font-weight:700;color:var(--ml-ink);text-decoration:underline dotted var(--ml-line) 1.5px;text-underline-offset:4px}
-html[data-msys="flashcard"] .mk-enum{font-size:0.89em;font-weight:740;color:var(--me-ink);background:var(--me-bg);border:1px solid var(--me-bd);border-radius:5px;padding:0.03em 0.38em}
-html[data-msys="flashcard"] :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn):hover{border-color:var(--a1)}
+html[data-msys="flashcard"] .mk-logic{font-weight:700;color:var(--ml-ink);text-decoration:underline dashed var(--ml-line) 1.5px;text-underline-offset:4px}
+html[data-msys="flashcard"] .mk-enum{font-size:0.89em;font-weight:740;color:var(--me-ink);background:var(--me-bg);border:1px solid var(--me-bd);border-radius:6px;padding:0.03em 0.36em}
+html[data-msys="flashcard"] :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn):hover{border-color:var(--a1)}
 html[data-msys="flashcard"] .fc-hidden{
-  color:transparent!important;
-  background:color-mix(in srgb,var(--a1) 16%,var(--card2))!important;
-  border:1.5px dashed var(--a1)!important;border-bottom-width:2.5px!important;
-  user-select:none;
+  color:transparent!important;background:color-mix(in srgb,var(--a1) 18%,var(--card2))!important;
+  border-color:color-mix(in srgb,var(--a1) 42%,var(--line))!important;
+  border-bottom-color:var(--a1)!important;user-select:none;
 }
 html[data-msys="flashcard"] .fc-hidden *{color:transparent!important;background:none!important}
 
 /* =====================================================================
-   SYSTEM 7: ⬜ 纯净无标 (off) — 100% Pure, Unadorned Text
+   SYSTEM 7: 🎨 莫兰迪水彩 (morandi) — Museum-Grade Low-Saturation Watercolor
    ===================================================================== */
-html[data-msys="off"] :is(.mk-thesis,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword,.mk-core,.mk-key,mark,.hl,.c-term,.key,.m-blue,.m-green,.u-key,.u-cmp,.u-bib,.c-ref,.c-neg,.hl-date,.hl-place,.hl-person,.q-src,.q-sum){
+html[data-msys="morandi"] .mk-thesis{
+  font-size:1.07em;font-weight:660;color:#6d4c3d;
+  background:rgba(219,186,158,.36);border:none;border-bottom:2px solid #c99b78;
+  padding:0.03em 0.34em;border-radius:8px 3px 8px 3px;
+}
+html[data-msys="morandi"] .mk-divine{
+  font-size:1.03em;font-weight:670;color:#7a5c3e;
+  background:rgba(214,199,165,.38);border:1px solid rgba(181,158,118,.48);
+  padding:0.02em 0.30em;border-radius:6px;
+}
+html[data-msys="morandi"] .mk-term{
+  font-size:1.01em;font-weight:620;color:#4a5d6e;
+  background:rgba(167,184,199,.30);border:1px solid rgba(133,155,173,.45);
+  padding:0.03em 0.34em;border-radius:7px;
+}
+html[data-msys="morandi"] .mk-logic{
+  font-weight:660;color:#75637a;
+  text-decoration:underline dotted #9c89a3 1.7px;text-underline-offset:4px;padding:0 1px;
+}
+html[data-msys="morandi"] .mk-enum{
+  font-size:0.90em;font-weight:700;color:#4c5c58;
+  background:rgba(169,186,178,.36);border:1px solid rgba(132,156,146,.5);
+  padding:0.03em 0.42em;border-radius:999px;
+}
+html[data-msys="morandi"] .mk-duty{
+  font-size:1.01em;font-weight:630;color:#4f6d5a;
+  background:rgba(165,191,173,.28);border-bottom:1.6px solid #7fa38b;
+  text-decoration:none;padding:0.02em 0.28em;border-radius:5px;
+}
+html[data-msys="morandi"] .mk-warn{
+  font-weight:640;color:#8c4f56;
+  background:rgba(212,165,170,.32);border-bottom:1.6px dashed #b87b82;
+  padding:0.02em 0.28em;border-radius:5px;
+}
+html[data-theme="dark"][data-msys="morandi"] .mk-thesis{color:#e6ccb2;background:rgba(201,155,120,.22);border-bottom-color:#d4a373}
+html[data-theme="dark"][data-msys="morandi"] .mk-divine{color:#e9d8a6;background:rgba(181,158,118,.22);border-color:rgba(214,199,165,.4)}
+html[data-theme="dark"][data-msys="morandi"] .mk-term{color:#bfd0de;background:rgba(133,155,173,.22);border-color:rgba(167,184,199,.4)}
+html[data-theme="dark"][data-msys="morandi"] .mk-logic{color:#cbbbd1;text-decoration-color:#b49fbd}
+html[data-theme="dark"][data-msys="morandi"] .mk-enum{color:#c9dbd3;background:rgba(132,156,146,.24);border-color:rgba(169,186,178,.42)}
+html[data-theme="dark"][data-msys="morandi"] .mk-duty{color:#b7d3bf;background:rgba(127,163,139,.22);border-bottom-color:#95b8a1}
+html[data-theme="dark"][data-msys="morandi"] .mk-warn{color:#e2b3b8;background:rgba(184,123,130,.24);border-bottom-color:#d19299}
+
+/* =====================================================================
+   SYSTEM 8: ⚡ 速读金标 (speedread) — Executive Rapid-Scan Hierarchy
+   ===================================================================== */
+html[data-msys="speedread"] .mk-thesis{
+  font-size:1.15em;font-weight:800;color:#451a03;
+  background:linear-gradient(180deg,transparent 12%,rgba(251,191,36,.58) 12%,rgba(251,191,36,.58) 92%,transparent 92%);
+  border:none;padding:0.03em 0.34em;border-radius:4px;letter-spacing:0.01em;
+}
+html[data-msys="speedread"] .mk-divine{
+  font-size:1.06em;font-weight:780;color:#9a3412;
+  background:none;border-bottom:2px solid #ea580c;padding:0 1px;
+}
+html[data-msys="speedread"] .mk-enum{
+  font-size:0.92em;font-weight:800;color:#ffffff;
+  background:#111827;border:none;padding:0.05em 0.44em;border-radius:4px;margin:0 2px;
+}
+html[data-msys="speedread"] .mk-term{
+  font-weight:740;color:#0f172a;background:rgba(15,23,42,.08);
+  border:none;border-bottom:2px solid #334155;padding:0.01em 0.24em;border-radius:3px;
+}
+html[data-msys="speedread"] .mk-logic{
+  font-weight:700;color:#b45309;background:none;
+  text-decoration:underline solid rgba(217,119,6,.55) 1.5px;text-underline-offset:3px;
+}
+html[data-msys="speedread"] .mk-duty{
+  font-weight:660;color:#065f46;background:none;
+  text-decoration:underline solid rgba(5,150,105,.55) 1.5px;text-underline-offset:4px;
+}
+html[data-msys="speedread"] .mk-warn{
+  font-weight:720;color:#991b1b;background:rgba(220,38,38,.10);
+  border-bottom:2px solid #dc2626;padding:0.01em 0.24em;border-radius:3px;
+}
+html[data-theme="dark"][data-msys="speedread"] .mk-thesis{color:#fef3c7;background:linear-gradient(180deg,transparent 12%,rgba(245,158,11,.42) 12%,rgba(245,158,11,.42) 92%,transparent 92%)}
+html[data-theme="dark"][data-msys="speedread"] .mk-divine{color:#fdba74;border-bottom-color:#fb923c}
+html[data-theme="dark"][data-msys="speedread"] .mk-enum{background:#f59e0b;color:#111827}
+html[data-theme="dark"][data-msys="speedread"] .mk-term{color:#f8fafc;background:rgba(248,250,252,.13);border-bottom-color:#94a3b8}
+html[data-theme="dark"][data-msys="speedread"] .mk-logic{color:#fcd34d;text-decoration-color:rgba(251,191,36,.55)}
+html[data-theme="dark"][data-msys="speedread"] .mk-duty{color:#6ee7b7;text-decoration-color:rgba(52,211,153,.55)}
+html[data-theme="dark"][data-msys="speedread"] .mk-warn{color:#fca5a5;background:rgba(239,68,68,.20);border-bottom-color:#f87171}
+
+/* =====================================================================
+   SYSTEM 9: 🌊 海洋琉璃 (glass) — Translucent Frosted Sea-Glass & Aurora Teal
+   ===================================================================== */
+html[data-msys="glass"] .mk-thesis{
+  font-size:1.08em;font-weight:700;color:#0c4a6e;
+  background:linear-gradient(135deg,rgba(186,230,253,.58),rgba(153,246,228,.54));
+  border:1px solid rgba(14,165,233,.48);border-radius:8px;
+  padding:0.04em 0.38em;box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 4px rgba(14,165,233,.14);
+}
+html[data-msys="glass"] .mk-divine{
+  font-size:1.04em;font-weight:700;color:#1e3a8a;
+  background:rgba(219,234,254,.62);border:1px solid rgba(59,130,246,.46);
+  border-radius:8px;padding:0.02em 0.34em;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+html[data-msys="glass"] .mk-term{
+  font-size:1.01em;font-weight:640;color:#3730a3;
+  background:rgba(224,231,255,.58);border:1px solid rgba(99,102,241,.42);
+  border-radius:7px;padding:0.02em 0.34em;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+html[data-msys="glass"] .mk-logic{
+  font-weight:680;color:#0e7490;
+  background:rgba(207,250,254,.55);border-bottom:1.5px solid #06b6d4;
+  text-decoration:none;padding:0.01em 0.24em;border-radius:5px;
+}
+html[data-msys="glass"] .mk-enum{
+  font-size:0.89em;font-weight:720;color:#0f766e;
+  background:rgba(204,251,241,.68);border:1px solid rgba(20,184,166,.52);
+  border-radius:999px;padding:0.04em 0.44em;
+}
+html[data-msys="glass"] .mk-duty{
+  font-weight:640;color:#047857;
+  background:rgba(209,250,229,.52);border:1px solid rgba(16,185,129,.42);
+  text-decoration:none;border-radius:6px;padding:0.02em 0.30em;
+}
+html[data-msys="glass"] .mk-warn{
+  font-weight:660;color:#9f1239;
+  background:rgba(255,228,230,.58);border:1px solid rgba(244,63,94,.44);
+  border-radius:6px;padding:0.02em 0.30em;
+}
+html[data-theme="dark"][data-msys="glass"] .mk-thesis{color:#bae6fd;background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(20,184,166,.26));border-color:rgba(56,189,248,.52);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 6px rgba(14,165,233,.22)}
+html[data-theme="dark"][data-msys="glass"] .mk-divine{color:#bfdbfe;background:rgba(59,130,246,.24);border-color:rgba(96,165,250,.48)}
+html[data-theme="dark"][data-msys="glass"] .mk-term{color:#c7d2fe;background:rgba(99,102,241,.24);border-color:rgba(129,140,248,.46)}
+html[data-theme="dark"][data-msys="glass"] .mk-logic{color:#67e8f9;background:rgba(6,182,212,.20);border-bottom-color:#22d3ee}
+html[data-theme="dark"][data-msys="glass"] .mk-enum{color:#5eead4;background:rgba(20,184,166,.24);border-color:rgba(45,212,191,.48)}
+html[data-theme="dark"][data-msys="glass"] .mk-duty{color:#6ee7b7;background:rgba(16,185,129,.22);border-color:rgba(52,211,153,.44)}
+html[data-theme="dark"][data-msys="glass"] .mk-warn{color:#fda4af;background:rgba(244,63,94,.22);border-color:rgba(251,113,133,.46)}
+
+/* =====================================================================
+   SYSTEM 10: 🖋️ 朱批眉注 (vermilion) — Classical Chinese Scholar Vermilion & Ink
+   ===================================================================== */
+html[data-msys="vermilion"] .mk-thesis{
+  font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:1.10em;font-weight:700;color:#b91c1c;
+  background:rgba(192,57,43,.06);border:none;border-bottom:1.8px solid #c0392b;
+  -webkit-text-emphasis:filled dot #c0392b;text-emphasis:filled dot #c0392b;
+  -webkit-text-emphasis-position:under;text-emphasis-position:under;
+  padding:0.01em 0.18em;border-radius:1px;
+}
+html[data-msys="vermilion"] .mk-divine{
+  font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif;
+  font-size:1.06em;font-weight:750;color:#991b1b;
+  background:none;border-bottom:2px double #b91c1c;padding:0 1px;
+}
+html[data-msys="vermilion"] .mk-term{
+  font-weight:660;color:#1e3a5f;background:none;border:none;
+  border-bottom:1.6px solid #1e3a5f;padding:0 1px;
+}
+html[data-msys="vermilion"] .mk-logic{
+  font-weight:700;color:#9a3412;background:none;
+  border:1px solid rgba(180,83,9,.45);border-radius:2px;padding:0 0.22em;text-decoration:none;
+}
+html[data-msys="vermilion"] .mk-enum{
+  font-family:"Noto Serif SC","Songti SC",Georgia,serif;
+  font-size:0.94em;font-weight:760;color:#b91c1c;
+  background:none;border:1.2px solid #c0392b;border-radius:999px;padding:0.01em 0.36em;
+}
+html[data-msys="vermilion"] .mk-duty{
+  font-weight:640;color:#14532d;background:none;
+  text-decoration:underline solid #15803d 1.4px;text-underline-offset:4px;
+}
+html[data-msys="vermilion"] .mk-warn{
+  font-weight:680;color:#7f1d1d;background:rgba(185,28,28,.09);
+  text-decoration:underline wavy #b91c1c 1.4px;text-underline-offset:4px;padding:0 0.16em;border-radius:2px;
+}
+html[data-theme="dark"][data-msys="vermilion"] .mk-thesis{color:#fca5a5;background:rgba(248,113,113,.12);border-bottom-color:#f87171;-webkit-text-emphasis-color:#f87171;text-emphasis-color:#f87171}
+html[data-theme="dark"][data-msys="vermilion"] .mk-divine{color:#fecaca;border-bottom-color:#f87171}
+html[data-theme="dark"][data-msys="vermilion"] .mk-term{color:#93c5fd;border-bottom-color:#60a5fa}
+html[data-theme="dark"][data-msys="vermilion"] .mk-logic{color:#fdba74;border-color:rgba(251,146,60,.5)}
+html[data-theme="dark"][data-msys="vermilion"] .mk-enum{color:#fca5a5;border-color:#f87171}
+html[data-theme="dark"][data-msys="vermilion"] .mk-duty{color:#86efac;text-decoration-color:#4ade80}
+html[data-theme="dark"][data-msys="vermilion"] .mk-warn{color:#fecaca;background:rgba(239,68,68,.20);text-decoration-color:#f87171}
+
+/* =====================================================================
+   USER CUSTOM COLOR PICKER OVERRIDES (live across any active marking system)
+   ===================================================================== */
+html[data-mk-c-thesis]:not([data-msys="off"]) main .mk-thesis{color:var(--uc-thesis)!important;border-color:var(--uc-thesis)!important;text-decoration-color:var(--uc-thesis)!important;-webkit-text-emphasis-color:var(--uc-thesis)!important;text-emphasis-color:var(--uc-thesis)!important}
+html[data-mk-c-thesis]:not([data-msys="minimal"]):not([data-msys="off"]) main .mk-thesis{background:color-mix(in srgb,var(--uc-thesis) 18%,transparent)!important}
+html[data-mk-c-divine]:not([data-msys="off"]) main .mk-divine{color:var(--uc-divine)!important;border-color:var(--uc-divine)!important;text-decoration-color:var(--uc-divine)!important}
+html[data-mk-c-divine]:not([data-msys="minimal"]):not([data-msys="off"]) main .mk-divine{background:color-mix(in srgb,var(--uc-divine) 16%,transparent)!important}
+html[data-mk-c-term]:not([data-msys="off"]) main .mk-term{color:var(--uc-term)!important;border-color:var(--uc-term)!important;text-decoration-color:var(--uc-term)!important}
+html[data-mk-c-term]:not([data-msys="minimal"]):not([data-msys="off"]) main .mk-term{background:color-mix(in srgb,var(--uc-term) 15%,transparent)!important}
+html[data-mk-c-logic]:not([data-msys="off"]) main .mk-logic{color:var(--uc-logic)!important;border-color:var(--uc-logic)!important;text-decoration-color:var(--uc-logic)!important}
+html[data-mk-c-duty]:not([data-msys="off"]) main .mk-duty{color:var(--uc-duty)!important;border-color:var(--uc-duty)!important;text-decoration-color:var(--uc-duty)!important}
+html[data-mk-c-warn]:not([data-msys="off"]) main .mk-warn{color:var(--uc-warn)!important;border-color:var(--uc-warn)!important;text-decoration-color:var(--uc-warn)!important}
+html[data-mk-c-warn]:not([data-msys="minimal"]):not([data-msys="off"]) main .mk-warn{background:color-mix(in srgb,var(--uc-warn) 15%,transparent)!important}
+
+/* =====================================================================
+   SYSTEM 11 (OFF): ⬜ 纯净无标 (off) — Completely Clean Unadorned Text
+   ===================================================================== */
+html[data-msys="off"] :is(.mk-thesis,.mk-divine,.mk-term,.mk-logic,.mk-enum,.mk-duty,.mk-warn,.mk-qword,.mk-core,.mk-key,mark,.hl,.c-term,.key,.m-blue,.m-green,.u-key,.u-cmp,.u-bib,.c-ref,.c-neg,.hl-date,.hl-place,.hl-person,.q-src,.q-sum){
   background:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;
   font-family:inherit!important;font-style:inherit!important;
-  text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;box-shadow:none!important;
+  text-decoration:none!important;-webkit-text-emphasis:none!important;text-emphasis:none!important;
+  border:none!important;padding:0!important;margin:0!important;box-shadow:none!important;
 }
 html[data-msys="off"] .c-neg::before,html[data-msys="off"] .mk-enum::before{display:none!important}
 
-/* Per-category independent off toggles */
+/* Per-category independent off toggles (all 7 layers) */
 html[data-mk-no-thesis] main .mk-thesis,
+html[data-mk-no-divine] main .mk-divine,
 html[data-mk-no-term]   main .mk-term,
 html[data-mk-no-logic]  main .mk-logic,
 html[data-mk-no-enum]   main .mk-enum,
@@ -1319,16 +1553,18 @@ html[data-mk-no-duty]   main .mk-duty,
 html[data-mk-no-warn]   main .mk-warn{
   background:none!important;color:inherit!important;font-weight:inherit!important;font-size:inherit!important;
   font-family:inherit!important;font-style:inherit!important;
-  text-decoration:none!important;border:none!important;padding:0!important;margin:0!important;box-shadow:none!important;
+  text-decoration:none!important;-webkit-text-emphasis:none!important;text-emphasis:none!important;
+  border:none!important;padding:0!important;margin:0!important;box-shadow:none!important;
 }
 html[data-mk-no-enum] main .mk-enum::before{display:none!important}
 
 /* Cloze self-test (only blanks core hooks; surrounding prose stays 100% crisp) */
-html.cloze main .wrap :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn,mark,.u-key,.m-blue,.m-green,.hl-date):not(.rev){
+html.cloze main .wrap :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn,mark,.u-key,.m-blue,.m-green,.hl-date):not(.rev){
   color:transparent!important;background:color-mix(in srgb,var(--a1) 16%,var(--card2))!important;
   border-color:transparent!important;border-radius:5px;text-decoration-color:transparent!important;border-bottom-color:transparent!important;
+  -webkit-text-emphasis:none!important;text-emphasis:none!important;
   cursor:pointer;box-shadow:inset 0 -2px 0 var(--a1);
 }
-html.cloze main .wrap :is(.mk-thesis,.mk-term,.mk-duty,.mk-warn,mark,.u-key,.m-blue,.m-green,.hl-date):not(.rev) *{
+html.cloze main .wrap :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn,mark,.u-key,.m-blue,.m-green,.hl-date):not(.rev) *{
   color:transparent!important;background:none!important;text-decoration-color:transparent!important;
 }

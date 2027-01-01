@@ -50,11 +50,12 @@ def _lead(t,k=18):
     t=re.split(r'[，。；：]',t)[0] if len(re.split(r'[，。；：]',t)[0])>=6 else t
     return t[:k]+('…' if len(t)>k else '')
 PART_AT={1:('启示：神如何说话（第1章）','📖','p-rev'),2:('神与他的作为（第2–5章）','✨','p-god'),6:('人、罪与约（第6–9章）','💔','p-man'),10:('救恩的施行（第10–18章）','🌱','p-sal'),19:('律法、自由、敬拜与社会（第19–24章）','📜','p-law'),25:('教会与圣礼（第25–31章）','⛪','p-chu'),32:('末后的事（第32–33章）','🌅','p-end')}
-def wcf_section(s, recite=False):
+def wcf_section(s, ch_no=None, sec_idx=None, recite=False):
     num=s['sec']
+    qid=f'{ch_no}.{sec_idx}' if ch_no and sec_idx else None
     if 'ot' in s:
-        body=mark_ws(fmt(s['text']),'wcf')+'<br><b>旧约：</b>'+'、'.join(esc(x) for x in s['ot'])+'<br><b>新约：</b>'+'、'.join(esc(x) for x in s['nt'])+'<br>'+mark_ws(fmt(s['tail']),'wcf')
-    else: body=mark_ws(fmt(s['text']),'wcf')
+        body=mark_ws(fmt(s['text']),'wcf',doc='wcf',q=qid)+'<br><b>旧约：</b>'+'、'.join(esc(x) for x in s['ot'])+'<br><b>新约：</b>'+'、'.join(esc(x) for x in s['nt'])+'<br>'+mark_ws(fmt(s['tail']),'wcf')
+    else: body=mark_ws(fmt(s['text']),'wcf',doc='wcf',q=qid)
     return f'<p class="ansbody">{body}</p>'+qa_meta_details(s['refs'])
 def cvb(h,f=1.0):
     """v3.0: smaller content-visibility blocks with a size estimate (cuts the long layout task when a big chapter scrolls in)"""
@@ -98,7 +99,7 @@ def build_wcf():
     AM={r[0].split('.')[0] for r in AMREV}
     for ch in W:
         n=ch['no']; c=WCF[n]; cat=c['cat']
-        secs=''.join(f'<div data-search id="c{n}-{i}" data-lv="3" data-toc="{n}.{i} {esc(_lead(s["text"]))}">{wcf_section(s)}</div>' for i,s in enumerate(ch['secs'],1))
+        secs=''.join(f'<div data-search id="c{n}-{i}" data-lv="3" data-toc="{n}.{i} {esc(_lead(s["text"]))}">{wcf_section(s,n,i)}</div>' for i,s in enumerate(ch['secs'],1))
         if n in PART_AT: parts.append(part(*PART_AT[n]))
         xs,xl=XREF[n]
         am=''
@@ -185,7 +186,7 @@ def build_cat(doc):
 # ================= Recite =================
 def build_recite():
     W=D['wcf']
-    wcf=''.join(f'<section class="rdoc-sec" id="r-wcf-{ch["no"]}"><h3 class="h" data-toc="信条 {ch["no"]}. {esc(ch["title"])}">第{cn(ch["no"])}章 {esc(ch["title"])}</h3>'+lzb('<div class="src">'+''.join(f'<div class="qa rq" data-search>{wcf_section(s)}</div>' for i,s in enumerate(ch['secs']))+'</div>')+'</section>' for ch in W)
+    wcf=''.join(f'<section class="rdoc-sec" id="r-wcf-{ch["no"]}"><h3 class="h" data-toc="信条 {ch["no"]}. {esc(ch["title"])}">第{cn(ch["no"])}章 {esc(ch["title"])}</h3>'+lzb('<div class="src">'+''.join(f'<div class="qa rq" data-search>{wcf_section(s,ch['no'],i+1)}</div>' for i,s in enumerate(ch['secs']))+'</div>')+'</section>' for ch in W)
     def cat(doc):
         items=[x for x in D[doc]]
         return ''.join(f'<h3 class="h rqh" id="r-{doc}-c{i+1}" data-toc="第{i+1}–{min(i+10,len(items))}问">第{i+1}–{min(i+10,len(items))}问</h3>'+lzb(_cat(doc,items[i:i+10])) for i in range(0,len(items),10))
