@@ -1,18 +1,26 @@
-# Westminster-Standards-20261231-v4.0-GROKstudy
+# Westminster-Standards-20261231-v4.1-GROKstudy
 
-**威斯敏斯特标准-20261231-v4.0-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v4.0 重点修复左侧目录 3 级展开并将网站首页设为 1.1 小要理问答（WSC）；重构全站不暗化正文的多模式语义视觉标记体系（支持精读全标 / 逻辑骨架 / 背诵抓手 / 纯净无标一键切换及遮挡自测，重点覆盖 ① WS 1.1–1.4 与 ④ 背诵与记忆 4.1–4.2 及全站各页）；彻底消除提前换行问题，让电脑、平板与手机端正文横向自然铺满。
+**威斯敏斯特标准-20261231-v4.1-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v4.1 彻底重做全站语义视觉标记体系与标记内容：为小要理全部 107 问及大要理 27 问核心问答建立逐问神学本质精标库（杜绝空泛引导语与机械虚词），升级为 6 层多样化排版视觉样式（放大字号 + 柔和荧光水彩底纹、教义概念色块徽章、逻辑枢纽彩色虚线下划线、结构分点圆角胶囊、信徒本分翡翠波浪下划线、禁止警示柔粉点状底线），并新增 4 套清新标记配色方案（清新马卡龙 / 森系水彩 / 宝石手账 / 学术墨韵）与 6 层独立开关。
 
-## 🌐 在线访问（v4.0，当前版本）
+## 🌐 在线访问（v4.1，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261231-v4-0-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261231-v4-0-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261231-v4-1-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261231-v4-1-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v4.0-20261231
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v4.1-20261231
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v4.1 版本说明（2026-12-31）
+
+1. **精标神学本质内容，告别机械空泛高亮**：新建 `generator/ws_curated_marks.py` 逐问精标《西敏小要理问答》全部 107 问与《大要理问答》27 问核心地标问答，并彻底重写 `generator/markup.py` 的大要理/信仰告白谓语提取规则——直指真正的神学核心（如 WSC 1 标「荣耀神」「永远因祂而喜乐」而非「这就是人生的首要目的」；WSC 4 标「神是个灵」「无限的」「永恒的」「不变的」；WSC 33 标「神白白赐予我们的恩典」「赦免了我们所有的罪，在祂眼中看我们为义人」「将基督的义归算于我们」「唯有凭信心才能获得」；十诫问答中「要求」与「禁止」鲜明对立），剔除「就是」「成为了」等误标，0 嵌套，实测 107 问小要理 + 196 问大要理 + 172 节信仰告白逐字无损（0 偏差）。
+2. **6 层高辨识度多样视觉样式（字号 · 底纹 · 字体色 · 波浪/虚线/点线 · 胶囊）**：`.mk-thesis`（核心金句：1.07em 放大字号 + 荧光水彩渐变底纹 + 深色字）、`.mk-term`（神学概念：1.02em + 柔和色块徽章与细边框）、`.mk-logic`（逻辑枢纽：彩色虚线下划线）、`.mk-enum`（结构分点：0.91em 精巧圆角胶囊）、`.mk-duty`（本分要求：1.02em 翡翠波浪下划线）、`.mk-warn`（禁止警示：柔粉底纹 + 点状底线），并在问题句中突出`.mk-qword`问句焦点；非标记正文始终保持 100% 清晰不暗化、跨行自然平铺。
+3. **4 套清新标记配色方案 + 6 层独立开关**：正文上方快捷条与右上角 🎨 主题面板均支持一键切换 **🌸 清新马卡龙（默认）/ 🌿 森系水彩 / 💎 宝石手账 / 🖋️ 学术墨韵** 四套适配浅色与深色模式的清新标色，并可在主题面板独立开关任意一层标记（配置写入 `localStorage` 且首屏渲染前生效，无闪烁）。
+
+**QA**：`audit.py` 维持已知 45 处引文非匹配（0 新增不一致）；Playwright 多端多主题实测覆盖 1440 / 768 / 390 / 360 宽度浅深色共 **72 次加载**，逐一核验 4 套标色、4 套模式、6 层独立开关、遮挡自测、目录 1/2/3/全部展开、和合本修订版（2010）经文弹窗及横向铺满率（桌面 97.1% / 手机 96.1%），JS 错误 0、横向溢出 0。
 
 ### ✨ v4.0 版本说明（2026-12-31）
 
@@ -72,6 +80,9 @@ v3.7.1 修正 v3.7 的两处遗漏，其余内容与 v3.7 相同：
 
 | 版本 | Git 标签 / Release（含整站 zip） | Surge | Netlify |
 |---|---|---|---|
+| v4.0（2026-12-31） | [v4.0-20261231](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v4.0-20261231) | https://westminster-standards-20261231-v4-0-grokstudy.surge.sh | https://westminster-standards-20261231-v4-0-grokstudy.netlify.app |
+| v3.9（2026-12-31） | [v3.9-20261231](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.9-20261231) | https://westminster-standards-20261231-v3-9-grokstudy.surge.sh | https://westminster-standards-20261231-v3-9-grokstudy.netlify.app |
+| v3.8（2026-12-26） | [v3.8-20261226](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.8-20261226) | https://westminster-standards-20261226-v3-8-grokstudy.surge.sh | https://westminster-standards-20261226-v3-8-grokstudy.netlify.app |
 | v3.7.1（2026-12-12） | [v3.7.1-20261212](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7.1-20261212) | https://westminster-standards-20261212-v3-7-1-grokstudy.surge.sh | https://westminster-standards-20261212-v3-7-1-grokstudy.netlify.app |
 | v3.7（2026-12-12） | [v3.7-20261212](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.7-20261212) | https://westminster-standards-20261212-v3-7-grokstudy.surge.sh | https://westminster-standards-20261212-v3-7-grokstudy.netlify.app |
 | v3.5.1（2026-12-11） | [v3.5.1-20261211](https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.5.1-20261211) | https://westminster-standards-20261129-v3-5-grokstudy.surge.sh | https://westminster-standards-20261129-v3-5-grokstudy.netlify.app |
@@ -298,108 +309,3 @@ INP 估计 = 自动点按主题按钮、悬浮钮、选项卡时记录的最长�
 |---|---|---|
 | index | 99（FCP 1.4 s / LCP 2.0 s） | 99（1.1 s / 2.0 s） |
 | wcf | 94（1.7 s / 3.0 s） | 94（1.7 s / 3.0 s） |
-| recite | 100（1.5 s / 1.5 s） | 99（1.5 s / 1.6 s） |
-| history | 99（1.0 s / 2.3 s） | 97（1.5 s / 2.6 s；多了总览地图） |
-| atlas | — | 99（1.3 s / 2.1 s） |
-
-TBT 均为 0–30 ms，CLS 均为 0。v3.0 的做法：信仰告白每章拆成 4 个带尺寸估计的 `content-visibility` 块（原来是 1 个，最大 28 KB），减少新内容进入视口时的整页布局；地图与图表的 CSS 拆到 `maps.css`，只在有地图的页面加载；页面间切换用 View Transitions（`@view-transition`）；导航链接用 Speculation Rules 悬停预取（只预取本站页面，不预取地图瓦片）；所有动画只用 transform / opacity。在不开 gzip 的本地测试中（拆分 CSS 之前），v3.0 的 FCP 慢约 0.3–0.6 s，原因是未压缩的 style.css 变大（47 KB；拆分后 37 KB + 只在地图页加载的 maps.css 10 KB）；线上 GitHub Pages / Netlify / Surge 都会 gzip 压缩，上表即按压缩条件测得。
-
-
-### v2.0 → v2.1（Google Chrome 155 headless，本地服务器未开 gzip）
-
-| 页面 | Lighthouse 移动端分数 | FCP | LCP | TBT |
-|---|---|---|---|---|
-| 总览 index | 93 → **94** | 2.1 s → 2.3 s | 2.9 s → **2.6 s** | 30 → **20 ms** |
-| 信仰告白 wcf | 68 → **70** | 4.5 s → **4.4 s** | 5.7 s → **5.1 s** | 10 → **0 ms** |
-| 背诵版 recite | 82 → 82 | 3.6 s → 3.6 s | 3.6 s → 3.6 s | 0 → 0 ms |
-| 历史 history | 97 → 96 | 1.3 s → 1.7 s | 2.6 s → 2.6 s | 20 → **0 ms** |
-
-| 滚动测试（5 秒连续滚动） | v2.0 | v2.1 |
-|---|---|---|
-| 手机 390px（CPU 降速 4 倍）index | 57.2 fps，长任务 282 ms | **60.2 fps，长任务 0 ms** |
-| 手机 390px compare | 58.0 fps，长任务 181 ms | **60.2 fps，长任务 0 ms** |
-| 手机 390px wcf / recite / history | 59.1 / 60.2 / 59.0 fps | 59.1 / 60.2 / 59.3 fps（history 长任务 102 → 60 ms） |
-| 电脑 1440px（5 页） | 59.3–60.2 fps | 58.0–60.1 fps，长任务只在 wcf 出现（51 ms） |
-
-v2.1 的主要改进：流程图与思维导图在构建时预渲染为 SVG，页面不再下载和运行约 3 MB 的 Mermaid，这消除了滚动到图表时出现的长任务；地图初始化也推迟到滚动停下之后。
-
-### v1.0 → v2.0
-
-测量环境：本机 headless Chromium；Lighthouse 12.8 移动端默认模拟（慢速 4G + 4 倍 CPU 降速，本地服务器未开 gzip）；滚动测试为 5 秒连续滚动的帧间隔统计（脚本见 `generator/perf/`）。
-
-| 页面 | Lighthouse 分数 | FCP | LCP | 传输量 |
-|---|---|---|---|---|
-| 总览 index | 41 → **99** | 12.7 s → **1.1 s** | 13.4 s → **2.1 s** | 2,238 → **227 KiB** |
-| 信仰告白 wcf | 55 → **74** | 25.9 s → **3.5 s** | 26.8 s → **5.0 s** | 4,953 → **793 KiB** |
-| 背诵版 recite | 55 → **88** | 14.6 s → **3.0 s** | 15.8 s → **3.2 s** | 2,742 → **462 KiB** |
-| 历史 history | 60 → **97** | 6.2 s → **1.1 s** | 7.9 s → **2.6 s** | 1,364 → **308 KiB** |
-
-| 滚动帧率（1440px 电脑） | v1.0 | v2.0 |
-|---|---|---|
-| index | 39.9 fps（卡顿帧 10%） | **59.3 fps**（0.3%） |
-| wcf | 40.9 fps（9.2%） | **60.1 fps**（0%） |
-| recite | 30.3 fps（27%） | **60.1 fps**（0%） |
-| history | 36.1 fps（18.2%） | **60.0 fps**（0%） |
-| compare | 55.6 fps（1.8%） | **59.9 fps**（0%） |
-
-手机（390px，4 倍 CPU 降速）滚动 56.6–60.2 fps；首次滚到图表时，Mermaid 在滚动停顿的空闲时间渲染。
-
-## 🔖 原文来源
-
-- 西敏三份文件中文正文：RTF-USA《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024 RTF-USA，免费分发，非卖品），1647 原文版本译本。
-- 三大普世信经、三项联合信条：https://ccifellowship.org （中国改革宗教会《敬拜手册》），逐字照录。
-- 摘录：https://www.ccreformed.org/our-belief/ 、https://www.reformedbeginner.net/statement-of-faith/
-- 美国修订本对照：https://opc.org/wcf.html （OPC 现行英文本）
-- 图片：Wikimedia Commons（公有领域 / CC0）。
-- 地图：离线底图 Natural Earth（公有领域）；在线瓦片 © OpenStreetMap 贡献者（ODbL；OSM 德国 / 法国 / HOT / CyclOSM 托管）、OpenTopoMap（CC-BY-SA）、Esri（Powered by Esri）、NASA GIBS、高德地图（见上方许可说明）。地图上的地点、日期均附来源链接（主要为 Wikipedia 与西敏寺官网）。
-- 第三方库（均自托管于 `docs/assets/vendor/`，附各自 LICENSE）：Mermaid 10.9.1（只在构建时使用，页面中作为备用）、Leaflet 1.9.4（v3.1 起不再使用 Lenis，改为浏览器原生滚动）。只有实景地图的在线瓦片来自外部（失败时自动退回本站离线底图）。
-- 讲解、图表、口诀为学习整理，不代表任何教会的官方解释。
-
-## 🛠️ 目录结构与构建
-
-```
-docs/            # 发布的静态网站（GitHub Pages / Surge / Netlify 均发布此目录）
-generator/           # 生成器（Python 3）
-  toc.py                # v3.3：构建时生成三级大纲（目录数据、一级序号）
-  data/standards.json   # 从 RTF-USA PDF 提取的西敏三份文件（含证明经文）
-  data/cci_struct.json  # 从 ccifellowship.org 抓取的信经与三项联合信条
-  content_wcf.py        # 信仰告白逐章解读
-  content_more.py       # 大小要理分组解读、时间线、地图数据
-  content_v2.py         # v2：长老会正统视角、常见误解、美国修订对照、图例
-  content_v21.py        # v2.1：大小要理各板块的圣约神学 / 长老会正统 / 应用
-  content_atlas.py      # v3.0：主题地图的地点、路线、时间线、文化特征与来源；信条年代
-  content_v32.py        # v3.2：多特 vs 西敏、苏格兰盟约、亚洲传播三幅新地图；各图情景讲解故事卡
-  viz32.py              # v3.2：救赎历史之河、三种密度逐字对照、六幕连播
-  geo.py                # v3.0：下载 Natural Earth，合并陆地，导出 docs/assets/geo/*.json 与手绘底图路径
-  atlas.py              # v3.0：手绘示意图（标签避让）、地图组件、信条年代图
-  prerender_mermaid.py  # v2.1：构建时把 Mermaid 渲染为 SVG（颜色替换为 CSS 变量，可随主题切换；结果缓存在 data/mermaid_cache.json）
-  build_all.sh          # 一键构建：导出地理数据 → 生成页面 → 预渲染图表 → 引文核对
-  audit.py / fixquotes.py # 引文核对：“ ”内文字须与原文语料逐字一致
-  perf/                 # 性能与布局检查脚本（Lighthouse、滚动帧率、宽度 × 主题检查、瓦片封锁测试 perf/v3/tiles.py、v3.2 的 perf/v32_tiles.py 与全量布局检查 perf/check32.py）
-  build_docs.py         # 生成 wcf/wlc/wsc/recite/creeds 页面
-  build_pages.py        # 生成 index/history/atlas/compare/memory/sources 页面
-```
-
-重新生成：`generator/build_all.sh`（只有图表源码改动时才需要 Playwright + Chrome）
-
-部署：
-```bash
-npx -y surge docs westminster-standards-20261114-v3-3-grokstudy.surge.sh   # 部署后删除 surge 生成的 docs/CNAME
-env -u NETLIFY_AUTH_TOKEN npx -y netlify-cli@latest deploy --prod --dir docs --site <site-id>
-```
-
-## 🗂️ 版本说明
-
-| 版本 | 日期（台北时间） | 说明 |
-|---|---|---|
-| v3.3 | 2026-11-14 | **目录**：每页三级目录（构建时生成，含渐进加载的内容），一级加序号（页面一级标题同步显示），二、三级可逐级折叠，⊞ 全部展开 / ⊟ 全部折叠，可筛选；拖动右边缘横向拉宽拉窄（220px – 60% 屏宽，鼠标 / 触屏 / 键盘，记住宽度，双击恢复）；长标题单行省略、截断时悬停显示全文；滚动时高亮当前位置并展开上级（「全部折叠」后不再自动展开，直到再次滚动）。**结构**：信仰告白按七大板块分组、章为二级、172 节为三级；大 / 小要理分为导览 · 当信什么 · 当尽本分，每一问为三级；地图集分为总览 · 欧陆 · 不列颠 · 走向世界 · 两大家族；总览、深度对比、记忆训练各分三部分；首页去掉「第一层…第五层」的重复编号。**界面**：一级部分标题改为渐变色带 + 序号徽章；目录很宽、正文变窄时，网格与长网址自动换行不溢出。**检查**：11 页 × 360/390/768/1024/1440 × 10 配色 × 浅/深 = 1100 次加载（另有修复后复查 110 次），每次都展开全部折叠框、点击全部选项卡、地图视图、主题面板、图例、悬浮导航、速读 / 遮盖模式；目录全部展开 / 折叠、拉到最窄 / 最宽 / 双击复位，并点击目录跳转（各宽度、浅色首套配色）：无溢出、重叠、截断，无 JS 错误，对比度 ≥ 4.5；瓦片 10 种故障情形全部通过；引文核对通过。 |
-| v3.2 | 2026-11-14 | **地图**：在线源从 3 个增至 14 个（OSM / OSM 德国 / OSM 法国 / HOT / CyclOSM / Esri 街道 · 浅灰 · 深灰 · NatGeo · 卫星 / OpenTopoMap / NASA GIBS / 高德街道 · 卫星），中国大陆可用高德（GCJ-02 换算）；打开时并行测速选最快一家，失败自动切换，全部失败退回离线底图；分组切换器 + ↻ 重试；「🛰️ 地图源体检」；离线底图加经纬网、海洋名、1:50m 海岸线；移除已需密钥的 CARTO。新增三幅地图：多特 1618 vs 西敏 1643、苏格兰盟约运动 1638–1690、亚洲与中国的长老会传播 1842–1885（共 8 幅）；每幅图新增「🎬 情景讲解」（自动播放故事卡，三幅配动画情景图）。**内容 · 可视化**：总览「救赎历史之河」12 站圣约动态图；深度对比「同一真理 · 三种密度」5 个主题逐字对照 + 字数条；历史「六幕连播」；配色更生动（标题图标、统计渐变、卡片悬浮）。**标注**：速读 / 遮盖两种阅读模式，图例「三遍法」。**界面**：小面积毛玻璃（低配自动关闭，可手动开关）。**检查**：11 页 × 360/390/768/1024/1440 × 10 配色 × 浅/深 = 1100 次加载，每次展开全部折叠框、点击全部选项卡与地图视图、目录、主题面板、图例、悬浮导航、速读 / 遮盖模式：无溢出、重叠、截断、JS 错误，对比度 ≥ 4.5；瓦片 10 种故障情形全部按预期切换或退回离线底图；引文核对通过。 |
-| v3.1 | 2026-10-23 | **真机流畅度**：长页面渐进加载（信仰告白首屏 DOM 8572 → 1336 节点，背诵版 7452 → 1207，大要理 5193 → 977）；去掉 Lenis（原生滚动）、顶栏毛玻璃、滤镜与阴影动画；阅读进度改用 CSS 滚动时间线；WebP 图片异步解码；Speculation Rules 预渲染 + 跨页 View Transitions。**配色**：新增水墨 · 樱粉 · 皇家 · 北境（共 10 套 × 浅/深），主题面板改为双色预览卡，全部组合对比度 ≥ 4.5。**标注与排版**：红色字＝信条拒绝的错误立场；定义句自动蓝底、应用首句绿底、「而是 / 所以」双下划线；逐字引文衬线体、概括「」琥珀色；图例按用途分组；中文行高、字距、行宽（约 42 字）、标题层级与动画下划线、中英文自动间距。**可视化**：总览页新增「经文版图」——按全部 2116 条经文出处统计的书卷 Top 12 条形图、新旧约环形图与三份文件对比表（由数据自动计算）。**检查**：11 页 × 390/768/1440 × 10 配色 × 浅/深 = 660 次加载，无溢出、重叠、JS 错误，对比度达标；瓦片封锁 6 种情形全部正确切换；引文核对通过。 |
-| v3.0 | 2026-10-23 | **历史 · 地图 · 文化**：新增「🧭 地图集」页——信条年代图与五幅主题地图（宗教改革欧洲、1640 年代不列颠群岛、伦敦西敏区与耶路撒冷厅、全球传播：费城 1706/1729/1788 · 厦门/台南/淡水 · 朝鲜、欧陆改革宗 vs 长老会）；每幅图都有离线手绘示意图（动画路线、地标）和实景地图（Natural Earth 自带底图 + OSM → OSM France HOT → OpenTopoMap 自动切换，有错误与超时检测，懒加载），配本图时间线、文化特征和来源。历史页的旧 Leaflet 地图换成同一组件。**界面**：右下角悬浮导航（首页/目录/后退/前进/顶部/底部 + 阅读进度环）；新配色「史卷」；标注系统新增年代、地名、人物、蓝/绿底、双下划线、左色条段落，图例同步。**流畅度**：View Transitions、悬停预取、信仰告白分块渲染、地图 CSS 按需加载。**检查**：11 页 × 3 种宽度 × 12 种主题组合；瓦片封锁测试（单家/两家/全部失败、超时）全部按预期切换或退回离线底图；引文核对通过。 |
-| v2.1 | 2026-10-22 | **性能**：Mermaid 图表改为构建时预渲染的 SVG，颜色用 CSS 变量，随 5 套配色和浅/深色切换；页面不再运行 Mermaid，滚动到图表时的长任务消失；宽图在手机上可横向滑动。Mermaid / Leaflet / Lenis 全部自托管，不依赖 CDN。地图在滚动停下后才初始化。**内容**：大、小要理问答 25 个板块各新增「圣约神学 · 长老会正统 · 生活应用」三个标签页；记忆训练新增大要理结构口诀与「十诫解释八规则」口诀。**检查**：10 页 × 3 种宽度 × 10 种主题组合，无溢出、无重叠、无 JS 错误；引文核对通过。 |
-| v2.0 | 2026-10-21 | **性能**：移除大面积 backdrop-filter 与模糊动画（仅顶栏保留轻度毛玻璃）；Mermaid（ESM 分包）与 Leaflet 改为进入视口才加载；长内容 `content-visibility:auto`；滚动处理 rAF 节流 + passive；脚本 defer；去掉阻塞渲染的网络字体；电脑端 Lenis 丝滑滚动（手机原生）；尊重“减少动态效果”。**主题**：5 套配色 × 浅/深/跟随系统，无闪烁。**标注系统**：统一图例（粗体/彩色术语/荧光/实线·虚线·波浪下划线/交叉索引/提示框）。**内容**：每章新增「长老会正统」与「常见误解」，解读改为标签页以精简篇幅；1647原文 vs 美国修订本对照；救恩次序链；篇幅统计、环形图、韦恩图、问题→文件流程图、两大传统谱系图、背诵进度环。**引文规范**：“ ”只用于逐字原文（程序核对 RTF 译本与 ccifellowship 语料，圣经引文按和合本核对），其余改用「 」。 |
-| v1.0 | 2026-10-20 | 首次发布：10 个页面；三份西敏文件全文与证明经文；逐章/分组解读；时间线、故事线、互动地图；Mermaid 流程图与思维导图；深度对比；背诵模式与记忆训练；三大普世信经与三项联合信条原文；毛玻璃 UI、深浅色主题、可隐藏目录、手机/平板/电脑自适应。 |
-
-归档：Git 标签 `v1.0-20261020`、`v2.0-20261021`、`v2.1-20261022`、`v3.0-20261023`、`v3.1-20261023`、`v3.2-20261114`、`v3.3-20261114`，每个都有对应的 GitHub Release（含整站 zip）。
-
-后续版本请按 `主题-日期-版本号-GROKstudy` 规则（v3.1 及以前为 `-grokser`）更新 Surge / Netlify 域名，并在此表追加记录。
