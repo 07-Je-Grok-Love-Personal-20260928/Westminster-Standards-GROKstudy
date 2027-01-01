@@ -58,6 +58,7 @@ def build_index():
 <h1>威斯敏斯特标准</h1>
 <p>《威斯敏斯特信仰告白》（33章）、《大要理问答》（196问）与《小要理问答》（107问）：以<b>整本圣经</b>与<b>圣约神学</b>把握改革宗正统核心教义，并与<b>欧陆改革宗</b>三大普世信经及三项联合信条对照研读。</p>
 <div class="chips"><span class="chip">📜 信仰告白 33章</span><span class="chip">📗 大要理 196问</span><span class="chip">📙 小要理 107问</span><span class="chip">🤝 圣约与敬拜</span><span class="chip">📖 和合本修订版2010经文弹窗</span></div></section>''')
+    b.append(mark_strip())
     b.append('<div class="stats rv" style="margin-top:18px">'+''.join(f'<div class="stat"><div class="v">{v}</div><div class="k">{k}</div></div>' for v,k in [('1643','西敏会议开幕'),('5½年','全体会议时期'),('33','信仰告白章数'),('196','大要理问答'),('107','小要理问答'),('3','王国联合')])+'</div>')
     import re as _re
     strip=lambda t:_re.sub(r'⟦\d+⟧','',t)
@@ -66,11 +67,11 @@ def build_index():
     core_cards=[
       ('wcf.html','📜','威斯敏斯特信仰告白','33章 · 171节完整教义体系：从圣经论、三一神论、圣约与基督论，到救恩次序、教会、圣礼与末世。','bl-rev'),
       ('wlc.html','📗','威斯敏斯特大要理问答','196问 · 15个主题板块：详尽展开十诫、主祷文与蒙恩之道，牧者与成熟信徒的教义手册。','bl-sal'),
-      ('wsc.html','📙','威斯敏斯特小要理问答','107问 · 10个主题板块：精炼准确、最适合个人与家庭敬拜背诵的改革宗入门经典。','bl-cov'),
+      ('index.html','📙','威斯敏斯特小要理问答','107问 · 10个主题板块：精炼准确、最适合个人与家庭敬拜背诵的改革宗入门经典。','bl-cov'),
       ('covenant.html','🤝','圣约与敬拜专题','三约架构、律法与福音、基督徒良心自由、规范性敬拜原则与主日安息深度梳理。','bl-law'),
     ]
     b.append('<div class="grid g4">'+''.join(f'<a class="card navcard rv {cls}" href="{u}"><div class="big">{i}</div><h3 data-notoc>{t}</h3><p>{d}</p></a>' for u,i,t,d,cls in core_cards)+'</div>')
-    b.append('<div class="card rv"><h3 data-notoc style="margin-top:0">📏 三份文件篇幅对比（正文字数，不含证明经文）</h3>'+bars([('📜 信仰告白',nw,'var(--a1)','wcf.html'),('📗 大要理问答',nl,'var(--a2)','wlc.html'),('📙 小要理问答',ns,'var(--a3)','wsc.html')],cls='rv')+f'<p data-srcnote>首页篇幅条按本站正文（问+答/条文，不含证明经文）统计；大要理约为小要理的 {nl/ns:.1f} 倍。</p></div>')
+    b.append('<div class="card rv"><h3 data-notoc style="margin-top:0">📏 三份文件篇幅对比（正文字数，不含证明经文）</h3>'+bars([('📜 信仰告白',nw,'var(--a1)','wcf.html'),('📗 大要理问答',nl,'var(--a2)','wlc.html'),('📙 小要理问答',ns,'var(--a3)','index.html')],cls='rv')+f'<p data-srcnote>首页篇幅条按本站正文（问+答/条文，不含证明经文）统计；大要理约为小要理的 {nl/ns:.1f} 倍。</p></div>')
     b.append(h2('图标记忆地图：全站一屏','🗺️','icmap'))
     b.append(icmap.index_map(PAGES))
     # one page summary
@@ -192,7 +193,7 @@ def build_index():
     lenses=[('🏺','历史视角','把文件放回1640年代的战争、国会与盟约中：它们是「危机中的信仰告白」。'),('📚','圣经神学视角','跟随救赎历史的主线（创造—堕落—救赎—成全），看每一条教义在圣经故事中的位置。'),('🤝','圣约神学视角','以行为之约与恩典之约为骨架，理解律法与福音、旧约与新约、亚当与基督。'),('🏛️','系统神学视角','按「神论—人论—基督论—救恩论—教会论—末世论」检查体系的完整与一致。'),('🎶','敬拜视角','规范原则、安息日、圣礼、祷告：教义如何塑造主日。'),('👨‍👩‍👧','家庭与教育视角','要理问答原本就是为家庭与儿女写的：曼顿序言强调家长的教导责任。'),('⚖️','伦理与社会视角','大要理的十诫详解是一部完整的基督徒伦理学：家庭、经济、言语、心思。'),('🌏','华人教会视角','在没有基督教王国背景的处境中，学习区分永恒教义与17世纪的政治安排（如官员条款）。')]
     b.append('<div class="tbl rv"><table><thead><tr><th>视角</th><th>问什么</th></tr></thead><tbody>'+''.join(f'<tr><td><b>{i} {t}</b></td><td>{mk(d)}</td></tr>' for i,t,d in lenses)+'</tbody></table></div>')
     ws_bottom='<div class="card bottom-info"><p>威斯敏斯特标准（Westminster Standards）是17世纪英国威斯敏斯特会议制定的改革宗信仰体系，主要由三份重要文件组成：《威斯敏斯特信仰告白》（Westminster Confession of Faith，WCF）、《威斯敏斯特大要理问答》（Westminster Larger Catechism，WLC）和《威斯敏斯特小要理问答》（Westminster Shorter Catechism，WSC）。其中，WCF系统阐述基督教信仰的核心教义，WLC以详细的问答形式深入解释信仰真理，WSC则以简明易懂的问答帮助信徒，特别是儿童和初信者，学习教义。三者相互补充，共同构成改革宗传统中重要的信仰教导与教义规范。</p></div>'
-    open(OUT+'index.html','w').write(page('index.html','威斯敏斯特标准','\n'.join(b),bottom=ws_bottom))
+    open(OUT+'ws.html','w').write(page('ws.html','威斯敏斯特标准(WS)','\n'.join(b),bottom=ws_bottom))
 # ===================== HISTORY =====================
 def build_history():
     b=[]
@@ -384,7 +385,7 @@ def build_memory():
     b=[]
     b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/abbey.webp)"><div class="shine"></div><div class="floaty">🧠</div><h1>🧠 记忆训练营</h1><p>口诀 + 记忆宫殿 + 翻转卡片 + 小测验：把「读过」变成“记住”，把“记住”变成“活出”。</p></section>''')
     b.append(part('起步：进度与全局','📈','p-start'))
-    b.append(h2('图标记忆地图：记忆训练','🗺️','icmap'))
+    b.append(mark_strip()+h2('图标记忆地图：记忆训练','🗺️','icmap'))
     b.append(icmap.memory_map())
     b.append(h2('背诵计划与今日复习','📅','plan'))
     b.append('<div class="card rv" id="memoPlan"><p class="lead">阶梯：小要理 → 大要理 → 信仰告白。依据本机「已背」记录，按 1 / 3 / 7 / 14 天间隔列出「今天复习」。全部保存在本机浏览器。</p>'

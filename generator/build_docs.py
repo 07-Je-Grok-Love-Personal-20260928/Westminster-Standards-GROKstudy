@@ -4,6 +4,7 @@ import json
 import icmap, re, sys
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
+from markup import mark_ws
 from content_wcf import WCF
 from content_more import WSC_GROUPS, WLC_GROUPS
 from content_v37 import (apply_ref_fixes, ref_fix_srcnote, wcf_discuss, cat_discuss,
@@ -27,7 +28,7 @@ def qlinks(s,doc):
     out=[]
     for part in s.split(','):
         part=part.strip(); a=part.split('–')[0]
-        out.append(f'<a href="{doc}.html#q{a}">{part}</a>')
+        out.append(f'<a href="{"index" if doc=="wsc" else doc}.html#q{a}">{part}</a>')
     return '，'.join(out)
 def contin(c):
     """Continental cross-reference blocks with verbatim ccifellowship text"""
@@ -52,8 +53,8 @@ PART_AT={1:('启示：神如何说话（第1章）','📖','p-rev'),2:('神与�
 def wcf_section(s, recite=False):
     num=s['sec']
     if 'ot' in s:
-        body=fmt(s['text'])+'<br><b>旧约：</b>'+'、'.join(esc(x) for x in s['ot'])+'<br><b>新约：</b>'+'、'.join(esc(x) for x in s['nt'])+'<br>'+fmt(s['tail'])
-    else: body=fmt(s['text'])
+        body=mark_ws(fmt(s['text']),'wcf')+'<br><b>旧约：</b>'+'、'.join(esc(x) for x in s['ot'])+'<br><b>新约：</b>'+'、'.join(esc(x) for x in s['nt'])+'<br>'+mark_ws(fmt(s['tail']),'wcf')
+    else: body=mark_ws(fmt(s['text']),'wcf')
     return f'<p class="ansbody">{body}</p>'+qa_meta_details(s['refs'])
 def cvb(h,f=1.0):
     """v3.0: smaller content-visibility blocks with a size estimate (cuts the long layout task when a big chapter scrolls in)"""
@@ -67,6 +68,7 @@ def build_wcf():
     total_secs=sum(len(c['secs']) for c in W)
     parts.append(f'''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">📘</div>
 <h1>《西敏信仰告白》逐章精解</h1></section>''')
+    parts.append(mark_strip())
     parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
     parts.append(icmap.wcf_map())
     guide_parts=[]
@@ -120,7 +122,7 @@ def build_wcf():
 # ================= Catechisms =================
 def qa_card(doc,u):
     ann=q_annot(doc,u['q'])
-    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span class="qt">{fmt(u['ques'])}</span></div><div class="a ansbody">{fmt(u['ans'])}</div>{qa_meta_details(u['refs'],ann)}</div>'''
+    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span class="qt">{mark_ws(fmt(u['ques']),'ques')}</span></div><div class="a ansbody">{mark_ws(fmt(u['ans']),'ans')}</div>{qa_meta_details(u['refs'],ann)}</div>'''
 def build_cat(doc):
     data=D[doc]; groups=WSC_GROUPS if doc=='wsc' else WLC_GROUPS
     Q={u['q']:u for u in data}
@@ -143,6 +145,7 @@ def build_cat(doc):
   C --> C1["📜 道德律 91-97"] --> C2["🔟 十诫 98-148"] --> C3["⚖️ 罪与出路 149-153"] --> C4["💧 道与圣礼 154-177"] --> C5["🙏 祷告 178-196"]'''
         img='covenant.webp'
     parts=[f'''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/{img})"><div class="shine"></div><div class="floaty">{'📙' if doc=='wsc' else '📗'}</div><h1>{h1}</h1></section>''']
+    parts.append(mark_strip())
     parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
     parts.append(icmap.catechism_map(doc,groups))
     LAST_BELIEVE=38 if doc=='wsc' else 90
@@ -174,7 +177,11 @@ def build_cat(doc):
       +'<div class="card rv"><h3 style="margin-top:0">📊 各板块问数（点击跳转）</h3>'+bars([(f"{g['r'][0]}–{g['r'][1]} {g['title']}",g['r'][1]-g['r'][0]+1,f"var(--c-{g['cat']})",f"#g{g['r'][0]}") for g in groups],cls='rv')+'</div></div>')
     parts.append(ref_fix_srcnote([n for n in _REF_NOTES if n.upper().startswith(doc.upper())]))
     cat_bottom=f'''<div class="card bottom-info"><p>{intro}</p><div class="bottom-chips"><span class="chip">📎 附证明经文</span><span class="chip">已背：<b data-count="{doc}-">0</b> / {len(data)}</span></div></div>'''
-    open(OUT+f'{doc}.html','w').write(page(f'{doc}.html',title,'\n'.join(parts),js=MERMAID_JS,bottom=cat_bottom))
+    out_fn = 'index.html' if doc=='wsc' else f'{doc}.html'
+    open(OUT+out_fn,'w').write(page(out_fn,title,'\n'.join(parts),js=MERMAID_JS,bottom=cat_bottom))
+    if doc=='wsc':
+        redir='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>西敏小要理问答 · 正在跳转…</title><meta http-equiv="refresh" content="0; url=index.html"><script>location.replace("index.html"+location.search+location.hash);</script></head><body><p>正在前往 <a href="index.html">1.1 小要理问答（WSC）</a>…</p></body></html>'
+        open(OUT+'wsc.html','w').write(redir)
 # ================= Recite =================
 def build_recite():
     W=D['wcf']
@@ -183,11 +190,11 @@ def build_recite():
         items=[x for x in D[doc]]
         return ''.join(f'<h3 class="h rqh" id="r-{doc}-c{i+1}" data-toc="第{i+1}–{min(i+10,len(items))}问">第{i+1}–{min(i+10,len(items))}问</h3>'+lzb(_cat(doc,items[i:i+10])) for i in range(0,len(items),10))
     def _cat(doc,items):
-        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{fmt(u["ques"])}</span></div><div class="a ansbody">{fmt(u["ans"])}</div>{qa_meta_details(u["refs"])}</div>' for u in items)
+        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{mark_ws(fmt(u["ques"]),'ques')}</span></div><div class="a ansbody">{mark_ws(fmt(u["ans"]),'ans')}</div>{qa_meta_details(u["refs"])}</div>' for u in items)
     wsc_groups=''.join(f'<h3 class="h" data-toc="小要理 {g["r"][0]}–{g["r"][1]} {g["title"]}">第{g["r"][0]}–{g["r"][1]}问 · {g["title"]}</h3>' for g in WSC_GROUPS)
     body=f'''<section class="hero"><div class="shine"></div><div class="floaty">🎙️</div><h1> 干净阅读版 · 背诵模式</h1>
 <p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、展开或收起证明经文。</p></section>
-{h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
+{mark_strip()}{h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
 <div class="recite-bar" id="rbar">
  <div class="rbar-main">
   <select id="rDoc"><option value="wsc">📙 小要理问答（107）</option><option value="wlc">📗 大要理问答（196）</option><option value="wcf">📘 信仰告白（33章）</option></select>

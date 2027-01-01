@@ -236,7 +236,7 @@ def compare_map(mx):
     n0=len(items); ti=[]
     for nm,e,(c,sct),lq,sq in [(t[0],t[1],t[2],t[3],t[4]) for t in TOPICS]:
         g=[]
-        for lab,h,col in ((f'WCF {c}.{sct}',f'wcf.html#c{c}','var(--a1)'),(f'WLC {lq}',f'wlc.html#q{lq}','var(--a2)'),(f'WSC {sq}',f'wsc.html#q{sq}','var(--a3)')):
+        for lab,h,col in ((f'WCF {c}.{sct}',f'wcf.html#c{c}','var(--a1)'),(f'WLC {lq}',f'wlc.html#q{lq}','var(--a2)'),(f'WSC {sq}',f'index.html#q{sq}','var(--a3)')):
             g.append(len(items)); items.append(dict(h=h,n=lab.split()[1],e={'WCF':'📘','WLC':'📗','WSC':'📙'}[lab[:3]],s=lab.split()[0],f=f'{nm} · {lab}',c=col,k=lab))
         ti.append((nm,'同一教义 · 三种密度','var(--a1)',g,e))
     si=[]
@@ -372,7 +372,7 @@ def index_map(pages):
     from content_more import WSC_GROUPS, WLC_GROUPS
     items=[]; pi={}
     for i,(fn,e,nm) in enumerate(pages,1):
-        pi[fn]=len(items); items.append(dict(h=fn if fn!='index.html' else '#p-start',n='',e=e,s=nm,f=nm,c='var(--a1)' if i<=6 else 'var(--a2)',k=nm))
+        pi[fn]=len(items); items.append(dict(h=fn if fn!='ws.html' else '#p-core-docs',n='',e=e,s=nm,f=nm,c='var(--a1)' if i<=6 else 'var(--a2)',k=nm))
     si=[]
     for i,(id_,e,nm) in enumerate(IDX_SECS,1):
         si.append(len(items)); items.append(dict(h=f'#{id_}',n=i,e=e,s=nm,f=nm,c='var(--a3)',k=nm))
@@ -382,9 +382,9 @@ def index_map(pages):
     for doc,G,short,e,nm in (('wsc',WSC_GROUPS,WSC_SHORT,'📙','小要理问答'),('wlc',WLC_GROUPS,WLC_SHORT,'📗','大要理问答')):
         ix=[]
         for g,sh in zip(G,short):
-            ix.append(len(items)); items.append(dict(h=f'{doc}.html#g{g["r"][0]}',n=f'{g["r"][0]}–{g["r"][1]}',e=g['icon'],s=sh,f=g['title'],c=_cat_col(g),k=sh))
+            ix.append(len(items)); items.append(dict(h=f'{"index" if doc=="wsc" else doc}.html#g{g["r"][0]}',n=f'{g["r"][0]}–{g["r"][1]}',e=g['icon'],s=sh,f=g['title'],c=_cat_col(g),k=sh))
         gb.append((nm,f'{len(G)}个主题板块','var(--a3)' if doc=='wsc' else 'var(--a2)',ix,e))
-    path=[('入门','先读小要理问答：最短、最易记','var(--a3)',[pi['wsc.html']],'1️⃣'),('展开','再读大要理问答：更详尽','var(--a2)',[pi['wlc.html']],'2️⃣'),
+    path=[('入门','先读小要理问答：最短、最易记','var(--a3)',[pi['index.html']],'1️⃣'),('展开','再读大要理问答：更详尽','var(--a2)',[pi['wlc.html']],'2️⃣'),
           ('体系','最后读信仰告白：精确完整','var(--a1)',[pi['wcf.html']],'3️⃣'),('背景与对照','历史 · 地图集 · 深度对比 · 信经','var(--a1)',[pi[x] for x in ('history.html','atlas.html','compare.html','creeds.html')],'4️⃣'),
           ('内化','背诵版 · 记忆训练','var(--a2)',[pi[x] for x in ('recite.html','memory.html')],'5️⃣')]
     legend=[('页面','var(--a1)'),('学习工具','var(--a2)'),('本页板块','var(--a3)')]

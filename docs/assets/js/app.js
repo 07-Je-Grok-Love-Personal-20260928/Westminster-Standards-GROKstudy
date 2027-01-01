@@ -27,12 +27,16 @@ const GLASS_OK=()=>!RM&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.suppor
 const OPTS={motion:{get:()=>LS.get('motion','on')!=='off',set:v=>{LS.set('motion',v?'on':'off');root.classList.toggle('no-motion',!v);applyGlass()}},
   glass:{get:()=>LS.get('glass','on')!=='off',set:v=>{LS.set('glass',v?'on':'off');applyGlass()}},
   compact:{get:()=>LS.get('compact','off')==='on',set:v=>{LS.set('compact',v?'on':'off');root.classList.toggle('compact',v)}},
-  skim:{get:()=>root.classList.contains('skim'),set:v=>{root.classList.toggle('skim',v);v&&OPTS.cloze.get()&&OPTS.cloze.set(false)}},
-  cloze:{get:()=>root.classList.contains('cloze'),set:v=>{root.classList.toggle('cloze',v);if(!v)$$('.rev').forEach(e=>e.classList.remove('rev'));v&&OPTS.skim.get()&&OPTS.skim.set(false)}}};
+  cloze:{get:()=>root.classList.contains('cloze'),set:v=>{root.classList.toggle('cloze',v);if(!v)$$('.rev').forEach(e=>e.classList.remove('rev'));if(v&&root.dataset.mark==='off')applyMark('memory')}}};
+function applyMark(m){const valid=['full','logic','memory','off'];const v=valid.includes(m)?m:'full';root.dataset.mark=v;LS.set('mark',v);
+  $$('button[data-mark]').forEach(b=>{const on=b.dataset.mark===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  if(v==='off'&&OPTS.cloze.get()){OPTS.cloze.set(false);syncOpts();}}
+applyMark(LS.get('mark','full'));
 function applyGlass(){root.classList.toggle('glass',GLASS_OK()&&OPTS.glass.get()&&OPTS.motion.get())}
 function syncOpts(){$$('[data-opt]').forEach(b=>{const o=OPTS[b.dataset.opt];if(o){const on=o.get();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(b&&OPTS[b.dataset.opt]){const o=OPTS[b.dataset.opt];o.set(!o.get());syncOpts();return}
-  if(root.classList.contains('cloze')){const m=e.target.closest('main :is(mark,.u-key,.m-blue,.m-green,.hl-date)');if(m){m.classList.toggle('rev');e.preventDefault()}}},true);
+document.addEventListener('click',e=>{const mb=e.target.closest('button[data-mark]');if(mb){applyMark(mb.dataset.mark);return}
+  const b=e.target.closest('[data-opt]');if(b&&OPTS[b.dataset.opt]){const o=OPTS[b.dataset.opt];o.set(!o.get());syncOpts();return}
+  if(root.classList.contains('cloze')){const m=e.target.closest('main :is(.mk-core,.mk-term,.mk-duty,.mk-key,mark,.u-key,.m-blue,.m-green,.hl-date)');if(m){m.classList.toggle('rev');e.preventDefault()}}},true);
 applyGlass();
 syncOpts();
 /* popovers */
@@ -75,7 +79,7 @@ tocBox?.addEventListener('click',e=>{
       else if(lv===3) n.open=(n.d<=1&&n.kids.length>0);
       else n.open=n.kids.length>0;
     });
-    $('.toclv button[data-lv]',tocBox).forEach(x=>x.setAttribute('aria-pressed',x===lvBtn?'true':'false'));
+    $$('.toclv button[data-lv]',tocBox).forEach(x=>x.setAttribute('aria-pressed',x===lvBtn?'true':'false'));
     holdOpen=(lv<=2);
     renderToc();
     return;
