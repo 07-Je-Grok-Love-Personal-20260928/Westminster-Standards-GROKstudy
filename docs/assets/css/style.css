@@ -127,7 +127,7 @@ main{min-width:0;padding:22px clamp(12px,3vw,44px) 80px}
 /* hero */
 .hero{background-color:color-mix(in srgb,var(--a1) 55%,#0b1020);position:relative;border-radius:28px;padding:clamp(26px,5vw,64px);overflow:hidden;color:#fff;background:var(--hero-grad);background-size:cover;background-position:center;box-shadow:var(--shadow);isolation:isolate}
 .hero h1{font-family:var(--serif);font-size:clamp(28px,5vw,56px);line-height:1.22;margin:0 0 12px;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.hero p{font-size:clamp(15px,1.6vw,19px);opacity:.95;max-width:62em}
+.hero p{font-size:clamp(15px,1.6vw,19px);opacity:.95;max-width:none}
 .hero a{color:#fde68a}
 .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);font-size:13px}
@@ -166,7 +166,7 @@ html[data-theme=dark] .card::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.0
 b,strong{font-weight:700}
 mark,.hl{background:linear-gradient(transparent 42%,var(--hl) 42%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .c-term,.key{color:var(--term);font-weight:650}
-.u-bib{text-decoration:underline solid var(--bib);text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:nowrap}
+.u-bib{text-decoration:underline solid var(--bib);text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:normal}
 .u-cmp{text-decoration:underline dashed var(--cmp);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .u-err,.hard{text-decoration:underline wavy var(--err);text-decoration-thickness:1.2px;text-underline-offset:4px;text-decoration-skip-ink:none}
 .c-ref{display:inline-block;font-size:.84em;line-height:1.5;padding:0 6px;border-radius:6px;background:var(--refbg);color:var(--ref);white-space:nowrap;font-weight:650}
@@ -414,8 +414,8 @@ html[data-theme=dark]{--neg:#fca5a5;--sum:color-mix(in srgb,var(--a3) 55%,#fff)}
 /* ===== v3.1 typography ===== */
 html{text-autospace:normal;text-spacing-trim:normal;font-kerning:normal;-webkit-text-size-adjust:100%}
 body{letter-spacing:.012em;font-feature-settings:"palt" 0}
-p,li,.callout,.qa .a,.src,.ansbody{text-wrap:pretty;hanging-punctuation:allow-end}
-h1,h2,h3,.navcard h3,.qa .q{text-wrap:balance}
+p,li,.callout,.qa .a,.src,.ansbody{text-wrap:wrap;hanging-punctuation:allow-end;overflow-wrap:break-word}
+h1,h2,h3,.navcard h3,.qa .q,.qa .q .qt{text-wrap:wrap}
 .card p,.callout p{margin:.55em 0}
 .callout{line-height:1.86}
 .src{line-height:2.02;letter-spacing:.02em}
@@ -947,3 +947,84 @@ details.qa-meta.ch-meta .qm-body .grid{margin:0}
 .foot .foot-brand .brand .t small{display:block!important}
 
 .fab-ic{font-size:16px;letter-spacing:2px;font-weight:900}
+
+/* ========== v4.0: Full-width horizontal text flow + Multi-mode semantic marking + TOC level polish ========== */
+main{padding:18px clamp(10px,1.8vw,24px) 80px}
+.wrap{width:100%;max-width:none;margin:0}
+details.grp>.dbody{padding:10px 12px}
+.qa{padding:14px 16px}
+.qa .q{padding:8px 12px;gap:10px}
+.qa .q .qt{flex:1 1 0;min-width:0;width:auto}
+.qa .a{padding:6px 4px 2px 6px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+@media(max-width:600px){
+  main{padding:14px 8px 76px}
+  details.grp>.dbody{padding:8px 6px}
+  .dbody.src{padding:10px 8px}
+  .qa{padding:12px 10px;border-radius:14px}
+  .qa .q{padding:7px 9px;gap:8px;flex-wrap:nowrap}
+  .qa .q .n{min-width:34px;height:24px;padding:0 6px;font-size:12px;border-radius:7px}
+  .qa .q .qt{flex:1 1 0;min-width:0}
+  .qa .a{padding:5px 2px 2px 2px}
+  .card{padding:14px 12px}
+}
+
+/* TOC level buttons active state */
+.toclv button[aria-pressed="true"]{background:var(--a1);color:#fff;border-color:var(--a1);font-weight:700}
+
+/* Compact inline marking mode switcher strip */
+.mark-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 6px;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px -6px rgba(15,23,42,.1)}
+.mark-strip .ms-lbl{font-size:12.5px;font-weight:750;color:var(--muted);margin-right:2px;white-space:nowrap}
+.mark-strip button{border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.35;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,transform .12s}
+.mark-strip button:hover{border-color:var(--a1);color:var(--a1)}
+.mark-strip button.on,.mark-strip button[aria-pressed="true"]{background:var(--a1);color:#fff;border-color:var(--a1)}
+.mark-strip button.ms-cloze{margin-left:auto}
+@media(max-width:600px){
+  .mark-strip{padding:7px 8px;gap:5px}
+  .mark-strip button{padding:4px 8px;font-size:12px}
+  .mark-strip button.ms-cloze{margin-left:0}
+}
+
+/* Unified Multi-Mode Semantic Marking System (100% crisp text, NEVER dims non-marked text!) */
+.mk-core,.mk-term,.mk-logic,.mk-duty,.mk-key{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:normal}
+
+/* Mode 1: FULL (精读全标 · 默认开启) */
+.mk-core{background:linear-gradient(transparent 34%,color-mix(in srgb,var(--hl) 88%,transparent) 34%,color-mix(in srgb,var(--hl) 88%,transparent) 93%,transparent 93%);color:inherit;font-weight:620;padding:0 2px;border-radius:3px}
+.mk-term{color:var(--term);background:color-mix(in srgb,var(--a1) 11%,transparent);padding:0 3px;border-radius:4px;font-weight:680}
+.mk-logic{color:var(--a2);font-weight:720;border-bottom:1.5px solid color-mix(in srgb,var(--a2) 52%,transparent);padding:0 1px}
+.mk-duty{text-decoration:underline wavy color-mix(in srgb,var(--a3) 82%,transparent);text-decoration-thickness:1.4px;text-underline-offset:4px;font-weight:560}
+.mk-key{text-decoration:underline double var(--a1);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:640}
+html[data-theme=dark] .mk-term{background:color-mix(in srgb,var(--a1) 20%,transparent)}
+html[data-theme=dark] .mk-logic{border-bottom-color:color-mix(in srgb,var(--a2) 68%,transparent)}
+
+/* Mode 2: LOGIC (逻辑骨架) — emphasizes causal/contrast/structure, quiets extra color noise */
+html[data-mark="logic"] .mk-logic{background:color-mix(in srgb,var(--a2) 17%,transparent);color:var(--a2);padding:0 4px;border-radius:5px;border-bottom:2px solid var(--a2);font-weight:750}
+html[data-mark="logic"] .mk-key,html[data-mark="logic"] .u-key{background:color-mix(in srgb,var(--a1) 12%,transparent);padding:0 3px;border-radius:4px;text-decoration:underline double var(--a1);text-underline-offset:4px}
+html[data-mark="logic"] .mk-core{background:none;border-bottom:2px solid color-mix(in srgb,var(--a1) 45%,transparent);font-weight:600;padding:0 1px}
+html[data-mark="logic"] .mk-term,html[data-mark="logic"] .c-term{background:none;color:inherit;font-weight:600;padding:0}
+html[data-mark="logic"] .mk-duty,html[data-mark="logic"] .m-blue,html[data-mark="logic"] .m-green,html[data-mark="logic"] mark{background:none;text-decoration:none;font-weight:inherit}
+
+/* Mode 3: MEMORY (背诵抓手) — highlights core thesis + doctrinal anchors + action verbs */
+html[data-mark="memory"] .mk-core,html[data-mark="memory"] mark{background:linear-gradient(transparent 28%,var(--hl) 28%,var(--hl) 94%,transparent 94%);font-weight:680;padding:0 3px;border-radius:4px}
+html[data-mark="memory"] .mk-term,html[data-mark="memory"] .c-term{background:color-mix(in srgb,var(--a1) 16%,transparent);color:var(--term);padding:0 4px;border-radius:5px;font-weight:720}
+html[data-mark="memory"] .mk-duty{background:color-mix(in srgb,var(--a3) 14%,transparent);padding:0 3px;border-radius:4px;text-decoration:underline solid var(--a3);text-underline-offset:3px;font-weight:650}
+html[data-mark="memory"] .mk-logic{background:none;border:none;color:inherit;font-weight:inherit;padding:0}
+html[data-mark="memory"] .hl-place,html[data-mark="memory"] .hl-person,html[data-mark="memory"] .u-bib{text-decoration:none;border:none;color:inherit}
+
+/* Mode 4: OFF (纯净无标) — 100% pure, unadorned text */
+html[data-mark="off"] :is(.mk-core,.mk-term,.mk-logic,.mk-duty,.mk-key,mark,.hl,.c-term,.key,.m-blue,.m-green,.u-key,.u-cmp,.u-bib,.c-ref,.c-neg,.hl-date,.hl-place,.hl-person,.q-src,.q-sum){
+  background:none!important;color:inherit!important;font-weight:inherit!important;
+  text-decoration:none!important;border:none!important;padding:0!important;box-shadow:none!important;
+}
+html[data-mark="off"] .c-neg::before{display:none!important}
+
+/* Cloze self-test (only blanks core hooks; surrounding text stays 100% crisp) */
+html.cloze main .wrap :is(.mk-core,.mk-term,.mk-duty,.mk-key,mark,.u-key,.m-blue,.m-green,.hl-date):not(.rev){
+  color:transparent!important;background:color-mix(in srgb,var(--a1) 16%,var(--card2))!important;
+  border-radius:5px;text-decoration-color:transparent!important;border-bottom-color:transparent!important;
+  cursor:pointer;box-shadow:inset 0 -2px 0 var(--a1);
+}
+html.cloze main .wrap :is(.mk-core,.mk-term,.mk-duty,.mk-key,mark,.u-key,.m-blue,.m-green,.hl-date):not(.rev) *{
+  color:transparent!important;background:none!important;text-decoration-color:transparent!important;
+}

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v3.9'; DATE='2026-12-31'
+VERSION='v4.0'; DATE='2026-12-31'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
   ('①','📘','WS',[
-    ('1.1','wsc.html','📙','小要理问答（WSC）','107问·10板块精解'),
+    ('1.1','index.html','📙','小要理问答（WSC）','107问·10板块精解'),
     ('1.2','wlc.html','📗','大要理问答(WLC)','196问·15板块精解'),
     ('1.3','wcf.html','📜','信仰告白（WCF）','33章全文·逐章精解'),
-    ('1.4','index.html','📘','威斯敏斯特标准(WS)','核心全景·三份文件·圣约架构'),
+    ('1.4','ws.html','📘','威斯敏斯特标准(WS)','核心全景·三份文件·圣约架构'),
   ]),
   ('②','⚖️','专题与对比',[
     ('2.1','covenant.html','🤝','圣约与敬拜','三约·律法与福音·规范原则'),
@@ -103,6 +103,16 @@ def _post(s,app=False):
         parts[i]=NEGRE.sub(ng,p)
     s=''.join(parts)
     s=_wrapq(s,'“','”','q-src',220); s=_wrapq(s,'「','」','q-sum',60)
+    # v4.0: highlight logical connectors in commentary plain segments
+    _LRE=re.compile(r'因此|所以|因为|因着|以致|故此|借着|凭着|唯独|唯有|只有|并非|不是|而是|乃是|不仅|不但|而且|并且|然而|但是|首先|其次|最后|第一|第二|第三|一方面|另一方面')
+    _p2=re.split(r'(<[^>]+>)',s); _d2=0
+    for _i,_t in enumerate(_p2):
+        if _t.startswith('<'):
+            if re.match(r'<(span|mark|b|a|sup|code)\b',_t): _d2+=1
+            elif re.match(r'</(span|mark|b|a|sup|code)>',_t): _d2=max(0,_d2-1)
+        elif _d2==0 and _t:
+            _p2[_i]=_LRE.sub(lambda m:f'<span class="mk-logic">{m.group(0)}</span>',_t)
+    s=''.join(_p2)
     if app:
         m=re.match(r'((?:(?!<(?:p|ul|ol|li|br|div|table)\b)[^。！])*?[。！])',s,flags=re.S)
         if m and _balanced(m.group(1)) and 6<len(re.sub('<[^>]+>','',m.group(1)))<120:
@@ -140,7 +150,7 @@ def mk(s, cmp=False, app=False):
                 tok=''.join(p if p.startswith('<') else CMP.sub(lambda m:f'<span class="u-cmp">{m.group(1)}</span>' if len(m.group(1))>5 else m.group(1),p) for p in parts)
         out.append(tok)
     return _post(''.join(out),app)
-BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
+BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';d.dataset.mark=g('mark')||'full';if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
 MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
 BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文或括号中的经文出处（如“罗9:11”“罗8:28-30”）即可弹出对应经文，再次点击该出处或点击空白处/✕即可关闭。'
   '全站经文默认使用<b>《中文和合本修订版》（和合本 2010 / RCUV）</b>，© 2006, 2010 香港圣经公会；极少数未收录节次自动回退至 1919 年官话和合本（公有领域）。'
@@ -162,8 +172,20 @@ def srcnotes(fn,body):
     items=notes+([cat_lg] if cat_lg else [])+[common]+([BIBLE_NOTE] if 'class="vr"' in body else [])+tail
     li=''.join(f'<li>{x}</li>' for x in items)
     return body+f'''<section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（{len(items)} 条）</span></summary><ol class="sn-l">{li}</ol></details></section>'''
+def mark_strip():
+    return ('<div class="mark-strip" role="group" aria-label="全文标记体系">'
+      '<span class="ms-lbl">🖍️ 标记</span>'
+      '<button type="button" data-mark="full" aria-pressed="true">✨ 精读全标</button>'
+      '<button type="button" data-mark="logic" aria-pressed="false">🧭 逻辑骨架</button>'
+      '<button type="button" data-mark="memory" aria-pressed="false">🧠 背诵抓手</button>'
+      '<button type="button" data-mark="off" aria-pressed="false">⬜ 纯净无标</button>'
+      '<button type="button" class="ms-cloze" data-opt="cloze" aria-pressed="false">🙈 遮挡自测</button>'
+      '</div>')
 def page(fn,title,body,head='',js='',desc='',bottom=''):
     from toc import outline
+    if fn in ('ws.html','memory.html','guide.html','history.html','compare.html','covenant.html','atlas.html','sources.html'):
+        from markup import mark_page_prose
+        body=mark_page_prose(body)
     import verses; body=verses.link(fn,body)
     body=srcnotes(fn,body)
     body,tocdata=outline(fn,body)
@@ -184,7 +206,7 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
         gjs=''
     js=(js or '')+gjs
     return f'''<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="aurora">
+<html lang="zh-CN" data-theme="light" data-palette="aurora" data-mark="full">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -213,12 +235,22 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
   <h4>🌗 明暗</h4><div class="seg" id="modeSeg"><button data-mode="light">☀️ 浅色</button><button data-mode="dark">🌙 深色</button><button data-mode="auto">🖥️ 跟随系统</button></div>
   <h4>⚙️ 体验</h4><div class="seg" id="optSeg"><button data-opt="motion">✨ 动画效果</button><button data-opt="glass">🧊 毛玻璃</button><button data-opt="compact">📐 紧凑边距</button></div>
   <p class="muted small" style="margin-top:4px">「紧凑边距」仅在手机宽度（≤420px）把外边距收到约 6–8px；默认关闭。</p>
-  <h4>🖍️ 读与背</h4><div class="lgmodes"><button data-opt="skim">🔦 重点模式<small>只亮标注，快速复习</small></button><button data-opt="cloze">🙈 遮挡背诵<small>荧光/定义/日期变空格，点一下揭晓</small></button></div>
+  <h4>🖍️ 全文标记系统（不暗化正文 · 一键切换/关闭）</h4>
+  <div class="seg" id="markSeg"><button type="button" data-mark="full">✨ 精读全标</button><button type="button" data-mark="logic">🧭 逻辑骨架</button><button type="button" data-mark="memory">🧠 背诵抓手</button><button type="button" data-mark="off">⬜ 纯净无标</button></div>
+  <div class="lgmodes" style="margin-top:8px"><button type="button" data-opt="cloze">🙈 遮挡背诵<small>仅遮挡核心重点与锚点，上下文保持清晰，点一下揭晓</small></button></div>
   <details class="tp-leg">
     <summary>🖊 标注系统（全站统一）</summary>
     <div class="tp-leg-body">
-      <ul class="lglist">{lg}</ul>
-      <h4>🧠 用标注记忆：三遍法</h4><ol class="lgsteps"><li><b>读</b>：先只看<mark>黄色荧光</mark>与<span class="u-key">双下划线</span>，抓结论与论证。</li><li><b>扫</b>：开「🔦 重点模式」，只读彩色标注，30 秒复述本节。</li><li><b>背</b>：开「🙈 遮挡背诵」，先说出空格内容，再点开核对。</li></ol>
+      <ul class="lglist">
+        <li class="lgh">WS 正文与全站逻辑标记（默认全标 · 不暗化正文）</li>
+        <li><span class="lgx"><span class="mk-core">核心定义/主旨</span></span><span>问答与条文的本质结论、核心定义句</span></li>
+        <li><span class="lgx"><span class="mk-term">神学锚点</span></span><span>关键教义概念（三位一体、恩典之约、称义、三职等）</span></li>
+        <li><span class="lgx"><span class="mk-logic">逻辑骨架</span></span><span>因果/转折/序数连接词（因为、所以、唯独、不是…而是、一、二…）</span></li>
+        <li><span class="lgx"><span class="mk-duty">本分/动词</span></span><span>核心命令与回应动作（荣耀、喜乐、信靠、顺服、敬拜、治死）</span></li>
+        <li><span class="lgx"><span class="mk-key">对比/强调</span></span><span>正反对照与关键论证转折句</span></li>
+        {lg}
+      </ul>
+      <h4>🧠 用标注记忆：三遍法</h4><ol class="lgsteps"><li><b>读</b>：先只看<mark>黄色荧光</mark>与<span class="u-key">双下划线</span>，抓结论与论证。</li><li><b>理</b>：切到「🧭 逻辑骨架」或「🧠 背诵抓手」，顺着因果连接词与神学锚点 30 秒复述结构；需纯粹阅读可随时切「⬜ 纯净无标」。</li><li><b>背</b>：开「🙈 遮挡背诵」，先说出空格内容，再点开核对。</li></ol>
       <h4>🧩 提示框</h4><ul class="lglist two">{lc}</ul>
     </div>
   </details>

@@ -1,18 +1,26 @@
-# Westminster-Standards-20261231-v3.9-GROKstudy
+# Westminster-Standards-20261231-v4.0-GROKstudy
 
-**威斯敏斯特标准-20261231-v3.9-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.9 进一步精简顶栏与正文阅读流：顶栏品牌下沉至页脚、①组更名为「WS」并重排 1.1–1.4、标注系统收进主题面板、1.1–1.3 标题后直入图标记忆地图（主题分组居首）与正文、全站移除 ☆ 标记并将每问/每节的经文引用、逐问要点与常见误解合并为默认折叠。
+**威斯敏斯特标准-20261231-v4.0-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v4.0 重点修复左侧目录 3 级展开并将网站首页设为 1.1 小要理问答（WSC）；重构全站不暗化正文的多模式语义视觉标记体系（支持精读全标 / 逻辑骨架 / 背诵抓手 / 纯净无标一键切换及遮挡自测，重点覆盖 ① WS 1.1–1.4 与 ④ 背诵与记忆 4.1–4.2 及全站各页）；彻底消除提前换行问题，让电脑、平板与手机端正文横向自然铺满。
 
-## 🌐 在线访问（v3.9，当前版本）
+## 🌐 在线访问（v4.0，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261231-v3-9-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261231-v3-9-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261231-v4-0-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261231-v4-0-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.9-20261231
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v4.0-20261231
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v4.0 版本说明（2026-12-31）
+
+1. **修复左侧目录「3级」展开并调整首页为 1.1 小要理问答（WSC）**：修复 `docs/assets/js/app.js` 中目录层级按钮误用 `$`（仅返回单个节点）导致点击 `1级/2级/3级/全部` 抛出异常无法重绘的缺陷，改用 `$$` 并高亮激活层级（实测首页 WSC 1级=5 → 2级=16 → 3级=125，WLC 5→21→219，WCF 10→44→217，WS 4→13→25）；将网站首页 `index.html` 直接设为 **1.1 小要理问答（WSC）**，原全景页迁至 `ws.html`（**1.4 威斯敏斯特标准(WS)**，保留底部完整体系说明），原 `wsc.html` 保留无感重定向（兼容 `#q1` 等锚点）并同步更新全站内链（0 断链）。
+2. **重构全站多模式语义视觉标记体系（不暗化正文 · 可开可关可切换）**：彻底取代旧版暗化非重点正文的模式，新建 `generator/markup.py` 为西敏三份文件正文（WSC 107 问、WLC 196 问、WCF 33 章 172 节）、背诵版（3,128 处）、记忆训练（209 处）、WS 总览（60 处）及全站解读页面精准注入五层语义标记（核心定义/主旨、神学锚点、逻辑连接词与序数骨架、本分动词、对比转折），100% 保持原文逐字无损；提供 **✨ 精读全标（默认）/ 🧭 逻辑骨架 / 🧠 背诵抓手 / ⬜ 纯净无标** 四套体系一键切换（顶栏主题面板与正文上方快捷条同步生效，`localStorage` 持久化）并保留 **🙈 遮挡自测**（点按揭晓，上下文始终清晰）。
+3. **彻底修复提前换行，实现全站横向自然铺满**：移除导致中文正文与问题提前折行的 `text-wrap: balance` 与 `text-wrap: pretty`，解除 `main` / `.hero p` / 嵌套 `details.grp > .dbody` 与 `.qa` 的冗余内边距和过窄限制，确保所有语义标记均为 `display: inline`（支持跨行自然折行）。实测桌面 1440px 与手机 390px 下 `.wrap/main` 占比 ≥ 95.8%，`.ansbody` 与 `.qt` 横向占满卡片有效宽度 100%。
+
+**QA**：`audit.py` 维持已知 45 处引文非匹配（0 新增不一致）；Playwright 多端多主题检查 13 页 × 6 组（1440 浅/深、768 浅、390 浅/深、360 浅 = **78 次加载**）加目录 1/2/3/全部展开、四套标记模式切换、遮挡自测与经文弹窗开关实测，JS 错误 0、横向溢出 0、断链 0、☆ 标记 0、目录 ✅ 0。
 
 ### ✨ v3.9 版本说明（2026-12-31）
 

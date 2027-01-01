@@ -24,7 +24,7 @@ def density():
     for name,ic,(c,s),lq,sq,notes in TOPICS:
         wt=_st(D['wcf'][c-1]['secs'][s-1]['text']); wt=re.sub(r'^[一二三四五六七八九十]+、','',wt)
         lu=D['wlc'][lq-1]; su=D['wsc'][sq-1]
-        cols=[('📘','WCF',f'{c}.{s}',f'wcf.html#c{c}',wt,'',notes[0],'var(--a1)'),('📗','WLC',str(lq),f'wlc.html#q{lq}',_st(lu['ans']),lu['ques'],notes[1],'var(--a2)'),('📙','WSC',str(sq),f'wsc.html#q{sq}',_st(su['ans']),su['ques'],notes[2],'var(--a3)')]
+        cols=[('📘','WCF',f'{c}.{s}',f'wcf.html#c{c}',wt,'',notes[0],'var(--a1)'),('📗','WLC',str(lq),f'wlc.html#q{lq}',_st(lu['ans']),lu['ques'],notes[1],'var(--a2)'),('📙','WSC',str(sq),f'index.html#q{sq}',_st(su['ans']),su['ques'],notes[2],'var(--a3)')]
         mx=max(len(x[4]) for x in cols)
         h='<div class="dens">'+''.join(f'<div class="dn" style="--c:{col}"><div class="dn-h"><span>{e} <b>{d} {r}</b></span><a class="c-ref" href="{href}">原文 →</a></div><div class="dn-bar" title="{len(t)} 字"><i style="--w:{len(t)/mx:.3f}"></i><em>{len(t)} 字</em></div>'
                                      +(f'<p class="dn-q">{esc(q)}</p>' if q else '')+f'<p class="dn-t q-src">“{esc(t)}”</p><p class="dn-n">🔎 {mk(esc(n))}</p></div>' for e,d,r,href,t,q,n,col in cols)+'</div>'

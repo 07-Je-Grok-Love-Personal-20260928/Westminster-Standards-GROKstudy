@@ -6,7 +6,7 @@
 "cuv": 3,
 "unresolved": []
 },
-"wsc": {
+"index": {
 "refs": 632,
 "unique": 569,
 "rcuv": 568,
@@ -34,7 +34,7 @@
 "cuv": 2,
 "unresolved": []
 },
-"index": {
+"ws": {
 "refs": 25,
 "unique": 23,
 "rcuv": 23,
