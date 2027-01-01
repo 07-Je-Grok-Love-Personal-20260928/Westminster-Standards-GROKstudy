@@ -69,7 +69,6 @@ def build_wcf():
     total_secs=sum(len(c['secs']) for c in W)
     parts.append(f'''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">📘</div>
 <h1>《西敏信仰告白》逐章精解</h1></section>''')
-    parts.append(mark_strip())
     parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
     parts.append(icmap.wcf_map())
     guide_parts=[]
@@ -146,7 +145,6 @@ def build_cat(doc):
   C --> C1["📜 道德律 91-97"] --> C2["🔟 十诫 98-148"] --> C3["⚖️ 罪与出路 149-153"] --> C4["💧 道与圣礼 154-177"] --> C5["🙏 祷告 178-196"]'''
         img='covenant.webp'
     parts=[f'''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/{img})"><div class="shine"></div><div class="floaty">{'📙' if doc=='wsc' else '📗'}</div><h1>{h1}</h1></section>''']
-    parts.append(mark_strip())
     parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
     parts.append(icmap.catechism_map(doc,groups))
     LAST_BELIEVE=38 if doc=='wsc' else 90
@@ -193,9 +191,7 @@ def build_recite():
     def _cat(doc,items):
         return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{mark_ws(fmt(u["ques"]),'ques')}</span></div><div class="a ansbody">{mark_ws(fmt(u["ans"]),'ans',doc=doc,q=u["q"])}</div>{qa_meta_details(u["refs"])}</div>' for u in items)
     wsc_groups=''.join(f'<h3 class="h" data-toc="小要理 {g["r"][0]}–{g["r"][1]} {g["title"]}">第{g["r"][0]}–{g["r"][1]}问 · {g["title"]}</h3>' for g in WSC_GROUPS)
-    body=f'''<section class="hero"><div class="shine"></div><div class="floaty">🎙️</div><h1> 干净阅读版 · 背诵模式</h1>
-<p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、展开或收起证明经文。</p></section>
-{mark_strip()}{h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
+    body=f'''{h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
 <div class="recite-bar" id="rbar">
  <div class="rbar-main">
   <select id="rDoc"><option value="wsc">📙 小要理问答（107）</option><option value="wlc">📗 大要理问答（196）</option><option value="wcf">📘 信仰告白（33章）</option></select>
@@ -239,13 +235,11 @@ window.__pageInit=function(){
  if(location.hash.length>1){const t=(window.__findId||document.getElementById.bind(document))(decodeURIComponent(location.hash.slice(1)));if(t&&window.__goTo)requestAnimationFrame(()=>window.__goTo(t,false))}
 };
 </script>'''
-    recite_bottom='<div class="card bottom-info"><div class="bottom-chips"><span class="chip">信条已背 <b data-count="wcf-">0</b></span><span class="chip">大要理已背 <b data-count="wlc-">0</b>/196</span><span class="chip">小要理已背 <b data-count="wsc-">0</b>/107</span></div></div>'
+    recite_bottom='<div class="card bottom-info"><p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、展开或收起证明经文。</p><div class="bottom-chips"><span class="chip">信条已背 <b data-count="wcf-">0</b></span><span class="chip">大要理已背 <b data-count="wlc-">0</b>/196</span><span class="chip">小要理已背 <b data-count="wsc-">0</b>/107</span></div></div>'
     open(OUT+'recite.html','w').write(page('recite.html','干净阅读版 · 背诵模式',body,js=js,bottom=recite_bottom))
 # ================= Creeds & Three Forms (verbatim ccifellowship) =================
 def build_creeds():
-    parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/heidelberg1563.webp)"><div class="shine"></div><div class="floaty">📜</div><h1> 三大普世信经 · 三项联合信条（原文）</h1>
-<p>欧陆改革宗以这三大普世信经与三项联合信条为教义准则，本站以它们作为解读西敏标准的「对照坐标」。</p><p data-srcnote>本页全部原文<b>逐字取自</b> <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（中国改革宗教会），未作任何改动；仅为阅读排版而调整格式（段落、加粗标题、脚注经文排在条文之后）。</p>
-<div class="chips"><span class="chip">使徒信经</span><span class="chip">尼西亚信经</span><span class="chip">亚他那修信经</span><span class="chip">比利时信条 37条</span><span class="chip">海德堡要理问答 129问</span><span class="chip">多特信经 4项</span></div></section>''']
+    parts=[f'''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/heidelberg1563.webp)"><div class="shine"></div><div class="floaty">📜</div><h1>📜 三大普世信经 · 三项联合信条（原文）</h1></section>''']
     parts.append(h2('图标记忆地图：信经与三项联合信条','🗺️','icmap'))
     parts.append(icmap.creeds_map())
     parts.append(h2('结构总览','🗂️','structs'))
@@ -283,6 +277,8 @@ def build_creeds():
     parts.append(h2('讨论与复习','💬','discuss'))
     parts.append(CREEDS_DISCUSS)
     js='<script>window.__pageInit=function(){const b=document.getElementById("creedHide");let on=false;b.onclick=()=>{on=!on;document.body.classList.toggle("mode-hide",on)}}</script>'
-    open(OUT+'creeds.html','w').write(page('creeds.html','三大普世信经与三项联合信条（原文）','\n'.join(parts),js=js))
+    parts.append('<p data-srcnote>本页全部原文<b>逐字取自</b> <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（中国改革宗教会），未作任何改动；仅为阅读排版而调整格式（段落、加粗标题、脚注经文排在条文之后）。</p>')
+    creeds_bottom='<div class="card bottom-info"><p>欧陆改革宗以三大普世信经（使徒信经、尼西亚信经、亚他那修信经）与三项联合信条（比利时信条 37 条、海德堡要理问答 129 问、多特信经 4 项）为教义准则，本站以它们作为解读西敏标准的「对照坐标」。</p></div>'
+    open(OUT+'creeds.html','w').write(page('creeds.html','三大普世信经与三项联合信条（原文）','\n'.join(parts),js=js,bottom=creeds_bottom))
 if __name__=='__main__':
     build_wcf(); build_cat('wsc'); build_cat('wlc'); build_recite(); build_creeds(); print('docs ok')

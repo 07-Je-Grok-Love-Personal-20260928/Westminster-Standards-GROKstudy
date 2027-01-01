@@ -54,11 +54,7 @@ def proof_section():
 # ===================== INDEX =====================
 def build_index():
     b=[]
-    b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/assembly.webp)"><div class="shine"></div><div class="floaty">📘</div>
-<h1>威斯敏斯特标准</h1>
-<p>《威斯敏斯特信仰告白》（33章）、《大要理问答》（196问）与《小要理问答》（107问）：以<b>整本圣经</b>与<b>圣约神学</b>把握改革宗正统核心教义，并与<b>欧陆改革宗</b>三大普世信经及三项联合信条对照研读。</p>
-<div class="chips"><span class="chip">📜 信仰告白 33章</span><span class="chip">📗 大要理 196问</span><span class="chip">📙 小要理 107问</span><span class="chip">🤝 圣约与敬拜</span><span class="chip">📖 和合本修订版2010经文弹窗</span></div></section>''')
-    b.append(mark_strip())
+    b.append('''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/assembly.webp)"><div class="shine"></div><div class="floaty">📘</div><h1>📘 威斯敏斯特标准(WS)</h1></section>''')
     b.append('<div class="stats rv" style="margin-top:18px">'+''.join(f'<div class="stat"><div class="v">{v}</div><div class="k">{k}</div></div>' for v,k in [('1643','西敏会议开幕'),('5½年','全体会议时期'),('33','信仰告白章数'),('196','大要理问答'),('107','小要理问答'),('3','王国联合')])+'</div>')
     import re as _re
     strip=lambda t:_re.sub(r'⟦\d+⟧','',t)
@@ -192,13 +188,12 @@ def build_index():
     b.append(h2('从不同视角读','👓','lenses'))
     lenses=[('🏺','历史视角','把文件放回1640年代的战争、国会与盟约中：它们是「危机中的信仰告白」。'),('📚','圣经神学视角','跟随救赎历史的主线（创造—堕落—救赎—成全），看每一条教义在圣经故事中的位置。'),('🤝','圣约神学视角','以行为之约与恩典之约为骨架，理解律法与福音、旧约与新约、亚当与基督。'),('🏛️','系统神学视角','按「神论—人论—基督论—救恩论—教会论—末世论」检查体系的完整与一致。'),('🎶','敬拜视角','规范原则、安息日、圣礼、祷告：教义如何塑造主日。'),('👨‍👩‍👧','家庭与教育视角','要理问答原本就是为家庭与儿女写的：曼顿序言强调家长的教导责任。'),('⚖️','伦理与社会视角','大要理的十诫详解是一部完整的基督徒伦理学：家庭、经济、言语、心思。'),('🌏','华人教会视角','在没有基督教王国背景的处境中，学习区分永恒教义与17世纪的政治安排（如官员条款）。')]
     b.append('<div class="tbl rv"><table><thead><tr><th>视角</th><th>问什么</th></tr></thead><tbody>'+''.join(f'<tr><td><b>{i} {t}</b></td><td>{mk(d)}</td></tr>' for i,t,d in lenses)+'</tbody></table></div>')
-    ws_bottom='<div class="card bottom-info"><p>威斯敏斯特标准（Westminster Standards）是17世纪英国威斯敏斯特会议制定的改革宗信仰体系，主要由三份重要文件组成：《威斯敏斯特信仰告白》（Westminster Confession of Faith，WCF）、《威斯敏斯特大要理问答》（Westminster Larger Catechism，WLC）和《威斯敏斯特小要理问答》（Westminster Shorter Catechism，WSC）。其中，WCF系统阐述基督教信仰的核心教义，WLC以详细的问答形式深入解释信仰真理，WSC则以简明易懂的问答帮助信徒，特别是儿童和初信者，学习教义。三者相互补充，共同构成改革宗传统中重要的信仰教导与教义规范。</p></div>'
+    ws_bottom='<div class="card bottom-info"><p>以<b>整本圣经</b>与<b>圣约神学</b>把握改革宗正统核心教义，并与<b>欧陆改革宗</b>三大普世信经及三项联合信条对照研读。</p><p>威斯敏斯特标准（Westminster Standards）是17世纪英国威斯敏斯特会议制定的改革宗信仰体系，主要由三份重要文件组成：《威斯敏斯特信仰告白》（Westminster Confession of Faith，WCF）、《威斯敏斯特大要理问答》（Westminster Larger Catechism，WLC）和《威斯敏斯特小要理问答》（Westminster Shorter Catechism，WSC）。其中，WCF系统阐述基督教信仰的核心教义，WLC以详细的问答形式深入解释信仰真理，WSC则以简明易懂的问答帮助信徒，特别是儿童和初信者，学习教义。三者相互补充，共同构成改革宗传统中重要的信仰教导与教义规范。</p></div>'
     open(OUT+'ws.html','w').write(page('ws.html','威斯敏斯特标准(WS)','\n'.join(b),bottom=ws_bottom))
 # ===================== HISTORY =====================
 def build_history():
     b=[]
-    b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">🗺️</div><h1> 历史 · 地理 · 文化</h1>
-<p>时间线、故事线、互动地图、人物与派别、文化区域——还原1640年代伦敦西敏寺里那场长达五年半的神学会议的<b>真实背景</b>与<b>真实情境</b>。</p></section>''')
+    b.append('''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">⏳</div><h1>⏳ 历史 · 地理 · 文化</h1></section>''')
     b.append(h2('图标记忆地图：37 个事件','🗺️','icmap'))
     b.append(icmap.history_map())
     b.append(h2('西敏会议进程（1643–1649）','🎬','assembly'))
@@ -236,12 +231,12 @@ def build_history():
           ('🇨🇭 日内瓦/瑞士','加尔文、贝扎、布林格','学院与流亡者网络；圣经注释传统','英格兰/苏格兰改教者的神学母校')]
     b.append('<div class="tbl rv"><table><thead><tr><th>区域</th><th>政治与教会结构</th><th>敬虔与文化特征</th><th>与西敏标准的关系</th></tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{x}</td>' for x in r)+'</tr>' for r in rows)+'</tbody></table></div>')
     b.append(h2('讨论与复习','💬','discuss')); b.append(HISTORY_DISCUSS)
-    open(OUT+'history.html','w').write(page('history.html','历史 · 地理 · 文化','\n'.join(b)))
+    history_bottom='<div class="card bottom-info"><p>时间线、故事线、互动地图、人物与派别、文化区域——还原 1640 年代伦敦西敏寺里那场长达五年半的神学会议的<b>真实背景</b>与<b>真实情境</b>。</p></div>'
+    open(OUT+'history.html','w').write(page('history.html','历史 · 地理 · 文化','\n'.join(b),bottom=history_bottom))
 # ===================== ATLAS (v3.0) =====================
 def build_atlas():
     b=[]
-    b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/dort.webp)"><div class="shine"></div><div class="floaty">🧭</div><h1>历史地图集</h1>
-<p>八幅主题地图，每幅三种看法：<b>🎨 手绘示意图</b>（离线可用、动画路线）、<b>🎬 情景讲解</b>（动画情景图 + 分镜故事）、<b>🛰️ 实景地图</b>（14 个免密钥地图源测速择优、自动切换，另有永不失效的离线底图）。每幅图都配时间线、文化区域特征与事实来源。</p></section>''')
+    b.append('''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/dort.webp)"><div class="shine"></div><div class="floaty">🧭</div><h1>🧭 历史地图集</h1></section>''')
     n=sum(len(m['places']) for m in MAPS)
     b.append('<div class="stats rv" style="margin-top:18px">'+''.join(f'<div class="stat"><div class="v">{v}</div><div class="k">{k}</div></div>' for v,k in [(str(len(MAPS)),'主题地图'),(str(n),'标注地点'),('14','在线地图源 + 离线底图'),('1517','起点：维登堡'),('1643','西敏会议开幕'),('1885','改革宗信仰到朝鲜')])+'</div>')
     b.append('<nav class="mapnav rv" aria-label="地图目录">'+''.join(f'<a href="#map-{m["id"]}"><span>{m["icon"]}</span>{esc(m["title"].split("：")[0].split("（")[0])}</a>' for m in MAPS)+'</nav>')
@@ -262,7 +257,8 @@ def build_atlas():
              +callout('mem-pt','🧠 记忆钩子','<b>四个城市串一条线</b>：日内瓦（神学）→ 爱丁堡（盟约）→ 西敏（成文）→ 费城（北美采纳）。',raw=True)
              +callout('cov-pt','🤝 与圣约神学','从海德堡的乌尔西努、俄利维亚努，到西敏信条第7章「行为之约 / 恩典之约」，圣约神学沿着这张地图从欧陆走进不列颠。',raw=False)
              +'<details class="qa-meta"><summary>🚫 常见误解：西敏会议的性质</summary><div class="qm-body">'+callout('warn-pt','🚫 常见误解','西敏会议<span class="u-err">不是</span>教会会议，而是<b>国会召集的咨询机构</b>；西敏标准在英格兰只短暂生效，真正长久采用它的是苏格兰与后来的各地长老会。',raw=True)+'</div></details></div>')
-    open(OUT+'atlas.html','w').write(page('atlas.html','历史地图集 · 宗教改革到全球传播','\n'.join(b),desc='宗教改革在欧洲的传播、1640年代不列颠、伦敦西敏寺与耶路撒冷厅、西敏标准的全球传播、欧陆改革宗与长老会的地理分布：手绘示意图 + 实景地图 + 时间线 + 文化区域。'))
+    atlas_bottom='<div class="card bottom-info"><p>八幅主题地图，每幅三种看法：<b>🎨 手绘示意图</b>（离线可用、动画路线）、<b>🎬 情景讲解</b>（动画情景图 + 分镜故事）、<b>🛰️ 实景地图</b>（14 个免密钥地图源测速择优、自动切换，另有永不失效的离线底图）。每幅图都配时间线、文化区域特征与事实来源。</p></div>'
+    open(OUT+'atlas.html','w').write(page('atlas.html','历史地图集 · 宗教改革到全球传播','\n'.join(b),desc='宗教改革在欧洲的传播、1640年代不列颠、伦敦西敏寺与耶路撒冷厅、西敏标准的全球传播、欧陆改革宗与长老会的地理分布：手绘示意图 + 实景地图 + 时间线 + 文化区域。',bottom=atlas_bottom))
 def _sc_fmt(items, unit):
     """items: chapters list or (a,b) ranges -> compact label"""
     out=[]
@@ -295,8 +291,7 @@ def compare_scales():
 MX=[('圣经','1','2–5','2–3','2–7','—（参21、22）','—'),('神与三一','2','6–11','4–6','1, 8–11','25','—'),('预定','3','12–14','7–8','16','54','第一项'),('创造与护理','4–5','15–19','9–11','12–13','26–28','—'),('堕落与原罪','6','21–29','13–19','14–15','3–11','第三、四项'),('圣约','7','20, 30–35','12, 20','17（应许）','74（洗礼与约）','—'),('中保基督','8','36–56','21–28','18–21, 26','12–19, 29–52','第二项'),('自由意志','9','25, 149','—','14','8','第三、四项'),('有效呼召','10','67–68','31','—','54, 65','第三、四项'),('称义','11','70–73','33','22–23','59–64','第二项'),('成圣与善行','13, 16','75, 77–78','35','24','86–91','—'),('坚忍与确据','17–18','79–81','36','—','1, 53–54','第五项'),('律法与十诫','19','91–152','39–84','25','92–115','—'),('敬拜与安息日','21','108–121','45–62','—','96–98, 103','—'),('教会','25–26','61–65','—','27–29','54–55','—'),('圣礼','27–29','161–177','91–97','33–35','65–82','—'),('教会惩戒与治理','30–31','—','—','30–32','83–85','—'),('政府官员','23','—','—','36','—','—'),('末后之事','32–33','82–90','37–38','37','52, 57–58','—')]
 def build_compare():
     b=[]
-    b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/dort.webp)"><div class="shine"></div><div class="floaty">⚖️</div><h1> 深度对比</h1>
-<p>三份西敏文件之间的异同；为什么需要三份而不是一份；它们各自要解决什么问题；以及西敏标准与欧陆<b>三项联合信条</b>、<b>三大普世信经</b>的系统对照。</p></section>''')
+    b.append('''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/dort.webp)"><div class="shine"></div><div class="floaty">⚖️</div><h1>⚖️ 深度对比</h1></section>''')
     b.append(part('三份文件之间：分工与对照','📊','p-three','总览 · 为何三份 · 逐字对照 · 位置矩阵'))
     b.append(h2('图标记忆地图：深度对比','🗺️','icmap'))
     b.append(icmap.compare_map(MX))
@@ -377,15 +372,15 @@ def build_compare():
     b.append('<p>《比利时信条》第9条说：“在这一教义上，我们甘愿接受《使徒信经》、《尼西亚信经》和《亚他拿修信经》，以及其他与它们不相悖，且受到教父们一致认可的信经。”（ccifellowship.org 原文）西敏标准没有单独列出普世信经，但其三一论（WCF 2.3）与基督论（WCF 8.2）完全承接尼西亚与迦克墩的界线；小要理问答末尾所附的主祷文、十诫与使徒信经（历史上常随印本附录）也显示其大公根基。</p>')
     b.append('<div class="tbl rv"><table><thead><tr><th>普世信经</th><th>核心</th><th>西敏标准中的回响</th></tr></thead><tbody><tr><td><b>使徒信经</b></td><td>三一架构的洗礼信仰告白</td><td>WLC/WSC「当信什么」部分的骨架；HC 23–58 逐句讲解</td></tr><tr><td><b>尼西亚信经</b></td><td>子与父同质；圣灵是主</td><td>WCF 2.3“同享一个本质、相同的权能、同样的永恒”；WLC 9–11</td></tr><tr><td><b>亚他那修信经</b></td><td>三一与基督二性的精确表述</td><td>WCF 8.2 两性“没有相互转化、没有结合成一个、也没有混在一起”；WLC 36–40</td></tr></tbody></table></div>')
     b.append(h2('讨论与复习','💬','discuss')); b.append(COMPARE_DISCUSS)
-    open(OUT+'compare.html','w').write(page('compare.html','深度对比','\n'.join(b)))
+    compare_bottom='<div class="card bottom-info"><p>三份西敏文件之间的异同；为什么需要三份而不是一份；它们各自要解决什么问题；以及西敏标准与欧陆<b>三项联合信条</b>、<b>三大普世信经</b>的系统对照。</p></div>'
+    open(OUT+'compare.html','w').write(page('compare.html','深度对比','\n'.join(b),bottom=compare_bottom))
 # ===================== MEMORY =====================
 def build_memory():
     wsc=[dict(q=u['q'],k=u['ques'],a=__import__('re').sub(r'⟦\d+⟧','',u['ans'])) for u in D['wsc']]
     wcft=[c['title'] for c in D['wcf']]
     b=[]
-    b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/abbey.webp)"><div class="shine"></div><div class="floaty">🧠</div><h1>🧠 记忆训练营</h1><p>口诀 + 记忆宫殿 + 翻转卡片 + 小测验：把「读过」变成“记住”，把“记住”变成“活出”。</p></section>''')
     b.append(part('起步：进度与全局','📈','p-start'))
-    b.append(mark_strip()+h2('图标记忆地图：记忆训练','🗺️','icmap'))
+    b.append(h2('图标记忆地图：记忆训练','🗺️','icmap'))
     b.append(icmap.memory_map())
     b.append(h2('背诵计划与今日复习','📅','plan'))
     b.append('<div class="card rv" id="memoPlan"><p class="lead">阶梯：小要理 → 大要理 → 信仰告白。依据本机「已背」记录，按 1 / 3 / 7 / 14 天间隔列出「今天复习」。全部保存在本机浏览器。</p>'
@@ -396,7 +391,6 @@ def build_memory():
     b.append(h2('我的背诵进度','📈','progress'))
     b.append('<div class="rings">'+''.join(f'<div class="pring rv" data-ring="{p}" data-total="{t}" style="--c:{c}"><svg viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="45"/><circle class="fgc" cx="55" cy="55" r="45" stroke-dasharray="283" stroke-dashoffset="283"/></svg><b>0 / {t}</b><span>{n}</span></div>' for p,t,c,n in [('wsc-',107,'var(--a3)','📙 小要理问答'),('wlc-',196,'var(--a2)','📗 大要理问答'),('wcf-',172,'var(--a1)','📘 信仰告白（节）')])+'</div>')
     b.append('<p class="muted">可在<a href="recite.html">背诵版</a>进行遮挡自测与复习，进度保存在本机。</p>')
-    b.append(callout('mem-pt','🖍️ 用标注系统帮助记忆','先只读 <mark>荧光底</mark> 的金句；第二遍加上 <span class="c-term">彩色术语</span>；第三遍留意 <span class="u-err">波浪线难点</span> 与 <span class="u-cmp">虚线对比</span>；最后用 <span class="u-bib">实线经文</span> 复述证据。',raw=True))
     b.append(h2('五个数字记住全局','🔢','numbers'))
     b.append('<div class="stats">'+''.join(f'<div class="stat rv"><div class="v{" long" if len(str(v))>5 else ""}">{v}</div><div class="k">{k}</div></div>' for v,k in [('1643','开会·立约'),('1646','信条完成'),('1647','两部要理问答呈交'),('1648','苏格兰批准要理问答'),('33·196·107','章·问·问')])+'</div>')
     b.append(callout('mem-pt','🎵 年代口诀','<b>「四三开会立盟约，四六信条交国会，四七要理双出炉，四八苏格兰全通过。」</b>'))
@@ -442,10 +436,11 @@ window.__pageInit=function(){
  quiz($('#q1'),()=>{const n=1+Math.floor(Math.random()*33);const s=new Set([n]);while(s.size<4)s.add(1+Math.floor(Math.random()*33));return {prompt:'“'+WCFT[n-1]+'”是第几章？',opts:sh([...s]),ans:n}});
  quiz($('#q2'),()=>{const u=WSC[Math.floor(Math.random()*WSC.length)];const s=new Set([u.q]);while(s.size<4)s.add(1+Math.floor(Math.random()*107));return {prompt:'“'+(u.a.length>70?u.a.slice(0,70)+'……':u.a)+'”',opts:sh([...s]),ans:u.q}});
 };</script>'''
-    open(OUT+'memory.html','w').write(page('memory.html','记忆训练','\n'.join(b),js=js))
+    memory_bottom='<div class="card bottom-info"><p>口诀 + 记忆宫殿 + 翻转卡片 + 小测验：把「读过」变成“记住”，把“记住”变成“活出”。</p></div>'
+    open(OUT+'memory.html','w').write(page('memory.html','记忆训练','\n'.join(b),js=js,bottom=memory_bottom))
 # ===================== SOURCES =====================
 def build_sources():
-    b=['<section class="hero"><div class="shine"></div><div class="floaty">🔗</div><h1>🔗 来源 · 致谢 · 版本</h1><p>本站坚持：引用原文逐字照录、注明出处（“ ”内为逐字原文；「 」内为术语或概括）；讲解与图表为学习整理，不冒充原文。</p></section>']
+    b=['<section class="hero hero-compact"><div class="shine"></div><div class="floaty">🔗</div><h1>🔗 来源 · 致谢 · 版本</h1></section>']
     b.append(h2('原文来源','📚','src'))
     b.append('<div class="tbl"><table><thead><tr><th>内容</th><th>来源</th><th>说明</th></tr></thead><tbody>'
       '<tr><td>西敏信仰告白、大要理问答、小要理问答（全文及证明经文）</td><td><a href="https://rtf-usa.com" target="_blank" rel="noopener">RTF-USA</a>《威斯敏斯特标准》简体中文新版，贾少彬 译，© 2024 RTF-USA</td><td>原书注明“FOR FREE DISTRIBUTION ONLY – NOT FOR SALE”。为1647年原文版本的译本。本站从其公开PDF中提取文字并重新排版；个别排版断行与脚注位置经程序整理，如有出入以原书为准。</td></tr>'
@@ -474,15 +469,13 @@ def build_sources():
       f'<details class="gloss"><summary><span class="c-term">{esc(t)}</span></summary><div class="dbody">{esc(d)}</div></details>'
       for t,d in GLOSSARY)+'</div>')
     b.append(ref_fix_srcnote(_REF_NOTES))
-    open(OUT+'sources.html','w').write(page('sources.html','来源 · 致谢 · 版本','\n'.join(b)))
+    sources_bottom='<div class="card bottom-info"><p>本站坚持：引用原文逐字照录、注明出处（“ ”内为逐字原文；「 」内为术语或概括）；讲解与图表为学习整理，不冒充原文。</p></div>'
+    open(OUT+'sources.html','w').write(page('sources.html','来源 · 致谢 · 版本','\n'.join(b),bottom=sources_bottom))
 
 # ===================== COVENANT & WORSHIP (v3.8 NEW TOPIC) =====================
 def build_covenant():
     b=[]
-    b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/covenant.webp)"><div class="shine"></div><div class="floaty">🤝</div>
-<h1>圣约与敬拜</h1>
-<p>威斯敏斯特标准与欧陆改革宗（三项联合信条）共同的核心骨架：<b>三约架构</b>、<b>律法与福音</b>、<b>基督徒良心自由</b>，以及<b>规范性敬拜原则与主日安息</b>。</p>
-<div class="chips"><span class="chip">🤝 WCF 7 · 圣约</span><span class="chip">📜 WCF 19 · 律法三用</span><span class="chip">🕊️ WCF 20 · 良心自由</span><span class="chip">⛪ WCF 21 · 规范敬拜</span></div></section>''')
+    b.append('''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/covenant.webp)"><div class="shine"></div><div class="floaty">🤝</div><h1>🤝 圣约与敬拜</h1></section>''')
 
     b.append(part('三约架构：救赎的永恒蓝图','🤝','p-tri-cov','救赎之约 · 行为之约 · 恩典之约'))
     b.append(h2('三约关系流程图','🗺️','cov-flow'))
@@ -532,16 +525,13 @@ def build_covenant():
 
     b.append(part('讨论与复习','💬','p-discuss','6 道核心神学与教会生活问题'))
     b.append('<div class="discuss">'+''.join(f'<details class="dq"><summary><b>{i}.</b> {esc(q)}</summary><div class="dbody">{mk(a)}</div></details>' for i,(q,a) in enumerate(COVENANT_DISCUSS,1))+'</div>')
-    open(OUT+'covenant.html','w').write(page('covenant.html','圣约与敬拜','\n'.join(b),desc='威斯敏斯特标准与欧陆改革宗的三约架构、律法与福音、律法三用、基督徒良心自由、规范性敬拜原则与主日安息。'))
+    covenant_bottom='<div class="card bottom-info"><p>威斯敏斯特标准与欧陆改革宗（三项联合信条）共同的核心骨架：<b>三约架构</b>、<b>律法与福音</b>、<b>基督徒良心自由</b>，以及<b>规范性敬拜原则与主日安息</b>（WCF 7、19、20、21）。</p></div>'
+    open(OUT+'covenant.html','w').write(page('covenant.html','圣约与敬拜','\n'.join(b),desc='威斯敏斯特标准与欧陆改革宗的三约架构、律法与福音、律法三用、基督徒良心自由、规范性敬拜原则与主日安息。',bottom=covenant_bottom))
 
 # ===================== GUIDE & ROUTES (v3.8 MOVED FROM INDEX) =====================
 def build_guide():
     from content_v2 import LEGEND, CALLOUTS
     b=[]
-    b.append('''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/assembly.webp)"><div class="shine"></div><div class="floaty">🧭</div>
-<h1>导览与学习路线</h1>
-<p>按你的起点选择学习路线，一览全站 5 大模块 13 个页面，并快速熟悉目录导航、和合本修订版（2010）经文弹窗、主题配色与背诵工具。</p>
-<div class="chips"><span class="chip">🚦 三条学习路线</span><span class="chip">📑 五组编号目录</span><span class="chip">📖 经文点击弹窗</span><span class="chip">🖍️ 统一标注系统</span></div></section>''')
 
     b.append(part('按读者入口：三条推荐路线','🚦','p-routes','初学者 · 深入神学 · 背诵训练'))
     b.append('<div class="grid g3">'+''.join(
@@ -556,18 +546,15 @@ def build_guide():
           f'<a class="card navcard rv" href="{u}"><div class="big">{ic}</div><h3><span class="pn">{pn}</span> {t}</h3><p>{sub}</p></a>'
           for pn,u,ic,t,sub in items)+'</div>')
 
-    b.append(part('使用技巧与标注系统','🛠️','p-tips','目录 · 经文弹窗 · 主题 · 背诵'))
-    b.append('<div class="grid g2">'
-      +'<div class="card rv"><h3 style="margin-top:0">✨ 四项高频功能</h3><ul>'
+    b.append(part('高频功能速览','🛠️','p-tips','目录 · 经文弹窗 · 主题 · 背诵'))
+    b.append('<div class="card rv"><ul>'
       +'<li><b>📑 多级目录</b>：点左上角 <code>☰</code> 展开或隐藏目录；支持一键「展开到 1级 / 2级 / 3级 / 全部」及关键词筛选。</li>'
       +'<li><b>📖 经文弹窗</b>：正文和括号中的所有圣经引用（如罗9:11、太5:17）均可点击弹出<b>中文和合本修订版（2010）</b>经文，再次点击该出处或 ✕ 关闭。</li>'
-      +'<li><b>🎨 12 套主题配色</b>：点右上角 <code>🎨</code> 切换 12 套配色 × 浅色 / 深色 / 跟随系统，并可调整毛玻璃、动画与手机紧凑边距。</li>'
-      +'<li><b>🧠 背诵与复习</b>：开「🔦 重点模式」或「🙈 遮挡背诵」自测；在「4.2 记忆训练」可按 1 / 3 / 7 / 14 天间隔跟踪今日复习。</li>'
-      +'</ul></div>'
-      +'<div class="card rv"><h3 style="margin-top:0">🖊 标注系统（已整合至右上角 🎨 主题面板）</h3>'
-      +'<p>全站统一的荧光色标、下划线标注、三遍记忆法与提示框图例已统一收入右上角 <b>🎨 主题与标注系统</b> 面板内，点击展开「🖊 标注系统（全站统一）」即可随时查阅，不占用正文阅读空间。</p>'
-      +'<p class="muted small">问答与信条各节下方的经文引用、逐问要点与常见误解默认折叠，需要时点击展开即可；点击其中任意经文出处仍可弹出和合本修订版（2010）经文。</p></div></div>')
-    open(OUT+'guide.html','w').write(page('guide.html','导览与学习路线','\n'.join(b),desc='威斯敏斯特标准深度学习站导览：三条推荐学习路线、五组编号页面目录、和合本修订版2010经文弹窗与标注系统说明。'))
+      +'<li><b>🎨 主题与十大标记体系</b>：点右上角 <code>🎨</code> 切换 12 套主题配色、十大全文标记体系（含纯净无标与遮挡自测）、4 套标色方案、6 组实时取色器与 7 层开关。</li>'
+      +'<li><b>🧠 背诵与复习</b>：在「4.1 背诵版」可切换阅读 / 遮盖答案 / 首字提示；在「4.2 记忆训练」可按 1 / 3 / 7 / 14 天间隔跟踪今日复习。</li>'
+      +'</ul></div>')
+    guide_bottom='<div class="card bottom-info"><p>按你的起点选择学习路线，一览全站 5 大模块 13 个页面，并快速熟悉目录导航、和合本修订版（2010）经文弹窗、主题配色与背诵工具。</p></div>'
+    open(OUT+'guide.html','w').write(page('guide.html','导览与学习路线','\n'.join(b),desc='威斯敏斯特标准深度学习站导览：三条推荐学习路线、五组编号页面目录与和合本修订版2010经文弹窗。',bottom=guide_bottom))
 
 if __name__=='__main__':
     build_index(); build_covenant(); build_history(); build_atlas(); build_compare(); build_memory(); build_guide(); build_sources(); print('pages ok')

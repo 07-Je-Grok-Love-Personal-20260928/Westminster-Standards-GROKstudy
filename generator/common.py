@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v4.3'; DATE='2026-12-31'
+VERSION='v4.4'; DATE='2026-12-31'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
   ('①','📘','WS',[
@@ -9,20 +9,20 @@ NAV_GROUPS=[
     ('1.3','wcf.html','📜','信仰告白（WCF）','33章全文·逐章精解'),
     ('1.4','ws.html','📘','威斯敏斯特标准(WS)','核心全景·三份文件·圣约架构'),
   ]),
-  ('②','⚖️','专题与对比',[
+  ('②','⚖️','对比',[
     ('2.1','covenant.html','🤝','圣约与敬拜','三约·律法与福音·规范原则'),
     ('2.2','compare.html','⚖️','深度对比','三份文件对照·欧陆×西敏'),
     ('2.3','creeds.html','🕊️','信经与联合信条','三大普世信经·三项联合信条'),
   ]),
-  ('③','🗺️','历史与地图',[
+  ('③','🗺️','背景',[
     ('3.1','history.html','⏳','历史·地理','1643–1649会议·人物与处境'),
     ('3.2','atlas.html','🧭','历史地图集','14源实景地图·全球传播'),
   ]),
-  ('④','🧠','背诵与记忆',[
+  ('④','🧠','记忆',[
     ('4.1','recite.html','🎙️','背诵版','干净原文·遮挡自测'),
     ('4.2','memory.html','🧠','记忆训练','背诵计划·间隔复习·闪卡'),
   ]),
-  ('⑤','🧭','导览与来源',[
+  ('⑤','🧭','说明',[
     ('5.1','guide.html','🧭','导览与学习路线','三条路线·全站板块·使用说明'),
     ('5.2','sources.html','🔗','来源与术语','57条术语词典·文本来源·版本'),
   ]),
@@ -203,8 +203,6 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
     if fn not in ('creeds.html','wsc.html'):
         from markup import mark_page_prose
         body=mark_page_prose(body)
-        if 'class="mark-strip"' not in body:
-            body=re.sub(r'(</section>)', r'\1'+mark_strip(), body, count=1)
     import verses; body=verses.link(fn,body)
     body=srcnotes(fn,body)
     body,tocdata=outline(fn,body)
@@ -257,7 +255,7 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
   <h4>🖍️ 十大全文标记体系（风格迥异 · 一键切换/关闭）</h4>
   <div class="seg seg-sys" id="markSeg"><button type="button" data-msys="highlighter">🌸 晨露手账</button><button type="button" data-msys="blueprint">📐 逻辑蓝图</button><button type="button" data-msys="editorial">🏛️ 改革宗古籍</button><button type="button" data-msys="neon">💎 宝石高光</button><button type="button" data-msys="minimal">🌿 极简青瓷</button><button type="button" data-msys="flashcard">🧠 记忆闪卡</button><button type="button" data-msys="morandi">🎨 莫兰迪水彩</button><button type="button" data-msys="speedread">⚡ 速读金标</button><button type="button" data-msys="glass">🌊 海洋琉璃</button><button type="button" data-msys="vermilion">🖋️ 朱批眉注</button><button type="button" data-msys="off">⬜ 纯净无标</button></div>
   <h4>🌈 标记配色方案（4 套预设 + 实时自定义取色）</h4>
-  <div class="seg" id="mpalSeg"><button type="button" data-mpal="fresh">🌸 马卡龙</button><button type="button" data-mpal="botanical">🌿 森系</button><button type="button" data-mpal="jewel">💎 宝石</button><button type="button" data-mpal="ink">🖋️ 墨韵</button></div>
+  <div class="seg" id="mpalSeg"><button type="button" data-mpal="fresh"><i class="mp-dots" style="--d1:#fef08a;--d2:#38bdf8;--d3:#10b981;--d4:#fb7185"></i>清新马卡龙</button><button type="button" data-mpal="botanical"><i class="mp-dots" style="--d1:#fde68a;--d2:#14b8a6;--d3:#22c55e;--d4:#f97316"></i>森系水彩</button><button type="button" data-mpal="jewel"><i class="mp-dots" style="--d1:#fcd34d;--d2:#2563eb;--d3:#059669;--d4:#db2777"></i>宝石手账</button><button type="button" data-mpal="ink"><i class="mp-dots" style="--d1:#f3e5ab;--d2:#1e3a5f;--d3:#166534;--d4:#991b1b"></i>学术墨韵</button></div>
   <div class="mk-pickers" id="mkPickers">
     <label><span>核心金句</span><input type="color" data-mkcolor="thesis" value="#b45309" aria-label="核心金句自定义颜色"></label>
     <label><span>神圣主体</span><input type="color" data-mkcolor="divine" value="#92400e" aria-label="神圣主体自定义颜色"></label>
@@ -277,7 +275,7 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
     <button type="button" data-mkcat="duty" aria-pressed="true"><span class="mk-duty">本分要求</span></button>
     <button type="button" data-mkcat="warn" aria-pressed="true"><span class="mk-warn">禁止警示</span></button>
   </div>
-  <div class="lgmodes" style="margin-top:8px"><button type="button" data-opt="cloze">🙈 遮挡背诵<small>仅遮挡核心金句与教义锚点，上下文保持清晰，点一下揭晓</small></button></div>
+  <div class="lgmodes" style="margin-top:8px"><button type="button" data-opt="cloze">🙈 遮挡自测<small>遮挡核心金句与教义锚点，点一下揭晓；「记忆闪卡」下点高亮卡片可单独遮挡</small></button></div>
   <details class="tp-leg">
     <summary>🖊 标注系统（全站统一 · 7层欧陆改革宗精标图例）</summary>
     <div class="tp-leg-body">
