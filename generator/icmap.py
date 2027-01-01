@@ -124,8 +124,8 @@ def catechism_map(doc,G,base='',recite=False):
     rg=lambda a,b:list(range(a-1,b))
     gs=[(f'{g["r"][0]}–{g["r"][1]}',short[i],_cat_col(g),rg(*g['r']),g['icon']) for i,g in enumerate(G)]
     parts=[('序言',f'第1–{pref}问',CC['rev'],rg(1,pref),'🎯'),('当信什么',f'第{pref+1}–{split}问',CC['sal'],rg(pref+1,split),'🙌'),('当尽何本分',f'第{split+1}–{N}问',CC['law'],rg(split+1,N),'📜')]
-    modes=[('fit','一屏图块','每问一块；颜色=主题类别；点按跳转',dict(k='mini',cls='mm-'+doc)),
-           ('grp','主题分组',f'{len(G)}个主题板块，点开展开该组各问',dict(k='grp',g=gs)),
+    modes=[('grp','主题分组',f'{len(G)}个主题板块，点开展开该组各问',dict(k='grp',g=gs)),
+           ('fit','一屏图块','每问一块；颜色=主题类别；点按跳转',dict(k='mini',cls='mm-'+doc)),
            ('parts','信与行','序言 · 当信什么 · 当尽何本分（第2–3问自己给出的结构）',dict(k='bands',g=parts,arr=1,ik='mini',cls='mm-'+doc)),
            ('full','问题全文','每问的完整问题（本站译文）',dict(k='full')),
            ('kw','关键词谱','由问题原文截取的关键词',dict(k='kw'))]
@@ -154,10 +154,10 @@ def wcf_map(base='',recite=False):
     for k,(nm,ic) in CATS.items():
         ix=[i for i,it in enumerate(items) if WCF[it['n']]['cat']==k]
         if ix: cats.append((nm,f'{len(ix)}章',CC[k],ix,ic))
-    modes=[('fit','一屏图块','33章一屏看全；颜色=七大板块',dict(k='fit')),
-           ('full','完整标题','本站译本的完整章名',dict(k='full')),
+    modes=[('grp','主题分组','7大主题板块，点开展开该组各章',dict(k='grp',g=parts,ik='fit')),
+           ('fit','一屏图块','33章一屏看全；颜色=七大板块',dict(k='fit')),
            ('parts','七大板块','启示→神→人与约→救恩→律法→教会→末世',dict(k='bands',g=parts,arr=1)),
-           ('cat','教义类别','按本站九类标注（启示论/神论/…）重组',dict(k='bands',g=cats,bc=1)),
+           ('full','完整标题','本站译本的完整章名',dict(k='full')),
            ('kw','关键词谱','每章「要点」里标出的关键句',dict(k='kw'))]
     return mmap('wcf'+('r' if recite else ''),'图标记忆地图 · 信仰告白 33 章',legend,[('33','章'),(f'{secs}','节'),(f'{refs}','条经文脚注'),('7','大板块')],items,modes,
                 note='短标题为本站章名的缩写；「七大板块」与本页导览分部一致。')
@@ -344,7 +344,7 @@ def recite_map():
            ('wcf','信条33章','底部绿条=本章已背节数比例',dict(k='fit',i=wcf)),
            ('grp','主题分组','两部要理问答的主题板块',dict(k='bands',g=gi,ik='fit'))]
     return mmap('rc','图标记忆地图 · 背诵全景',legend,[('107','小要理问'),('196','大要理问'),('33','章'),(str(sum(len(c['secs']) for c in D['wcf'])),'节')],items,modes,
-                note='在下方原文旁点「☆ 标记」，地图上的图块会即时显示 ✔（进度保存在本机浏览器）。')
+                note='按先小要理、再大要理、最后信仰告白的阶梯顺序背诵。')
 
 # ---------------------------------------------------------------- memory training
 PALACE=[('门廊','🚪',1,1),('中殿','🕍',2,5),('地窖','🕳️',6,9),('回廊','🌿',10,18),('法庭','📜',19,24),('圣所','⛪',25,31),('钟楼','🌅',32,33)]

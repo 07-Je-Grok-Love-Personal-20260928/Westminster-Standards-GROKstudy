@@ -420,7 +420,7 @@ h1,h2,h3,.navcard h3,.qa .q{text-wrap:balance}
 .callout{line-height:1.86}
 .src{line-height:2.02;letter-spacing:.02em}
 .qa .a{line-height:1.95;letter-spacing:.018em}
-.src p,.qa .a,.callout>div,.dbody p{max-width:42em}
+.src p,.qa .a,.callout>div,.dbody p{max-width:none}
 h2.h{letter-spacing:.03em;font-weight:700;margin:clamp(36px,5vw,56px) 0 18px;position:relative;padding-bottom:10px}
 h2.h::after{content:"";position:absolute;left:56px;bottom:0;width:72px;height:3px;border-radius:3px;background:var(--grad);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1) .15s}
 h2.h.rv:not(.in)::after{transform:scaleX(0)}
@@ -904,3 +904,46 @@ html[data-theme=dark] .mermaid svg .edgeLabel{color:var(--ink)!important;backgro
 .tag{text-shadow:0 1px 1px rgba(0,0,0,.22)}
 .srcnotes .legend{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
 .searchbar-card{padding:14px 18px}
+
+
+/* ===== v3.9 compact hero, collapsed qa-meta, theme-panel legend, bottom meta & footer brand ===== */
+.hero.hero-compact{padding:18px 22px;min-height:auto}
+.hero.hero-compact h1{margin:0;font-size:clamp(22px,3.2vw,30px)}
+.hero.hero-compact .floaty{font-size:44px;opacity:.16}
+
+.qa{border-radius:16px;padding:15px 18px;margin:11px 0;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px -6px rgba(15,23,42,.12)}
+.qa .q{font-weight:750;font-size:16.5px;line-height:1.6;color:var(--ink);padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--a1) 7%,var(--card2));border-left:3.5px solid var(--a1)}
+.qa .a{font-family:var(--serif);font-size:16.8px;line-height:1.95;margin-top:10px;padding:4px 6px 2px 14px;color:var(--ink)}
+@media(max-width:600px){.qa .q{padding:8px 10px}.qa .a{padding-left:4px}}
+
+details.qa-meta{margin:8px 0 2px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card2) 72%,transparent);overflow:hidden}
+details.qa-meta>summary{cursor:pointer;list-style:none;padding:7px 12px;font-size:13px;font-weight:650;color:var(--ink2);display:flex;align-items:center;gap:6px;user-select:none;transition:background .15s,color .15s}
+details.qa-meta>summary::-webkit-details-marker{display:none}
+details.qa-meta>summary:hover{background:color-mix(in srgb,var(--a1) 8%,transparent);color:var(--ink)}
+details.qa-meta[open]>summary{border-bottom:1px dashed var(--line);color:var(--a1)}
+details.qa-meta .qm-body{padding:10px 12px;display:grid;gap:8px}
+details.qa-meta .qm-body .refs{margin:0}
+details.qa-meta .qm-body .qannot{margin-top:0}
+details.qa-meta.ch-meta{margin:10px 0}
+details.qa-meta.ch-meta .qm-body .grid{margin:0}
+
+.tp-leg{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card2) 70%,transparent);overflow:hidden}
+.tp-leg>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:13.5px;font-weight:750;color:var(--ink);display:flex;align-items:center;gap:6px;user-select:none}
+.tp-leg>summary::-webkit-details-marker{display:none}
+.tp-leg[open]>summary{border-bottom:1px dashed var(--line);color:var(--a1)}
+.tp-leg-body{padding:10px 12px}
+.tp-leg-body h4{margin:10px 0 6px}
+
+.page-bottom-meta{margin:18px 0 8px}
+.bottom-info{padding:16px 20px;font-size:14.5px;line-height:1.85;color:var(--ink2);background:color-mix(in srgb,var(--card2) 82%,transparent)}
+.bottom-info p{margin:0}
+.bottom-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bottom-info p:empty + .bottom-chips,.bottom-chips:first-child{margin-top:0}
+.bottom-chips .chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12.5px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+
+.foot .foot-brand{display:flex;justify-content:center;margin-bottom:8px}
+.foot .foot-brand .brand{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);text-decoration:none}
+.foot .foot-brand .brand:hover{border-color:var(--a1)}
+.foot .foot-brand .brand .t small{display:block!important}
+
+.fab-ic{font-size:16px;letter-spacing:2px;font-weight:900}

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v3.8'; DATE='2026-12-26'
+VERSION='v3.9'; DATE='2026-12-31'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
-  ('①','📘','威斯敏斯特标准',[
-    ('1.1','index.html','📘','威斯敏斯特标准','核心全景·三份文件·圣约架构'),
-    ('1.2','wcf.html','📜','信仰告白','33章全文·逐章精解'),
-    ('1.3','wlc.html','📗','大要理问答','196问·15板块精解'),
-    ('1.4','wsc.html','📙','小要理问答','107问·10板块精解'),
+  ('①','📘','WS',[
+    ('1.1','wsc.html','📙','小要理问答（WSC）','107问·10板块精解'),
+    ('1.2','wlc.html','📗','大要理问答(WLC)','196问·15板块精解'),
+    ('1.3','wcf.html','📜','信仰告白（WCF）','33章全文·逐章精解'),
+    ('1.4','index.html','📘','威斯敏斯特标准(WS)','核心全景·三份文件·圣约架构'),
   ]),
   ('②','⚖️','专题与对比',[
     ('2.1','covenant.html','🤝','圣约与敬拜','三约·律法与福音·规范原则'),
@@ -40,6 +40,19 @@ def refs_html(refs):
     if not refs: return ''
     ks=sorted(refs,key=lambda k:int(re.sub(r'\D','',k) or 0))
     return '<div class="refs">📎 '+'；'.join(f'<b>{esc(k)}</b> {esc(refs[k].strip().rstrip("。；;，, "))}' for k in ks)+'</div>'
+def qa_meta_details(refs, ann='', label_override=''):
+    r=refs_html(refs)
+    if not r and not ann: return ''
+    if label_override:
+        lbl=label_override
+    else:
+        ps=[]
+        if r: ps.append('经文引用')
+        if '逐问要点' in ann: ps.append('逐问要点')
+        elif ann: ps.append('要点与对应')
+        if '常见误解' in ann: ps.append('常见误解')
+        lbl='📎 '+' · '.join(ps)
+    return f'<details class="qa-meta"><summary>{lbl}</summary><div class="qm-body">{r}{ann}</div></details>'
 def legend():
     return '<div class="legend">'+''.join(f'<span class="tag t-{k}">{v[1]} {v[0]}</span>' for k,v in CATS.items())+'</div>'
 # ---------- note-marking system ----------
@@ -149,7 +162,7 @@ def srcnotes(fn,body):
     items=notes+([cat_lg] if cat_lg else [])+[common]+([BIBLE_NOTE] if 'class="vr"' in body else [])+tail
     li=''.join(f'<li>{x}</li>' for x in items)
     return body+f'''<section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（{len(items)} 条）</span></summary><ol class="sn-l">{li}</ol></details></section>'''
-def page(fn,title,body,head='',js='',desc=''):
+def page(fn,title,body,head='',js='',desc='',bottom=''):
     from toc import outline
     import verses; body=verses.link(fn,body)
     body=srcnotes(fn,body)
@@ -190,25 +203,26 @@ def page(fn,title,body,head='',js='',desc=''):
 <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="topbar">
   <button class="iconbtn" id="tocBtn" title="显示/隐藏目录" aria-label="目录">☰</button>
-  <a class="brand" href="index.html"><span class="logo">📘</span><span class="t"><b>威斯敏斯特标准</b><small>GROKstudy {VERSION}</small></span></a>
   <nav class="topnav">{nav}</nav>
-  <button class="iconbtn" id="legendBtn" title="标注图例" aria-label="标注图例">🖍️</button>
-  <button class="iconbtn" id="themeBtn" title="主题与显示" aria-label="主题">🎨</button>
+  <button class="iconbtn" id="themeBtn" title="主题与标注系统" aria-label="主题与标注系统">🎨</button>
 </header>
 <div class="progress"><i></i></div>
 <div class="scrim"></div>
-<div class="pop" id="themePanel" role="dialog" aria-label="主题">
+<div class="pop" id="themePanel" role="dialog" aria-label="主题与标注系统">
   <h4>🎨 配色主题</h4><div class="swatches">{sw}</div>
   <h4>🌗 明暗</h4><div class="seg" id="modeSeg"><button data-mode="light">☀️ 浅色</button><button data-mode="dark">🌙 深色</button><button data-mode="auto">🖥️ 跟随系统</button></div>
   <h4>⚙️ 体验</h4><div class="seg" id="optSeg"><button data-opt="motion">✨ 动画效果</button><button data-opt="glass">🧊 毛玻璃</button><button data-opt="compact">📐 紧凑边距</button></div>
   <p class="muted small" style="margin-top:4px">「紧凑边距」仅在手机宽度（≤420px）把外边距收到约 6–8px；默认关闭。</p>
-  <h4>🖍️ 读与背</h4><div class="seg"><button data-opt="skim">🔦 重点模式</button><button data-opt="cloze">🙈 遮挡背诵</button></div>
-  <p class="muted small">设置保存在本机浏览器。全站使用浏览器原生滚动（手机、触控板最顺滑）；毛玻璃只用于导航按钮、目录标题和面板等小元素，低配设备或「减少动态效果」时自动关闭。</p>
-</div>
-<div class="pop" id="legendPanel" role="dialog" aria-label="标注图例">
-  <h4>🖍️ 标注系统（全站统一）</h4><div class="lgmodes"><button data-opt="skim">🔦 重点模式<small>只亮标注，快速复习</small></button><button data-opt="cloze">🙈 遮挡背诵<small>荧光/定义/日期变空格，点一下揭晓</small></button></div><ul class="lglist">{lg}</ul>
-  <h4>🧠 用标注记忆：三遍法</h4><ol class="lgsteps"><li><b>读</b>：先只看<mark>黄色荧光</mark>与<span class="u-key">双下划线</span>，抓结论与论证。</li><li><b>扫</b>：开「🔦 重点模式」，只读彩色标注，30 秒复述本节。</li><li><b>背</b>：开「🙈 遮挡背诵」，先说出空格内容，再点开核对。</li></ol>
-  <h4>🧩 提示框</h4><ul class="lglist two">{lc}</ul>
+  <h4>🖍️ 读与背</h4><div class="lgmodes"><button data-opt="skim">🔦 重点模式<small>只亮标注，快速复习</small></button><button data-opt="cloze">🙈 遮挡背诵<small>荧光/定义/日期变空格，点一下揭晓</small></button></div>
+  <details class="tp-leg">
+    <summary>🖊 标注系统（全站统一）</summary>
+    <div class="tp-leg-body">
+      <ul class="lglist">{lg}</ul>
+      <h4>🧠 用标注记忆：三遍法</h4><ol class="lgsteps"><li><b>读</b>：先只看<mark>黄色荧光</mark>与<span class="u-key">双下划线</span>，抓结论与论证。</li><li><b>扫</b>：开「🔦 重点模式」，只读彩色标注，30 秒复述本节。</li><li><b>背</b>：开「🙈 遮挡背诵」，先说出空格内容，再点开核对。</li></ol>
+      <h4>🧩 提示框</h4><ul class="lglist two">{lc}</ul>
+    </div>
+  </details>
+  <p class="muted small" style="margin-top:8px">设置保存在本机浏览器。全站使用浏览器原生滚动（手机、触控板最顺滑）；毛玻璃只用于导航按钮、目录标题和面板等小元素，低配设备或「减少动态效果」时自动关闭。</p>
 </div>
 <div class="layout">
   <aside class="toc" aria-label="目录">
@@ -220,9 +234,11 @@ def page(fn,title,body,head='',js='',desc=''):
   </aside>
   <main><div class="wrap">
 {body}
+{f'<section class="page-bottom-meta">{bottom}</section>' if bottom else ''}
 <footer class="foot">
+  <div class="foot-brand"><a class="brand" href="index.html"><span class="logo">📘</span><span class="t"><b>威斯敏斯特标准</b><small>GROKstudy {VERSION}</small></span></a></div>
   <div><b>西敏标准 · 深度学习站</b>（威斯敏斯特标准-{DATE.replace('-','')}-{VERSION}-GROKstudy）</div>
-  <div class="muted">版本 {VERSION} · 更新于 {DATE}（台北时间） · <a href="sources.html">来源与致谢</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy" target="_blank" rel="noopener">源码</a></div>
+  <div class="muted">版本 {VERSION} · 更新于 {DATE}（美国太平洋时间） · <a href="sources.html">来源与致谢</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy" target="_blank" rel="noopener">源码</a></div>
 </footer>
   </div></main>
 </div>
@@ -235,7 +251,7 @@ def page(fn,title,body,head='',js='',desc=''):
     <button type="button" class="fab-b" data-act="top" title="回到顶部" aria-label="回到顶部"><span aria-hidden="true">↑</span></button>
     <button type="button" class="fab-b" data-act="bottom" title="到页面底部" aria-label="到页面底部"><span aria-hidden="true">↓</span></button>
   </div>
-  <button type="button" class="fab-main" aria-expanded="false" aria-controls="fabItems" title="快捷导航" aria-label="快捷导航（阅读进度）"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="fr0" cx="22" cy="22" r="19"/><circle class="fr1" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="fab-ic" aria-hidden="true">✦</span></button>
+  <button type="button" class="fab-main" aria-expanded="false" aria-controls="fabItems" title="快捷导航" aria-label="快捷导航（阅读进度）"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="fr0" cx="22" cy="22" r="19"/><circle class="fr1" cx="22" cy="22" r="19" pathLength="100"/></svg><span class="fab-ic" aria-hidden="true">••</span></button>
 </nav>
 {js}
 </body></html>'''

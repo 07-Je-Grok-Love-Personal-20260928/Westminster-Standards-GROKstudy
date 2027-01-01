@@ -1,18 +1,27 @@
-# Westminster-Standards-20261226-v3.8-GROKstudy
+# Westminster-Standards-20261231-v3.9-GROKstudy
 
-**威斯敏斯特标准-20261226-v3.8-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.8 参考 [whole-bible-study-continental-GROKstudy](https://07-je-grok-love-personal-20260928.github.io/whole-bible-study-continental-GROKstudy/index.html) 完成目录导航体系重构、首页重定位、正文减噪、全站中文和合本修订版（2010）经文弹窗升级、新增「圣约与敬拜」专题页及多主题对比度优化。
+**威斯敏斯特标准-20261231-v3.9-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v3.9 进一步精简顶栏与正文阅读流：顶栏品牌下沉至页脚、①组更名为「WS」并重排 1.1–1.4、标注系统收进主题面板、1.1–1.3 标题后直入图标记忆地图（主题分组居首）与正文、全站移除 ☆ 标记并将每问/每节的经文引用、逐问要点与常见误解合并为默认折叠。
 
-## 🌐 在线访问（v3.8，当前版本）
+## 🌐 在线访问（v3.9，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20261226-v3-8-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20261226-v3-8-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20261231-v3-9-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20261231-v3-9-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.8-20261226
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v3.9-20261231
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v3.9 版本说明（2026-12-31）
+
+1. **顶栏减负与 ① WS 导航重排**：移除顶栏中的站点品牌「威斯敏斯特标准 GROKstudy」并移至每页最底部页脚；顶部第一组改名为 **「WS」**，二级页面重排并命名为 **1.1 小要理问答（WSC）**（wsc.html）、**1.2 大要理问答(WLC)**（wlc.html）、**1.3 信仰告白（WCF）**（wcf.html）、**1.4 威斯敏斯特标准(WS)**（index.html），并在 1.4 页最底部补全威斯敏斯特标准三份文件的体系说明。
+2. **标注系统整合进主题面板，进度与元信息下沉页底**：取消顶栏独立的标注按钮，将「🖊 标注系统（全站统一）」完整收入右上角 🎨 主题面板内；将 1.1–1.3 与背诵页中的简介、证明经文提示及背诵进度计数全部移至页面最底部，不干扰正文阅读。
+3. **1.1–1.3 阅读流重构与记忆地图排序优化**：wsc.html、wlc.html、wcf.html 精简顶部标题后紧接「🗺️ 图标记忆地图：一屏看全 · 五种模式」，并将 **「主题分组」置于首位（默认激活）**、**「一屏图块」置于第二**；紧随其后直入正文内容便于快速背诵记忆；原「🧭 导览：结构总览」移至「📎 说明与来源」之前，目录编号自动同步更新。
+4. **全站清除 ☆ 标记，经文/要点/误解统一默认折叠**：彻底删除全站正文中的 ☆ 标记（全站 docs/*.html 实测 0 处）；将小要理 107 问、大要理 196 问、信仰告白 33 章 172 节及背诵版每条下方的经文引用、逐问要点（含 WCF 对应）与常见误解合并为单个**默认折叠**的区块，展开后点击任意经文仍可弹出中文和合本修订版（2010）经文并在再次点击时关闭；同时优化问答视觉层次、解除段落过窄限制，并移除左侧目录中的 ✅ 图标。
+
+**QA**：audit.py 维持已知 45 处引文非匹配（0 新增不一致）；全站 13,865 处经文引用（99.83% 和合本修订版 2010，0 处未解析）；Playwright 多端多主题检查 13 页 × 4 组（1440 浅色晨曦 / 768 深色深海 / 390 浅色翡翠 / 360 深色史卷 = **52 次加载**）加展开态交互实测，JS 错误 0、横向溢出 0、☆ 标记 0、目录 ✅ 0。
 
 ### ✨ v3.8 版本说明（2026-12-26）
 
