@@ -36,7 +36,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-opt]');if(
 applyGlass();
 syncOpts();
 /* popovers */
-const pops=[['themeBtn','themePanel'],['legendBtn','legendPanel']];
+const pops=[['themeBtn','themePanel']];
 function closePops(except){pops.forEach(([b,p])=>{if(p!==except){$('#'+p)?.classList.remove('open');$('#'+b)?.setAttribute('aria-expanded','false')}})}
 pops.forEach(([b,p])=>{const bt=$('#'+b),pn=$('#'+p);if(!bt||!pn)return;bt.addEventListener('click',e=>{e.stopPropagation();const o=!pn.classList.contains('open');closePops(p);pn.classList.toggle('open',o);bt.setAttribute('aria-expanded',o)});pn.addEventListener('click',e=>e.stopPropagation())});
 document.addEventListener('click',()=>closePops());
@@ -175,13 +175,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tabs .tb');if(!
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.tabs .tb');if(!b||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;const t=b.closest('.tabs'),bs=$$(':scope>.tbar>.tb',t),n=bs.length,i=(bs.indexOf(b)+(e.key==='ArrowRight'?1:n-1))%n;bs[i].focus();selTab(t,i)});
 
 /* ---------- refs toggle / filters / timeline ---------- */
-const rb=$('#refsBtn');if(rb){if(LS.get('norefs',false))body.classList.add('no-refs');rb.addEventListener('click',()=>{body.classList.toggle('no-refs');LS.set('norefs',body.classList.contains('no-refs'))})}
+const rb=$('#refsBtn');if(rb){let allOpen=false;rb.addEventListener('click',()=>{allOpen=!allOpen;$('details.qa-meta').forEach(d=>{d.open=allOpen});rb.textContent=allOpen?'📎 收起全部经文与要点':'📎 展开全部经文与要点'})}
 const df=$('#docFilter');if(df){let tmr;df.addEventListener('focus',()=>idle(hydrateAll),{once:true});df.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{hydrateAll();const v=df.value.trim();$$('[data-search]').forEach(el=>{el.classList.toggle('hide',!!v&&!el.textContent.includes(v))});$$('.grp').forEach(g=>{if(!v){g.open=g.dataset.open==='1';return}g.open=true})},180)})}
 $$('.filters[data-for]').forEach(f=>{f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',f).forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=b.dataset.k;$$(f.dataset.for+' [data-cat]').forEach(ev=>ev.classList.toggle('hide',k!=='all'&&!ev.dataset.cat.split(' ').includes(k)))})});
 
 /* ---------- memorised marks + progress rings ---------- */
 const done=LS.get('done',{});
-const paintMemo=m=>{const k=m.dataset.k;const on=!!done[k];m.classList.toggle('done',on);m.textContent=on?'✔ 已背':'☆ 标记';m.setAttribute('aria-pressed',on?'true':'false')};const paintMemos=sc=>$$('.memo',sc).forEach(paintMemo);paintMemos(document);
+const paintMemo=m=>{const k=m.dataset.k;const on=!!done[k];m.classList.toggle('done',on);m.textContent=on?'✔ 已背':'标记';m.setAttribute('aria-pressed',on?'true':'false')};const paintMemos=sc=>$$('.memo',sc).forEach(paintMemo);paintMemos(document);
 document.addEventListener('click',e=>{const m=e.target.closest('.memo');if(!m)return;e.stopPropagation();const k=m.dataset.k;done[k]=!done[k];paintMemo(m);LS.set('done',done);const dates=LS.get('doneDates',{});if(done[k])dates[k]=Date.now();else delete dates[k];LS.set('doneDates',dates);updateCount();if(window.__refreshPlan)window.__refreshPlan()});
 function updateCount(){$$('[data-count]').forEach(el=>{const p=el.dataset.count;el.textContent=Object.keys(done).filter(k=>done[k]&&k.startsWith(p)).length});
   $$('.pring[data-ring]').forEach(r=>{const p=r.dataset.ring,tot=+r.dataset.total;const n=Object.keys(done).filter(k=>done[k]&&k.startsWith(p)).length;const c=r.querySelector('.fgc');const L=2*Math.PI*45;c.style.strokeDasharray=L;c.style.strokeDashoffset=L*(1-Math.min(1,n/tot));r.querySelector('b').textContent=n+' / '+tot})}

@@ -54,7 +54,7 @@ def wcf_section(s, recite=False):
     if 'ot' in s:
         body=fmt(s['text'])+'<br><b>旧约：</b>'+'、'.join(esc(x) for x in s['ot'])+'<br><b>新约：</b>'+'、'.join(esc(x) for x in s['nt'])+'<br>'+fmt(s['tail'])
     else: body=fmt(s['text'])
-    return f'<p class="ansbody">{body}</p>'+refs_html(s['refs'])
+    return f'<p class="ansbody">{body}</p>'+qa_meta_details(s['refs'])
 def cvb(h,f=1.0):
     """v3.0: smaller content-visibility blocks with a size estimate (cuts the long layout task when a big chapter scrolls in)"""
     txt=re.sub(r'<details(?![^>]*open)[^>]*>.*?</summary>.*?</details>','',h,flags=re.S)
@@ -64,21 +64,21 @@ def cvb(h,f=1.0):
 def build_wcf():
     from content_v2 import PR, WARN, ORDO, AMREV
     W=D['wcf']; parts=[]
-    parts.append(f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">📘</div>
-<h1>《西敏信仰告白》逐章精解</h1>
-<p>1646年完成、1647年附经文呈交的<b>33章 · {sum(len(c['secs']) for c in W)}节</b>信仰告白。每章：<b>核心一句话</b> → <b>原文</b>→ 解读标签页（圣经神学 · 圣约神学 · 欧陆改革宗 · 长老会正统 · 难点 · 应用）→ 记忆钩子与常见误解 → 三项联合信条<b>原文</b>对照。</p>
-<div class="chips"><span class="chip">📖 33 章</span><span class="chip">🧩 {sum(len(c['secs']) for c in W)} 节</span><span class="chip">📎 附证明经文</span><span class="chip">🏛️ 1647 原文版本</span><span class="chip">🖍️ 统一标注系统</span></div></section>''')
-    parts.append(part('导览：先看全局，再读逐章','🧭','p-guide','七大板块 · 救恩的次序 · 搜索'))
+    total_secs=sum(len(c['secs']) for c in W)
+    parts.append(f'''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/jerusalem-chamber.webp)"><div class="shine"></div><div class="floaty">📘</div>
+<h1>《西敏信仰告白》逐章精解</h1></section>''')
     parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
     parts.append(icmap.wcf_map())
-    parts.append(h2('全局地图：33章的七大板块','🗺️','map33'))
+    guide_parts=[]
+    guide_parts.append(part('导览：先看全局，再读逐章','🧭','p-guide','七大板块 · 救恩的次序 · 搜索'))
+    guide_parts.append(h2('全局地图：33章的七大板块','🗺️','map33'))
     blocks=[('rev','启示：神如何说话',[1]),('god','神与他的作为',[2,3,4,5]),('man','人、罪与约',[6,7,8,9]),('sal','救恩的施行',list(range(10,19))),('law','律法、自由、敬拜与社会',list(range(19,25))),('chu','教会与圣礼',list(range(25,32))),('end','末后的事',[32,33])]
     g=''
     for cat,name,chs in blocks:
         chips=''.join(f'<a class="pill" href="#c{n}">{n}. {esc(W[n-1]["title"])}</a>' for n in chs)
         g+=f'<div class="card bl-{cat} rv"><h3 data-notoc style="margin:0 0 6px">{CATS[cat][1]} {name}<span class="muted small" style="margin-left:auto">{sum(len(W[n-1]["secs"]) for n in chs)} 节</span></h3>{chips}</div>'
-    parts.append(f'<div class="grid">{g}</div>')
-    parts.append('<div class="grid g2">'+'<div class="card rv"><h3 data-notoc style="margin-top:0">📊 各章篇幅（节数，点击跳转）</h3>'+bars([(f"{c['no']}. {c['title']}",len(c['secs']),f"var(--c-{WCF[c['no']]['cat']})",f"#c{c['no']}") for c in W],cls='rv')+'<p class="muted small">数据：按本站所用 RTF-USA 2024 译本统计；第1章（圣经）10节最长，第12章（收养）只有1节。</p></div>'
+    guide_parts.append(f'<div class="grid">{g}</div>')
+    guide_parts.append('<div class="grid g2">'+'<div class="card rv"><h3 data-notoc style="margin-top:0">📊 各章篇幅（节数，点击跳转）</h3>'+bars([(f"{c['no']}. {c['title']}",len(c['secs']),f"var(--c-{WCF[c['no']]['cat']})",f"#c{c['no']}") for c in W],cls='rv')+'<p class="muted small">数据：按本站所用 RTF-USA 2024 译本统计；第1章（圣经）10节最长，第12章（收养）只有1节。</p></div>'
       +'<div>'+'<div class="mermaid">'+esc('''flowchart TB
   A["📖 圣经 1"] --> B["✨ 神 2-5"]
   B --> C["💔 堕落 6"]
@@ -89,10 +89,10 @@ def build_wcf():
   G --> H["⛪ 教会与圣礼 25-31"]
   H --> I["🌅 末后之事 32-33"]''')+'</div>'
       +callout('key-pt','🧭 阅读线索','整本信条沿着<mark>「神说话 → 神是谁 → 人怎样堕落 → 神怎样立约拯救 → 被救的人怎样生活、聚集、盼望」</mark>展开。',raw=True)+'</div></div>')
-    parts.append(h3('🔗 救恩的次序（第10–18章 + 第32–33章）','ordo'))
-    parts.append('<div class="chain">'+''.join(f'<a class="rv" href="#c{r.split("–")[0].split(".")[0]}"><span class="e">{e}</span><b>{t}</b><small>WCF {r} · {w}</small></a>' for e,t,r,w in ORDO)+'</div>')
-    parts.append(callout('hard-pt','🔍 读法提示','这是<span class="u-err">逻辑次序</span>，不是一定的时间先后：称义、收养在信的那一刻同时发生；成圣、信心与悔改贯穿一生。',raw=True))
-    parts.append('<div class="card searchbar-card"><input id="docFilter" type="search" placeholder="🔍 搜索信条正文与解读（如：称义、安息日、圣约）" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px"><div class="muted" style="margin-top:8px"><button class="btn" id="refsBtn">📎 显示/隐藏证明经文</button></div></div>')
+    guide_parts.append(h3('🔗 救恩的次序（第10–18章 + 第32–33章）','ordo'))
+    guide_parts.append('<div class="chain">'+''.join(f'<a class="rv" href="#c{r.split("–")[0].split(".")[0]}"><span class="e">{e}</span><b>{t}</b><small>WCF {r} · {w}</small></a>' for e,t,r,w in ORDO)+'</div>')
+    guide_parts.append(callout('hard-pt','🔍 读法提示','这是<span class="u-err">逻辑次序</span>，不是一定的时间先后：称义、收养在信的那一刻同时发生；成圣、信心与悔改贯穿一生。',raw=True))
+    guide_parts.append('<div class="card searchbar-card"><input id="docFilter" type="search" placeholder="🔍 搜索信条正文与解读（如：称义、安息日、圣约）" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px"><div class="muted" style="margin-top:8px"><button class="btn" id="refsBtn">📎 展开/收起全部经文与要点</button></div></div>')
     AM={r[0].split('.')[0] for r in AMREV}
     for ch in W:
         n=ch['no']; c=WCF[n]; cat=c['cat']
@@ -107,19 +107,20 @@ def build_wcf():
 {callout('key-pt','🎯 核心要义',c['key'])}""")}
 {cvb(f"""<details open><summary>📜 原文（{len(ch['secs'])}节）</summary><div class="dbody src">{secs}</div></details>""")}
 {cvb(tb,0.2)}
-{cvb(f"""<div class="grid g2">{callout('mem-pt','🧠 记忆钩子',c['mem'])}{callout('warn-pt','🚫 常见误解',WARN[n])}</div>
-{am}
+{cvb(f"""<details class="qa-meta ch-meta"><summary>💡 记忆钩子 · 常见误解{' · 文本修订' if am else ''}</summary><div class="qm-body"><div class="grid g2">{callout('mem-pt','🧠 记忆钩子',c['mem'])}{callout('warn-pt','🚫 常见误解',WARN[n])}</div>{am}</div></details>
 {lzd('🔗 对照三项联合信条原文（ccifellowship.org）','<div class="dbody">'+contin(c)+'</div>')}{wcf_discuss(n)}""")}''')
         parts.append(f'''<section class="sec" id="c{n}" data-search>
 {h2(f"第{cn(n)}章 {esc(ch['title'])}",c['icon'],None,f"{n}. {ch['title']}")}
 {chap if n<=2 else lzb(chap,pre=260)}
 </section>''')
+    parts.extend(guide_parts)
     parts.append(ref_fix_srcnote(_REF_NOTES))
-    open(OUT+'wcf.html','w').write(page('wcf.html','西敏信仰告白 · 逐章精解','\n'.join(parts)))
+    wcf_bottom=f'''<div class="card bottom-info"><p>1646年完成、1647年附经文呈交的<b>33章 · {total_secs}节</b>信仰告白。每章含核心一句话、原文、六维解读标签页、记忆钩子与常见误解（默认折叠）及三项联合信条原文对照。</p><div class="bottom-chips"><span class="chip">📖 33 章</span><span class="chip">🧩 {total_secs} 节</span><span class="chip">📎 附证明经文</span><span class="chip">🏛️ 1647 原文版本</span></div></div>'''
+    open(OUT+'wcf.html','w').write(page('wcf.html','西敏信仰告白 · 逐章精解','\n'.join(parts),bottom=wcf_bottom))
 # ================= Catechisms =================
 def qa_card(doc,u):
     ann=q_annot(doc,u['q'])
-    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span class="qt">{fmt(u['ques'])}</span><button class="memo" data-k="{doc}-{u['q']}" aria-pressed="false">☆ 标记</button></div><div class="a ansbody">{fmt(u['ans'])}</div>{refs_html(u['refs'])}{ann}</div>'''
+    return f'''<div class="qa" id="q{u['q']}" data-lv="3" data-toc="{u['q']} {esc(re.sub(r'<[^>]+>','',u['ques']))}" data-search><div class="q"><span class="n">{u['q']}</span><span class="qt">{fmt(u['ques'])}</span></div><div class="a ansbody">{fmt(u['ans'])}</div>{qa_meta_details(u['refs'],ann)}</div>'''
 def build_cat(doc):
     data=D[doc]; groups=WSC_GROUPS if doc=='wsc' else WLC_GROUPS
     Q={u['q']:u for u in data}
@@ -141,19 +142,9 @@ def build_cat(doc):
   B --> B1["✨ 神·预旨·创造·护理 6-20"] --> B2["💔 堕落与罪 21-29"] --> B3["🤝 恩典之约 30-35"] --> B4["✝️ 中保基督 36-56"] --> B5["⛪ 施行·教会 57-65"] --> B6["🌱 恩典中 66-81"] --> B7["🌅 荣耀中 82-90"]
   C --> C1["📜 道德律 91-97"] --> C2["🔟 十诫 98-148"] --> C3["⚖️ 罪与出路 149-153"] --> C4["💧 道与圣礼 154-177"] --> C5["🙏 祷告 178-196"]'''
         img='covenant.webp'
-    parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/{img})"><div class="shine"></div><div class="floaty">{'📙' if doc=='wsc' else '📗'}</div><h1>{h1}</h1><p>{intro}</p>
-<div class="chips"><span class="chip">附证明经文</span><span class="chip">☆ 可标记「已背」</span><span class="chip">已背：<b data-count="{doc}-">0</b> / {len(data)}</span></div></section>''']
-    parts.append(part('导览：结构总览','🧭','p-guide','信与行的比例 · 各板块问数'))
+    parts=[f'''<section class="hero hero-compact" style="background-image:var(--hero-grad),url(assets/img/{img})"><div class="shine"></div><div class="floaty">{'📙' if doc=='wsc' else '📗'}</div><h1>{h1}</h1></section>''']
     parts.append(h2('图标记忆地图：一屏看全 · 五种模式','🗺️','icmap'))
     parts.append(icmap.catechism_map(doc,groups))
-    parts.append(h2('结构总览','🧭','overview'))
-    parts.append(f'<div class="mermaid">{esc(mm)}</div>')
-    parts.append(callout('key-pt','🧭 两部要理问答的分工',('先背<mark>小要理问答</mark>：用最少的字说准每条教义；需要展开时，查对应的<a href="wlc.html">大要理问答</a>与<a href="wcf.html">信仰告白</a>章节。' if doc=='wsc' else '大要理问答是<mark>讲台与教师的手册</mark>：比小要理多出「有形/无形教会」「恩典中/荣耀中与基督相交」「十诫解释八规则」「善用洗礼」等内容。'),raw=True))
-    if doc=='wlc':
-        parts.append(callout('key-pt','📜 苏格兰教会总会批准法案（1648年7月2日，本站所用译本所附）',f'<div class="src" style="font-size:15px">{esc(D["wlc_act"].replace("西敏大要理问答","").strip())}</div>'))
-    parts.append('<div class="card"><input id="docFilter" type="search" placeholder="🔍 搜索问答（如：称义、圣餐、第五诫）" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font-size:15px"><div class="muted" style="margin-top:6px"><button class="btn" id="refsBtn">📎 显示/隐藏证明经文</button> · 想遮盖答案自测？请到 <a href="recite.html">背诵版</a>。</div></div>')
-    parts.append('<div class="grid g2">'+'<div class="card rv"><h3 style="margin-top:0">🍩 “信”与“行”的比例</h3>'+(donut([('序言 1–3',3,'var(--a3)'),('当信什么 4–38',35,'var(--a1)'),('当尽本分 39–107',69,'var(--a2)')],'107','问') if doc=='wsc' else donut([('序言 1–5',5,'var(--a3)'),('当信什么 6–90',85,'var(--a1)'),('当尽本分 91–196',106,'var(--a2)')],'196','问'))+'<p class="muted small">按问答编号统计。近三分之二篇幅讲“本分”——十诫、蒙恩之道与祷告，显示西敏传统「教义必须落实为敬虔」。</p></div>'
-      +'<div class="card rv"><h3 style="margin-top:0">📊 各板块问数（点击跳转）</h3>'+bars([(f"{g['r'][0]}–{g['r'][1]} {g['title']}",g['r'][1]-g['r'][0]+1,f"var(--c-{g['cat']})",f"#g{g['r'][0]}") for g in groups],cls='rv')+'</div></div>')
     LAST_BELIEVE=38 if doc=='wsc' else 90
     for g in groups:
         a,b=g['r']; cat=g['cat']
@@ -172,21 +163,30 @@ def build_cat(doc):
         parts.append(f'''<section class="sec">{h2(f"第{a}–{b}问 · {g['title']}",g['icon'],f"g{a}",f"{a}–{b} {g['title']}")}
 {head if a==groups[0]['r'][0] else lzb(head,0.6,120)}
 <details class="grp" open data-open="1"><summary>📜 原文：第{a}–{b}问（{b-a+1}问）</summary><div class="dbody">{''.join(chunks)}</div></details>{cat_discuss(doc,a)}</section>''')
+    parts.append(part('导览：结构总览','🧭','p-guide','信与行的比例 · 各板块问数'))
+    parts.append(h2('结构总览','🧭','overview'))
+    parts.append(f'<div class="mermaid">{esc(mm)}</div>')
+    parts.append(callout('key-pt','🧭 两部要理问答的分工',('先背<mark>小要理问答</mark>：用最少的字说准每条教义；需要展开时，查对应的<a href="wlc.html">大要理问答</a>与<a href="wcf.html">信仰告白</a>章节。' if doc=='wsc' else '大要理问答是<mark>讲台与教师的手册</mark>：比小要理多出「有形/无形教会」「恩典中/荣耀中与基督相交」「十诫解释八规则」「善用洗礼」等内容。'),raw=True))
+    if doc=='wlc':
+        parts.append(callout('key-pt','📜 苏格兰教会总会批准法案（1648年7月2日，本站所用译本所附）',f'<div class="src" style="font-size:15px">{esc(D["wlc_act"].replace("西敏大要理问答","").strip())}</div>'))
+    parts.append('<div class="card searchbar-card"><input id="docFilter" type="search" placeholder="🔍 搜索问答（如：称义、圣餐、第五诫）" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font-size:15px"><div class="muted" style="margin-top:6px"><button class="btn" id="refsBtn">📎 展开/收起全部经文与要点</button> · 想遮盖答案自测？请到 <a href="recite.html">背诵版</a>。</div></div>')
+    parts.append('<div class="grid g2">'+'<div class="card rv"><h3 style="margin-top:0">🍩 “信”与“行”的比例</h3>'+(donut([('序言 1–3',3,'var(--a3)'),('当信什么 4–38',35,'var(--a1)'),('当尽本分 39–107',69,'var(--a2)')],'107','问') if doc=='wsc' else donut([('序言 1–5',5,'var(--a3)'),('当信什么 6–90',85,'var(--a1)'),('当尽本分 91–196',106,'var(--a2)')],'196','问'))+'<p class="muted small">按问答编号统计。近三分之二篇幅讲“本分”——十诫、蒙恩之道与祷告，显示西敏传统「教义必须落实为敬虔」。</p></div>'
+      +'<div class="card rv"><h3 style="margin-top:0">📊 各板块问数（点击跳转）</h3>'+bars([(f"{g['r'][0]}–{g['r'][1]} {g['title']}",g['r'][1]-g['r'][0]+1,f"var(--c-{g['cat']})",f"#g{g['r'][0]}") for g in groups],cls='rv')+'</div></div>')
     parts.append(ref_fix_srcnote([n for n in _REF_NOTES if n.upper().startswith(doc.upper())]))
-    open(OUT+f'{doc}.html','w').write(page(f'{doc}.html',title,'\n'.join(parts),js=MERMAID_JS))
+    cat_bottom=f'''<div class="card bottom-info"><p>{intro}</p><div class="bottom-chips"><span class="chip">📎 附证明经文</span><span class="chip">已背：<b data-count="{doc}-">0</b> / {len(data)}</span></div></div>'''
+    open(OUT+f'{doc}.html','w').write(page(f'{doc}.html',title,'\n'.join(parts),js=MERMAID_JS,bottom=cat_bottom))
 # ================= Recite =================
 def build_recite():
     W=D['wcf']
-    wcf=''.join(f'<section class="rdoc-sec" id="r-wcf-{ch["no"]}"><h3 class="h" data-toc="信条 {ch["no"]}. {esc(ch["title"])}">第{cn(ch["no"])}章 {esc(ch["title"])}</h3>'+lzb('<div class="src">'+''.join(f'<div class="qa rq" data-search><button class="memo" data-k="wcf-{ch["no"]}-{i+1}" aria-pressed="false">☆ 标记</button>{wcf_section(s)}</div>' for i,s in enumerate(ch['secs']))+'</div>')+'</section>' for ch in W)
+    wcf=''.join(f'<section class="rdoc-sec" id="r-wcf-{ch["no"]}"><h3 class="h" data-toc="信条 {ch["no"]}. {esc(ch["title"])}">第{cn(ch["no"])}章 {esc(ch["title"])}</h3>'+lzb('<div class="src">'+''.join(f'<div class="qa rq" data-search>{wcf_section(s)}</div>' for i,s in enumerate(ch['secs']))+'</div>')+'</section>' for ch in W)
     def cat(doc):
         items=[x for x in D[doc]]
         return ''.join(f'<h3 class="h rqh" id="r-{doc}-c{i+1}" data-toc="第{i+1}–{min(i+10,len(items))}问">第{i+1}–{min(i+10,len(items))}问</h3>'+lzb(_cat(doc,items[i:i+10])) for i in range(0,len(items),10))
     def _cat(doc,items):
-        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{fmt(u["ques"])}</span><button class="memo" data-k="{doc}-{u["q"]}" aria-pressed="false">☆ 标记</button></div><div class="a ansbody">{fmt(u["ans"])}</div>{refs_html(u["refs"])}</div>' for u in items)
+        return ''.join(f'<div class="qa rq" id="r-{doc}-{u["q"]}" data-lv="3" data-toc="{u["q"]} {esc(re.sub(r"<[^>]+>","",u["ques"]))}" data-search><div class="q"><span class="n">{u["q"]}</span><span class="qt">{fmt(u["ques"])}</span></div><div class="a ansbody">{fmt(u["ans"])}</div>{qa_meta_details(u["refs"])}</div>' for u in items)
     wsc_groups=''.join(f'<h3 class="h" data-toc="小要理 {g["r"][0]}–{g["r"][1]} {g["title"]}">第{g["r"][0]}–{g["r"][1]}问 · {g["title"]}</h3>' for g in WSC_GROUPS)
     body=f'''<section class="hero"><div class="shine"></div><div class="floaty">🎙️</div><h1> 干净阅读版 · 背诵模式</h1>
-<p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、隐藏证明经文、标记已背进度（保存在本机浏览器）。</p>
-<div class="chips"><span class="chip">信条已背 <b data-count="wcf-">0</b></span><span class="chip">大要理已背 <b data-count="wlc-">0</b>/196</span><span class="chip">小要理已背 <b data-count="wsc-">0</b>/107</span></div></section>
+<p>三份西敏文件的<b>纯净全文</b>（无解读干扰），可切换：阅读 / 遮盖答案（点击揭开）/ 首字提示（填空背诵）；可调字号、展开或收起证明经文。</p></section>
 {h2('图标记忆地图：背诵全景','🗺️','icmap')}{icmap.recite_map()}
 <div class="recite-bar" id="rbar">
  <div class="rbar-main">
@@ -231,7 +231,8 @@ window.__pageInit=function(){
  if(location.hash.length>1){const t=(window.__findId||document.getElementById.bind(document))(decodeURIComponent(location.hash.slice(1)));if(t&&window.__goTo)requestAnimationFrame(()=>window.__goTo(t,false))}
 };
 </script>'''
-    open(OUT+'recite.html','w').write(page('recite.html','干净阅读版 · 背诵模式',body,js=js))
+    recite_bottom='<div class="card bottom-info"><div class="bottom-chips"><span class="chip">信条已背 <b data-count="wcf-">0</b></span><span class="chip">大要理已背 <b data-count="wlc-">0</b>/196</span><span class="chip">小要理已背 <b data-count="wsc-">0</b>/107</span></div></div>'
+    open(OUT+'recite.html','w').write(page('recite.html','干净阅读版 · 背诵模式',body,js=js,bottom=recite_bottom))
 # ================= Creeds & Three Forms (verbatim ccifellowship) =================
 def build_creeds():
     parts=[f'''<section class="hero" style="background-image:var(--hero-grad),url(assets/img/heidelberg1563.webp)"><div class="shine"></div><div class="floaty">📜</div><h1> 三大普世信经 · 三项联合信条（原文）</h1>

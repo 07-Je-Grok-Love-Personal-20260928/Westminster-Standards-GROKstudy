@@ -191,7 +191,8 @@ def build_index():
     b.append(h2('从不同视角读','👓','lenses'))
     lenses=[('🏺','历史视角','把文件放回1640年代的战争、国会与盟约中：它们是「危机中的信仰告白」。'),('📚','圣经神学视角','跟随救赎历史的主线（创造—堕落—救赎—成全），看每一条教义在圣经故事中的位置。'),('🤝','圣约神学视角','以行为之约与恩典之约为骨架，理解律法与福音、旧约与新约、亚当与基督。'),('🏛️','系统神学视角','按「神论—人论—基督论—救恩论—教会论—末世论」检查体系的完整与一致。'),('🎶','敬拜视角','规范原则、安息日、圣礼、祷告：教义如何塑造主日。'),('👨‍👩‍👧','家庭与教育视角','要理问答原本就是为家庭与儿女写的：曼顿序言强调家长的教导责任。'),('⚖️','伦理与社会视角','大要理的十诫详解是一部完整的基督徒伦理学：家庭、经济、言语、心思。'),('🌏','华人教会视角','在没有基督教王国背景的处境中，学习区分永恒教义与17世纪的政治安排（如官员条款）。')]
     b.append('<div class="tbl rv"><table><thead><tr><th>视角</th><th>问什么</th></tr></thead><tbody>'+''.join(f'<tr><td><b>{i} {t}</b></td><td>{mk(d)}</td></tr>' for i,t,d in lenses)+'</tbody></table></div>')
-    open(OUT+'index.html','w').write(page('index.html','威斯敏斯特标准','\n'.join(b)))
+    ws_bottom='<div class="card bottom-info"><p>威斯敏斯特标准（Westminster Standards）是17世纪英国威斯敏斯特会议制定的改革宗信仰体系，主要由三份重要文件组成：《威斯敏斯特信仰告白》（Westminster Confession of Faith，WCF）、《威斯敏斯特大要理问答》（Westminster Larger Catechism，WLC）和《威斯敏斯特小要理问答》（Westminster Shorter Catechism，WSC）。其中，WCF系统阐述基督教信仰的核心教义，WLC以详细的问答形式深入解释信仰真理，WSC则以简明易懂的问答帮助信徒，特别是儿童和初信者，学习教义。三者相互补充，共同构成改革宗传统中重要的信仰教导与教义规范。</p></div>'
+    open(OUT+'index.html','w').write(page('index.html','威斯敏斯特标准','\n'.join(b),bottom=ws_bottom))
 # ===================== HISTORY =====================
 def build_history():
     b=[]
@@ -259,7 +260,7 @@ def build_atlas():
     b.append('<div class="grid g2">'+callout('key-pt','🎯 一句话','西敏标准是<span class="hl-date">1517–1619</span>一百年欧陆改革的<b>下游成果</b>，又是<span class="hl-date">1640年代</span>不列颠危机的<b>直接产物</b>，再经移民与宣教走向<b>全球</b>。',raw=True)
              +callout('mem-pt','🧠 记忆钩子','<b>四个城市串一条线</b>：日内瓦（神学）→ 爱丁堡（盟约）→ 西敏（成文）→ 费城（北美采纳）。',raw=True)
              +callout('cov-pt','🤝 与圣约神学','从海德堡的乌尔西努、俄利维亚努，到西敏信条第7章「行为之约 / 恩典之约」，圣约神学沿着这张地图从欧陆走进不列颠。',raw=False)
-             +callout('warn-pt','🚫 常见误解','西敏会议<span class="u-err">不是</span>教会会议，而是<b>国会召集的咨询机构</b>；西敏标准在英格兰只短暂生效，真正长久采用它的是苏格兰与后来的各地长老会。',raw=True)+'</div>')
+             +'<details class="qa-meta"><summary>🚫 常见误解：西敏会议的性质</summary><div class="qm-body">'+callout('warn-pt','🚫 常见误解','西敏会议<span class="u-err">不是</span>教会会议，而是<b>国会召集的咨询机构</b>；西敏标准在英格兰只短暂生效，真正长久采用它的是苏格兰与后来的各地长老会。',raw=True)+'</div></details></div>')
     open(OUT+'atlas.html','w').write(page('atlas.html','历史地图集 · 宗教改革到全球传播','\n'.join(b),desc='宗教改革在欧洲的传播、1640年代不列颠、伦敦西敏寺与耶路撒冷厅、西敏标准的全球传播、欧陆改革宗与长老会的地理分布：手绘示意图 + 实景地图 + 时间线 + 文化区域。'))
 def _sc_fmt(items, unit):
     """items: chapters list or (a,b) ranges -> compact label"""
@@ -365,7 +366,7 @@ def build_compare():
     DIFF={'结构特色','圣约','确据','安息日','预定','教会治理'}
     b.append('<div class="tbl rv"><table><thead><tr><th>维度</th><th>西敏标准</th><th>三项联合信条</th></tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{"<b>"+x+"</b>"+(" <span class=\'c-ref\'>侧重不同</span>" if x in DIFF else "") if i==0 else (f"<span class=\'u-cmp\'>{x}</span>" if r[0] in DIFF else x)}</td>' for i,x in enumerate(r))+'</tr>' for r in rows)+'</tbody></table></div>')
     b.append('<p class="muted small">虚线下划线 = 两大传统侧重不同之处（并非教义冲突）。</p>')
-    b.append('<div class="grid g2">'+callout('key-pt','✅ 本质一致','唯独圣经、三一神、神的主权与预定、全然败坏、基督的替代性补赎、唯独因信称义（归算）、圣灵的有效恩召、圣徒蒙保守、律法作为感恩生活的准则、属灵临在的圣餐观、婴儿洗礼、长老治理的教会与纪律——两套文件在这些核心上完全一致。')+callout('hard-pt','🔍 侧重不同','西敏更系统、更精密、更「经院式」，更突出圣约结构与伦理细节；三项联合信条更个人、更温暖（HC“我”的语言）、更具殉道与护教色彩（BC），并在预定论上有最详尽的牧养处理（CD）。')+'</div>')
+    b.append('<div class="grid g2">'+callout('key-pt','📝 本质一致','唯独圣经、三一神、神的主权与预定、全然败坏、基督的替代性补赎、唯独因信称义（归算）、圣灵的有效恩召、圣徒蒙保守、律法作为感恩生活的准则、属灵临在的圣餐观、婴儿洗礼、长老治理的教会与纪律——两套文件在这些核心上完全一致。')+callout('hard-pt','🔍 侧重不同','西敏更系统、更精密、更「经院式」，更突出圣约结构与伦理细节；三项联合信条更个人、更温暖（HC“我”的语言）、更具殉道与护教色彩（BC），并在预定论上有最详尽的牧养处理（CD）。')+'</div>')
     from content_v2 import AMREV
     b.append(h2('1647原文 vs 美国修订本','🇺🇸','amrev'))
     b.append('<p class="lead">本站正文是<b>1647年原文</b>的译本（RTF-USA）。今日美洲多数长老会（如 OPC、PCA）使用<b>美国修订本</b>。下表逐条对照（美国文本依据 <a href="https://opc.org/wcf.html" target="_blank" rel="noopener">opc.org/wcf.html</a>；「 」内为概括）。</p>')
@@ -389,11 +390,11 @@ def build_memory():
     b.append('<div class="card rv" id="memoPlan"><p class="lead">阶梯：小要理 → 大要理 → 信仰告白。依据本机「已背」记录，按 1 / 3 / 7 / 14 天间隔列出「今天复习」。全部保存在本机浏览器。</p>'
       +'<div class="plan-stages" id="planStages"></div>'
       +'<h3 id="today">今天复习</h3><ul class="today-list" id="todayList"><li class="muted">打开本页后自动根据已背记录生成。</li></ul>'
-      +'<p class="muted small">在背诵版或问答页点「☆ 标记」即记入计划；清除浏览器数据会重置。</p></div>')
+      +'<p class="muted small">复习记录保存在本机浏览器；清除浏览器数据会重置。</p></div>')
     b.append('<script type="application/json" id="memoPlanData">'+json.dumps(MEMO_PLAN,ensure_ascii=False)+'</script>')
     b.append(h2('我的背诵进度','📈','progress'))
     b.append('<div class="rings">'+''.join(f'<div class="pring rv" data-ring="{p}" data-total="{t}" style="--c:{c}"><svg viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="45"/><circle class="fgc" cx="55" cy="55" r="45" stroke-dasharray="283" stroke-dashoffset="283"/></svg><b>0 / {t}</b><span>{n}</span></div>' for p,t,c,n in [('wsc-',107,'var(--a3)','📙 小要理问答'),('wlc-',196,'var(--a2)','📗 大要理问答'),('wcf-',172,'var(--a1)','📘 信仰告白（节）')])+'</div>')
-    b.append('<p class="muted">在<a href="recite.html">背诵版</a>或问答页点击「☆ 标记」，进度自动保存在本机。</p>')
+    b.append('<p class="muted">可在<a href="recite.html">背诵版</a>进行遮挡自测与复习，进度保存在本机。</p>')
     b.append(callout('mem-pt','🖍️ 用标注系统帮助记忆','先只读 <mark>荧光底</mark> 的金句；第二遍加上 <span class="c-term">彩色术语</span>；第三遍留意 <span class="u-err">波浪线难点</span> 与 <span class="u-cmp">虚线对比</span>；最后用 <span class="u-bib">实线经文</span> 复述证据。',raw=True))
     b.append(h2('五个数字记住全局','🔢','numbers'))
     b.append('<div class="stats">'+''.join(f'<div class="stat rv"><div class="v{" long" if len(str(v))>5 else ""}">{v}</div><div class="k">{k}</div></div>' for v,k in [('1643','开会·立约'),('1646','信条完成'),('1647','两部要理问答呈交'),('1648','苏格兰批准要理问答'),('33·196·107','章·问·问')])+'</div>')
@@ -416,13 +417,13 @@ def build_memory():
     b.append('<div class="flow rv">'+''.join(f'<div class="st"><div class="e">{e}</div><b>{t}</b><small>{s}</small></div>' for e,t,s in [('🎯','1–5','目的·圣经'),('✨','6–20','神·预旨·创造·护理·生命之约'),('💔','21–29','堕落·罪·刑罚'),('🤝','30–35','恩典之约'),('✝️','36–56','中保：位格·三职·两状态'),('⛪','57–65','施行·教会'),('🌱','66–81','恩典中相交'),('🌅','82–90','荣耀中相交'),('📜','91–97','道德律三用'),('🔟','98–148','十诫'),('⚖️','149–153','罪的轻重与出路'),('💧','154–177','圣道与圣礼'),('🙏','178–196','祷告')])+'</div>')
     b.append(callout('mem-pt','🧠 「前90信、后106行」',raw=True,content='大要理问答以<b>第90问</b>为分水岭：<b>1–90</b> 当信什么（神 → 人 → 约 → 基督 → 恩典中 → 荣耀中），<b>91–196</b> 当尽何本分（律法 → 十诫 → 罪与出路 → 蒙恩之道）。口诀：「<b>神人约主，恩荣两交；律诫罪道，祷告收尾</b>」。'))
     b.append(callout('mem-pt','📏 十诫解释八规则（WLC 99，概括）',raw=True,content='<ol style="margin:.3em 0 0 1.2em"><li><b>完全</b>：律法要求全人完全的顺服。</li><li><b>属灵</b>：管到悟性、意志、情感与心灵。</li><li><b>互见</b>：同一件事可在几条诫命中从不同角度被要求或禁止。</li><li><b>正反</b>：吩咐一项本分，就禁止相反的罪；禁止一项罪，就吩咐相反的本分。</li><li><b>时机</b>：所禁止的任何时候都不可行；所吩咐的总是本分，但不是每项本分时时都要做。</li><li><b>同类</b>：一项罪或本分之下，同类的一切连同其原因、手段、机会都包括在内。</li><li><b>推己</b>：自己当守的，也要按身份帮助别人守。</li><li><b>助人</b>：别人当守的，我们要按身份与呼召帮助他们。</li></ol>口诀：「<b>全灵互反，时类己人</b>」。逐字原文见 <a href="wlc.html#q99">大要理第99问</a>。'))
-    b.append(part('自测：卡片与小测验','✅','p-test'))
+    b.append(part('自测：卡片与小测验','📝','p-test'))
     b.append(h2('翻转卡片：小要理问答','🃏','flashsec'))
     b.append('''<div class="card"><div class="filters"><select id="fRange" class="btn"><option value="1-107">全部 1–107</option><option value="1-38">当信 1–38</option><option value="39-81">十诫 39–81</option><option value="82-107">蒙恩之道 82–107</option></select>
 <button class="btn" id="fPrev">⬅️ 上一张</button><button class="btn pri" id="fFlip">🔄 翻转</button><button class="btn" id="fNext">下一张 ➡️</button><button class="btn" id="fRand">🎲 随机</button></div>
 <div class="flash" id="flash"><div class="inner"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div></div>
 <p class="muted center">点击卡片或按空格翻转；←/→ 切换。</p></div>''')
-    b.append(h2('小测验','✅','quizsec'))
+    b.append(h2('小测验','📝','quizsec'))
     b.append('''<div class="grid g2"><div class="card"><h3>📘 这一章是第几章？</h3><div id="q1"></div></div><div class="card"><h3>📙 这个答案属于哪一问？</h3><div id="q2"></div></div></div>''')
     js='<script>const WSC='+json.dumps(wsc,ensure_ascii=False)+';const WCFT='+json.dumps(wcft,ensure_ascii=False)+''';
 window.__pageInit=function(){
@@ -562,9 +563,9 @@ def build_guide():
       +'<li><b>🎨 12 套主题配色</b>：点右上角 <code>🎨</code> 切换 12 套配色 × 浅色 / 深色 / 跟随系统，并可调整毛玻璃、动画与手机紧凑边距。</li>'
       +'<li><b>🧠 背诵与复习</b>：开「🔦 重点模式」或「🙈 遮挡背诵」自测；在「4.2 记忆训练」可按 1 / 3 / 7 / 14 天间隔跟踪今日复习。</li>'
       +'</ul></div>'
-      +'<div class="card legendcard rv"><h3 style="margin-top:0">🖍️ 标注系统（右上角 🖍️ 随时查看）</h3><ul class="lglist">'
-      +''.join((f'<li class="lgh">{y}</li>' if x is None else f'<li><span class="lgx">{x}</span><span>{y}</span></li>') for x,y in LEGEND)
-      +'</ul><ul class="lglist two">'+''.join(f'<li><span class="lgc {k}">{i}</span><span>{n}</span></li>' for k,i,n in CALLOUTS)+'</ul></div></div>')
+      +'<div class="card rv"><h3 style="margin-top:0">🖊 标注系统（已整合至右上角 🎨 主题面板）</h3>'
+      +'<p>全站统一的荧光色标、下划线标注、三遍记忆法与提示框图例已统一收入右上角 <b>🎨 主题与标注系统</b> 面板内，点击展开「🖊 标注系统（全站统一）」即可随时查阅，不占用正文阅读空间。</p>'
+      +'<p class="muted small">问答与信条各节下方的经文引用、逐问要点与常见误解默认折叠，需要时点击展开即可；点击其中任意经文出处仍可弹出和合本修订版（2010）经文。</p></div></div>')
     open(OUT+'guide.html','w').write(page('guide.html','导览与学习路线','\n'.join(b),desc='威斯敏斯特标准深度学习站导览：三条推荐学习路线、五组编号页面目录、和合本修订版2010经文弹窗与标注系统说明。'))
 
 if __name__=='__main__':
