@@ -2125,3 +2125,15 @@ html[data-theme="dark"] .mmb-btag{background:rgba(0,0,0,.28);color:var(--ink);bo
   .mmx-farrow{display:none}
   .mmx-fnode{max-width:none;flex:1 1 100%}
 }
+
+/* ===== v5.4 deduped mind-map columns ===== */
+.mmb-topic{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mmb-qnum.mmb-qinline{min-width:0;height:auto;padding:0 8px;font-size:17px;line-height:1.35;border:1px solid color-mix(in srgb,var(--mmb-red) 35%,transparent);background:color-mix(in srgb,var(--mmb-red) 7%,transparent)}
+.mmb-wsc-tbl{min-width:560px}
+.mmb-hc-tbl{min-width:640px}
+.mmb-wsc-tbl .mmb-th-t,.mmb-wsc-tbl .mmb-col-t{width:30%}
+@media (max-width:760px){
+  .mmb-wsc-tbl{min-width:0}
+  .mmb-hc-tbl{min-width:460px}
+  .mmb-qnum.mmb-qinline{font-size:15px;padding:0 6px}
+}

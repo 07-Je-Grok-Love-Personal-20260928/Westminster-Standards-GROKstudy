@@ -1,18 +1,27 @@
-# Westminster-Standards-20270102-v5.3-GROKstudy
+# Westminster-Standards-20270102-v5.4-GROKstudy
 
-**威斯敏斯特标准-20270102-v5.3-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v5.3 将 1.1 小要理问答的「互动思维导图与教义流程图（107问全景）」提升为一级标题「三：思维导图」，置于「四：导览：结构总览」之前，并对全站 13 页的一级、二级、三级目录序号与标题、内部链接和排版做了整体检查与细化。
+**威斯敏斯特标准-20270102-v5.4-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v5.4 按用户标注删除思维导图中重复的左侧列与冗长说明：海德堡 52 个主日导图改为「主题｜要点｜概况」三栏，小要理 31 个专题导图改为「主题｜概况」两栏（红色问号移到主题前，点击仍直达对应问答）；并再次检查全站 13 页的一、二、三级目录序号与标题、结构逻辑和排版。
 
-## 🌐 在线访问（v5.3，当前版本）
+## 🌐 在线访问（v5.4，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20270102-v5-3-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20270102-v5-3-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20270102-v5-4-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20270102-v5-4-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v5.3-20270102
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v5.4-20270102
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v5.4 版本说明（2027-01-02）
+
+1. **海德堡思维导图（2.3 信经页，52 个主日）**：删除与上方横幅重复的左侧「主日」列，表格改为「主 题｜要 点｜概 况」三栏；横幅统一为「主日 N（问范围）· 主题」，右侧保留「跳转主日 N 原文 ↓」（点击自动展开对应主日原文）。
+2. **小要理思维导图（1.1 首页，31 个专题 / 107 问）**：删除左侧「问」列，表格改为「主 题｜概 况」两栏；红色问号（Q1–Q107）移到各行主题前面，点击仍直达对应问答正文。手机 390px 下小要理导图不再需要左右滑动。
+3. **说明文字精简**：两处导图顶部说明去掉冗长的版本与排版描述；手机提示语同步改为与新栏数一致。对比页双问答对照导图检查无重复列。
+4. **目录序号修正**：地图集「三 不列颠」与深度对比「二 与其他信条」两组二级项，原先因标题中的年份（1640年代、1647原文）被误判为已编号而没有序号，现补齐 1、2、3…；背诵版信仰告白 33 章目录去掉「1 信条 1.」式重复序号。
+
+**QA**：audit.py 维持已知 45 处（0 新增不一致）；13 页 × 4 种宽度（1440 / 768 / 390 / 360）× 浅深色共 104 次加载：横向溢出 0、JS 错误 0、一级序号连续无重复、目录无跳级；站内链接 0 处失效；31 个小要理导图均为两栏、52 个海德堡导图均为三栏；红色问号跳转与主日原文展开实测通过。
 
 ### ✨ v5.3 版本说明（2027-01-02）
 

@@ -722,8 +722,7 @@ def wsc_mindmap_section(link_prefix=''):
                 ov_html = _render_wsc_overview_cell(branches)
                 rows_html.append(
                     f'<tr>'
-                    f'<td class="mmb-col-q"><a class="mmb-qnum" href="{link_prefix}#q{qno}" title="跳转到第{qno}问原文">{qno}</a></td>'
-                    f'<td class="mmb-col-t"><div class="mmb-topic">{_hl_topic(qtopic)}</div></td>'
+                    f'<td class="mmb-col-t"><div class="mmb-topic"><a class="mmb-qnum mmb-qinline" href="{link_prefix}#q{qno}" title="跳转到第{qno}问原文">Q{qno}</a><span class="mmb-topic-txt">{_hl_topic(qtopic)}</span></div></td>'
                     f'<td class="mmb-col-o">{ov_html}</td>'
                     f'</tr>'
                 )
@@ -736,7 +735,7 @@ def wsc_mindmap_section(link_prefix=''):
                 f'</div>'
                 f'<div class="mmb-stage">'
                 f'<table class="mmb-tbl mmb-wsc-tbl">'
-                f'<thead><tr><th class="mmb-th-q">问</th><th class="mmb-th-t">主　题</th><th class="mmb-th-o">概　况</th></tr></thead>'
+                f'<thead><tr><th class="mmb-th-t">主　题</th><th class="mmb-th-o">概　况</th></tr></thead>'
                 f'<tbody>{"".join(rows_html)}</tbody>'
                 f'</table>'
                 f'</div>'
@@ -782,7 +781,7 @@ def wsc_mindmap_section(link_prefix=''):
     return f'''<div class="mmx mmb rv" id="mmx-{uid}" data-mmx="{uid}" data-mode="single">
   <div class="mmb-dochead">
     <div class="mmb-doctitle">《威斯敏斯德小要理问答》主题 · 概况</div>
-    <div class="mmb-docsub">终极精修一版（整合 09b15/09b16/09b17 · 保留原版绿标三栏括号色块排版 · 点击红字问号直达正文 · 经文均可弹窗）</div>
+    <div class="mmb-docsub">点击红色问号直达对应问答正文 · 经文均可弹窗</div>
   </div>
   <div class="mmx-bar">
     <div class="mmx-views" role="tablist" aria-label="思维导图视图切换">
@@ -800,7 +799,7 @@ def wsc_mindmap_section(link_prefix=''):
   <div class="mmx-pills" role="group" aria-label="按板块筛选">{"".join(part_pills)}</div>
   <div class="mmx-pane on" data-pane="board">
     <div class="mmb-tpills" role="group" aria-label="选择专题导图">{"".join(topic_pills)}</div>
-    <div class="mmb-mobile-hint">↔ 窄屏可左右轻滑查看完整三栏大括号导图，点击红字问号直达下方原文</div>
+    <div class="mmb-mobile-hint">↔ 窄屏下主题列较窄，点击红色问号直达下方原文</div>
     <div class="mmb-sheets">{"".join(sheets_html)}</div>
   </div>
   <div class="mmx-pane" data-pane="panorama">{pan_html}</div>
@@ -839,10 +838,6 @@ def hc_mindmap_section(link_prefix=''):
                     lead_cells = ''
                     if p_idx == 0:
                         lead_cells = (
-                            f'<td class="mmb-hc-ld" rowspan="{n_pts}">'
-                            f'<a class="mmb-ldnum" href="{link_prefix}#ld{ld_no}" data-open-ld="ld{ld_no}" title="展开并跳转到主日 {ld_no} 逐字原文">'
-                            f'<b>{ld_no}</b><span>{_e(qrng)}</span></a>'
-                            f'</td>'
                             f'<td class="mmb-hc-theme" rowspan="{n_pts}">'
                             f'<div class="mmb-hct-main">{_e(theme_t)}</div>'
                             f'<div class="mmb-hct-sub">{_e(otitle)}</div>'
@@ -858,12 +853,12 @@ def hc_mindmap_section(link_prefix=''):
                     f'<article class="mmb-sheet mmb-hc-sheet{on_cls}" data-sheet="{sid}" data-part="{pid}" data-idx="{sheet_idx}">'
                     f'<div class="mmb-banner mmb-banner-hc mmx-c-{col}">'
                     f'<span class="mmb-btag">{icon} {_e(badge)} · {_e(gtitle)}（{_e(ldrng)}）</span>'
-                    f'<h4 class="mmb-btitle">主日 {ld_no} · {_e(theme_t)}</h4>'
+                    f'<h4 class="mmb-btitle">主日 {ld_no}（{_e(qrng)}）· {_e(theme_t)}</h4>'
                     f'<a class="mmb-jump-orig" href="{link_prefix}#ld{ld_no}" data-open-ld="ld{ld_no}">跳转主日 {ld_no} 原文 ↓</a>'
                     f'</div>'
                     f'<div class="mmb-stage">'
                     f'<table class="mmb-tbl mmb-hc-tbl">'
-                    f'<thead><tr><th class="mmb-th-ld">主日</th><th class="mmb-th-ht">主　题</th><th class="mmb-th-kp">要　点</th><th class="mmb-th-o">概　况</th></tr></thead>'
+                    f'<thead><tr><th class="mmb-th-ht">主　题</th><th class="mmb-th-kp">要　点</th><th class="mmb-th-o">概　况</th></tr></thead>'
                     f'<tbody>{"".join(pt_rows)}</tbody>'
                     f'</table>'
                     f'</div>'
@@ -906,7 +901,7 @@ def hc_mindmap_section(link_prefix=''):
     return f'''<div class="mmx mmb rv" id="mmx-{uid}" data-mmx="{uid}" data-mode="single">
   <div class="mmb-dochead">
     <div class="mmb-doctitle">《海德堡要理问答》主日 1—52 主题 · 要点 · 概况</div>
-    <div class="mmb-docsub">终极精修一版（整合 07b12/07b13 · 保留原版红题绿点四栏大括号色块排版 · 点击主日自动展开下方逐字原文）</div>
+    <div class="mmb-docsub">点击「跳转主日原文」自动展开下方逐字原文 · 经文均可弹窗</div>
   </div>
   <div class="mmx-bar">
     <div class="mmx-views" role="tablist" aria-label="海德堡思维导图视图切换">
@@ -924,7 +919,7 @@ def hc_mindmap_section(link_prefix=''):
   <div class="mmx-pills" role="group" aria-label="按海德堡三部筛选">{"".join(part_pills)}</div>
   <div class="mmx-pane on" data-pane="board">
     <div class="mmb-tpills mmb-ldpills" role="group" aria-label="选择主日导图">{"".join(ld_pills)}</div>
-    <div class="mmb-mobile-hint">↔ 窄屏可左右轻滑查看完整四栏大括号导图，点击主日编号自动展开下方逐字原文</div>
+    <div class="mmb-mobile-hint">↔ 窄屏可左右轻滑查看完整导图，点「跳转主日原文」自动展开下方逐字原文</div>
     <div class="mmb-sheets">{"".join(sheets_html)}</div>
   </div>
   <div class="mmx-pane" data-pane="panorama">{pan_html}</div>
@@ -978,7 +973,7 @@ def dual_catechism_mindmap():
         '<div class="mmx mmb mmb-dual rv">'
         '<div class="mmb-dochead">'
         '<div class="mmb-doctitle">《西敏小要理问答》×《海德堡要理问答》七阶结构对照导图</div>'
-        '<div class="mmb-docsub">保留原版三栏色块与高亮排版 · 点击任一彩色徽章直达对应原文问答</div>'
+        '<div class="mmb-docsub">点击任一彩色徽章直达对应原文问答</div>'
         '</div>'
         '<div class="mmb-mobile-hint">↔ 窄屏可左右轻滑查看完整四栏双问答对照导图</div>'
         '<div class="mmb-stage">'

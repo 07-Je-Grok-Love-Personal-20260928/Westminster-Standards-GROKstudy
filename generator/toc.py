@@ -84,9 +84,11 @@ def outline(fn, body):
             groups2[cur1].append(it); cur2=it[1]; groups3[cur2]=[]
         elif it[0]==3 and cur2:
             groups3[cur2].append(it)
-    NUMRE=re.compile(r'^\W*(第|\d|Q\d|[一二三四五六七八九十]+[、.])')
+    NUMRE=re.compile(r'^\W*(第\s*[\d一二三四五六七八九十]|\d{1,3}(?!\d)|Q\d|[一二三四五六七八九十]+[、.])')  # v5.4: 4-digit years (1640年代 / 1647原文) are not section numbers
     l2_idx={}
     for g in groups2.values():
+        if g and all(re.match(r'^信条\s*\d', x[2]) for x in g):
+            continue  # v5.4: labels already carry 信条 N. — avoid "1 信条 1." double numbering
         if g and not any(NUMRE.match(x[2]) for x in g):
             for i,x in enumerate(g,1):
                 x[3]=f'{i}'
