@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v5.4'; DATE='2027-01-02'
+VERSION='v5.5'; DATE='2027-01-02'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
   ('①','📘','WS',[
@@ -389,6 +389,7 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
       <h4>✨ 阅读辅助与流畅体验</h4>
       <div class="seg" id="optSeg">
         <button type="button" data-opt="focus">🎯 阅读聚焦线</button>
+        <button type="button" data-opt="autohide">🪁 顶栏自动隐藏</button>
         <button type="button" data-opt="progbar">📏 顶部进度线</button>
         <button type="button" data-opt="compact">📐 紧凑边距</button>
         <button type="button" data-opt="glass">🧊 毛玻璃</button>

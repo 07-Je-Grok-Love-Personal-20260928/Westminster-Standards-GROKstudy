@@ -30,6 +30,7 @@ const OPTS={motion:{get:()=>LS.get('motion','on')!=='off',set:v=>{LS.set('motion
   glass:{get:()=>LS.get('glass','on')!=='off',set:v=>{LS.set('glass',v?'on':'off');applyGlass()}},
   compact:{get:()=>LS.get('compact','off')==='on',set:v=>{LS.set('compact',v?'on':'off');root.classList.toggle('compact',v)}},
   focus:{get:()=>LS.get('focus','off')==='on',set:v=>{LS.set('focus',v?'on':'off');root.classList.toggle('read-focus',v)}},
+  autohide:{get:()=>LS.get('autohide','on')!=='off',set:v=>{LS.set('autohide',v?'on':'off');root.classList.toggle('nav-auto',v);if(!v){const tb=$('.topbar');if(tb)tb.classList.remove('nav-up')}}},
   progbar:{get:()=>LS.get('progbar','on')!=='off',set:v=>{LS.set('progbar',v?'on':'off');root.classList.toggle('no-prog',!v)}},
   cloze:{get:()=>root.classList.contains('cloze'),set:v=>{root.classList.toggle('cloze',v);if(!v){$$('.rev').forEach(e=>e.classList.remove('rev'));$$('.fc-hidden').forEach(e=>e.classList.remove('fc-hidden'));}else{if(root.dataset.msys==='off')applyMsys('flashcard');if(root.dataset.msys==='flashcard')$$('main :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn)').forEach(e=>e.classList.add('fc-hidden'));}}}};
 const MSYS_VALID=['highlighter','blueprint','editorial','neon','minimal','flashcard','morandi','speedread','glass','vermilion','sermon','velvet','off'];
@@ -57,6 +58,7 @@ applyMkCats(LS.get('mkoff',[]));
 applyCustomColors(LS.get('mkc',{}));
 document.addEventListener('input',e=>{const inp=e.target.closest('input[data-mkcolor]');if(!inp)return;const cur=LS.get('mkc',{});cur[inp.dataset.mkcolor]=inp.value;applyCustomColors(cur);});
 function applyGlass(){root.classList.toggle('glass',GLASS_OK()&&OPTS.glass.get()&&OPTS.motion.get())}
+root.classList.toggle('nav-auto',OPTS.autohide.get());
 function syncOpts(){$$('[data-opt]').forEach(b=>{const o=OPTS[b.dataset.opt];if(o){const on=o.get();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}
 document.addEventListener('click',e=>{
   const mb=e.target.closest('button[data-msys]');if(mb){applyMsys(mb.dataset.msys);return}
@@ -132,7 +134,7 @@ function setAct(n){if(n===actN)return;actN=n;let need=null;if(!holdOpen)for(let 
   for(let p=li.parentElement.closest('li');p;p=p.parentElement.closest('li'))p.classList.add('path');
   if(tocBox.matches(':hover'))return;const br=tocBox.getBoundingClientRect(),ar=a.getBoundingClientRect();
   if(ar.top<br.top+70||ar.bottom>br.bottom-24)tocBox.scrollTop+=ar.top-br.top-br.height*0.4}
-let spyT=0;addEventListener('scroll',()=>{if(!spyT)spyT=setTimeout(()=>{spyT=0;spy()},140)},{passive:true});
+let spyT=0;const scheduleSpy=()=>{if(!spyT)spyT=setTimeout(()=>{spyT=0;spy()},180)};
 addEventListener('scrollend',()=>spy());addEventListener('resize',()=>{tDirty=true},{passive:true});
 let tdT;function tocDirty(){clearTimeout(tdT);tdT=setTimeout(()=>{tDirty=true;spy()},250)}
 setTimeout(()=>spy(true),700);
@@ -156,13 +158,23 @@ if(tocBox){const rs=document.createElement('div');rs.className='toc-rs';rs.tabIn
   window.__tocSetW=w=>{setW(w,true);done()}}
 
 /* ---------- scroll: progress + floating nav cluster (one rAF per frame max) ---------- */
-const pg=$('.progress i'), fab=$('.fab'), fr=$('.fab .fr1'), fm=$('.fab-main');let ticking=false,lastTop=-1,dirY=0;
+const pgBar=$('.progress'), pg=$('.progress i'), fab=$('.fab'), fr=$('.fab .fr1'), fm=$('.fab-main'), tb=$('.topbar');let ticking=false,lastTop=-1,dirY=0,navDirY=0,lastScroll=0,navHidden=false;
 const SDA=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');if(SDA)root.classList.add('sda');
 let maxS=0;const remax=()=>{maxS=root.scrollHeight-root.clientHeight||1};
-function onFrame(){ticking=false;const y=window.scrollY;if(y===lastTop)return;const dy=y-lastTop;lastTop=y;if(!maxS)remax();const p=Math.min(1,y/maxS);
+function onFrame(){ticking=false;const now=performance.now();lastScroll=now;const y=window.scrollY;if(y===lastTop)return;const dy=y-lastTop;lastTop=y;if(!maxS)remax();const p=Math.min(1,y/maxS);
   if(!SDA){if(pg)pg.style.transform='scaleX('+p.toFixed(4)+')';if(fr)fr.style.strokeDashoffset=(100-p*100).toFixed(1)}
-  if(fab){dirY=dy>0?Math.min(dirY+dy,400):Math.max(dirY+dy,-400);if(dirY>160&&y>500){fab.classList.add('hide');dirY=0}else if(dirY<-60||y<200||p>.985){fab.classList.remove('hide');dirY=Math.min(dirY,0)}}}
+  if(fab){dirY=dy>0?Math.min(dirY+dy,400):Math.max(dirY+dy,-400);if(dirY>160&&y>500){fab.classList.add('hide');dirY=0}else if(dirY<-60||y<200||p>.985){fab.classList.remove('hide');dirY=Math.min(dirY,0)}}
+  if(tb&&root.classList.contains('nav-auto')){
+    let want=navHidden;
+    if(y<140){want=false;navDirY=0}
+    else{navDirY=(dy>0?(navDirY<0?0:navDirY):(navDirY>0?0:navDirY))+dy;
+      if(!navHidden&&navDirY>120&&y>220){if(!$('.ndd.open')&&!$('#themePanel.open'))want=true;navDirY=0}
+      else if(navHidden&&navDirY<-28){want=false;navDirY=0}}
+    if(want!==navHidden){navHidden=want;tb.classList.toggle('nav-up',want);if(pgBar)pgBar.classList.toggle('nav-up',want)}
+  }
+  scheduleSpy()}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onFrame)}},{passive:true});addEventListener('resize',()=>{maxS=0},{passive:true});new ResizeObserver(()=>{maxS=0}).observe(body);requestAnimationFrame(onFrame);
+addEventListener('pointermove',e=>{if(tb&&navHidden&&e.clientY<24){navHidden=false;tb.classList.remove('nav-up');if(pgBar)pgBar.classList.remove('nav-up')}},{passive:true});
 if(fab){const setOpen=o=>{fab.classList.toggle('open',o);fm.setAttribute('aria-expanded',o)};
   fm.addEventListener('click',e=>{e.stopPropagation();setOpen(!fab.classList.contains('open'))});
   document.addEventListener('click',e=>{if(!fab.contains(e.target))setOpen(false)});
@@ -233,7 +245,7 @@ function mmConfig(){const dark=root.dataset.theme==='dark';const a1=probe('var(-
     flowchart:{useMaxWidth:true,htmlLabels:true,curve:'basis'},mindmap:{useMaxWidth:true}}}
 function getMermaid(){if(mm)return Promise.resolve(mm);if(mmLoading)return mmLoading;
   mmLoading=loadScript('assets/vendor/mermaid/mermaid.min.js').then(()=>window.mermaid).then(m=>{mm=m;mm.initialize(mmConfig());return mm});return mmLoading}
-let mmQueue=Promise.resolve(), lastScroll=0;addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
+let mmQueue=Promise.resolve();
 /* heavy work only when the user is not actively scrolling, and in idle time */
 const whenCalm=()=>new Promise(res=>{const calm=()=>performance.now()-lastScroll>250;const chk=()=>{if(calm())idle(()=>calm()?res():setTimeout(chk,160),{timeout:1500});else setTimeout(chk,160)};chk()});
 function renderMermaid(el){if(!mmSrc.has(el))mmSrc.set(el,el.textContent);mmQueue=mmQueue.then(whenCalm).then(()=>getMermaid()).then(m=>whenCalm().then(()=>m)).then(m=>{el.removeAttribute('data-processed');el.innerHTML=mmSrc.get(el);return m.run({nodes:[el]})}).then(()=>{el.setAttribute('data-done','');mmDone.add(el)}).catch(e=>{console.warn(e);el.setAttribute('data-done','');el.innerHTML='<p class="muted">图表加载失败（可能是网络限制），请刷新重试。</p>'})}

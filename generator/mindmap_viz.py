@@ -729,8 +729,7 @@ def wsc_mindmap_section(link_prefix=''):
             sheets_html.append(
                 f'<article class="mmb-sheet mmb-wsc-sheet{on_cls}" data-sheet="{sid}" data-part="{pid}" data-idx="{sheet_idx}">'
                 f'<div class="mmb-banner mmb-banner-sage">'
-                f'<span class="mmb-btag">{icon} {_e(badge)} · {_e(qrng)}</span>'
-                f'<h4 class="mmb-btitle">{_e(_spaced_title(stitle.split("：")[0]))}</h4>'
+                f'<h4 class="mmb-btitle">{_e(_spaced_title(stitle.split("：")[0]))}（{_e(qrng)}）</h4>'
                 f'<span class="mmb-bsum">{_e(ssum)}</span>'
                 f'</div>'
                 f'<div class="mmb-stage">'
@@ -852,7 +851,6 @@ def hc_mindmap_section(link_prefix=''):
                 sheets_html.append(
                     f'<article class="mmb-sheet mmb-hc-sheet{on_cls}" data-sheet="{sid}" data-part="{pid}" data-idx="{sheet_idx}">'
                     f'<div class="mmb-banner mmb-banner-hc mmx-c-{col}">'
-                    f'<span class="mmb-btag">{icon} {_e(badge)} · {_e(gtitle)}（{_e(ldrng)}）</span>'
                     f'<h4 class="mmb-btitle">主日 {ld_no}（{_e(qrng)}）· {_e(theme_t)}</h4>'
                     f'<a class="mmb-jump-orig" href="{link_prefix}#ld{ld_no}" data-open-ld="ld{ld_no}">跳转主日 {ld_no} 原文 ↓</a>'
                     f'</div>'
