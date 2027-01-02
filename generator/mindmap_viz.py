@@ -426,9 +426,255 @@ HC_PARTS = [
 ]
 
 
+import re as _re
+
+# ==============================================================================
+# 3. FAITHFUL ORIGINAL-LAYOUT VISUAL CHART ENGINE (v5.2)
+#    Recreates 09b17 (WSC 3-col) & 07b13 (Heidelberg 4-col) with:
+#    - Sage-green section headers, crimson/emerald typography, SVG curly braces
+#    - Original multi-color highlighters (yellow/lime/sky/rose/peach/lavender)
+#    - Interactive Horizontal SVG Cubic-Bezier Mind-Map Panorama
+#    - Animated Theological Flowcharts & Bilateral Dual Alignment
+# ==============================================================================
+
+_SVG_BRACE_L = (
+    '<svg class="mmb-brace" viewBox="0 0 18 100" preserveAspectRatio="none" aria-hidden="true">'
+    '<path class="mmb-bpath" d="M16,2 C7,2 9,46 2,50 C9,54 7,98 16,98" '
+    'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>'
+    '</svg>'
+)
+
+_CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧']
+
+# Protect parenthetical Bible refs like （太 22:37-40） or （出 20 · 申 5） from inner span splits
+_BIBLE_REF_RE = _re.compile(r'（[^）]*?(?:\d+[:：]\d+|出\s*20|申\s*5|诗\s*92|太\s*\d+|罗\s*\d+|林前|林后|弗\s*\d+|来\s*\d+|创\s*\d+|启\s*\d+)[^）]*?）')
+
+# Multi-color semantic highlight rules modeled directly on 09b17 & 07b13 original charts:
+# mh-y: warm yellow (core glory/gospel/comfort), mh-g: lime/mint (divine grace/Trinity/order),
+# mh-b: sky/cyan (key doctrinal concepts/truth), mh-p: rose pink (conditions/warnings/sin/prohibitions),
+# mh-o: soft peach (action/restoration/means), mh-v: lavender (cross/soul/sacraments/prayer),
+# mt-b: cobalt blue text (active divine verbs), mt-r: crimson text (sin/misery/judgment)
+_HL_RULES = [
+    (_re.compile(r'(荣耀神|唯一准则|福音中|愁苦|救赎|感恩|救主耶稣基督|主耶稣基督|十条诫命|主祷文|阿们|唯独因信称义|恩典之约|生命之约)'), 'mh-y'),
+    (_re.compile(r'(从永远所定|美意|荣耀|预定|圣灵的感动|有效的恩召|保守|管理|公义|圣洁|生命|唯一赎罪之法|白白恩典|称义|成圣|得儿子名分|三位一体|独一真神|永生确据|甘心乐意|圣父|圣子|圣灵)'), 'mh-g'),
+    (_re.compile(r'(当信的真理|当尽的本分|创造之工|护理之工|道德律|公义要求|真信心|确实的知识|坚定的信靠|神人二性|三重职分|道成肉身|启示|预表|成就|洗礼|圣餐|蒙恩之道|天国钥匙|圣安息日|主日)'), 'mh-b'),
+    (_re.compile(r'(以祂为乐|条件|禁止|刑罚|罪恶和愁苦|罪恶|堕落|原罪|本罪|忿怒|咒诅|地狱|偶像|妄称|不可|反禁止|弃绝|悖逆|老我)'), 'mh-p'),
+    (_re.compile(r'(取得|恢复|顺服|悔改得生|信靠基督|爱神|爱人如己|试炼中|忍耐|代求|降卑|升高|复活|升天)'), 'mh-o'),
+    (_re.compile(r'(十字架|宝血|灵魂|身体|教会|圣徒相通|赦免|祈求|敬拜)'), 'mh-v'),
+]
+
+_TOPIC_HL_RE = _re.compile(
+    r'(目的|准则|教导|预旨|创造|护理|堕落|罪恶|愁苦|救主|职分|降卑|升高|恩召|称义|儿子名分|成圣|益处|本分|道德律|总纲|序言|诫命|吩咐|禁止|原因|安息日|刑罚|信心|悔改|蒙恩之道|读经|圣礼|洗礼|圣餐|祷告|祈求|结语|阿们|真神|位格|中保|拯救)'
+)
+
+def _spaced_title(s):
+    """Add gentle visual spacing for short 2–5 char Chinese banner titles like 09b17 ('引 言', '神 的 预 旨')."""
+    clean = s.strip()
+    if len(clean) <= 5 and all('\u4e00' <= ch <= '\u9fff' for ch in clean):
+        return '　'.join(clean)
+    return clean
+
+def _hl_topic(text):
+    """Apply subtle pale-yellow focus highlight to WSC 主题 column, faithful to 09b17."""
+    esc_t = _e(text)
+    return _TOPIC_HL_RE.sub(r'<span class="mh-ty">\1</span>', esc_t, count=2)
+
+def _hl_rich(text):
+    """Apply original 09b17/07b13 multi-color highlighter shading & arrow/dash formatting while protecting Bible refs."""
+    if not text:
+        return ''
+    # Protect Bible ref spans first
+    placeholders = []
+    def _stash(m):
+        idx = len(placeholders)
+        placeholders.append(_e(m.group(0)))
+        return f'@@BREF{idx}@@'
+    safe = _BIBLE_REF_RE.sub(_stash, str(text))
+    out = _e(safe)
+    # Apply highlight rules only to plain text segments outside tags
+    for pat, cls in _HL_RULES:
+        parts = _re.split(r'(<[^>]+>|@@BREF\d+@@)', out)
+        in_span = 0
+        for i, seg in enumerate(parts):
+            if seg.startswith('<span '):
+                in_span += 1
+            elif seg == '</span>':
+                in_span = max(0, in_span - 1)
+            elif i % 2 == 0 and seg and in_span == 0:
+                parts[i] = pat.sub(f'<span class="{cls}">\\1</span>', seg)
+        out = ''.join(parts)
+    # Format visual connectors faithful to original charts
+    out = out.replace('——', '<span class="mmb-dash">——</span>')
+    out = out.replace('→', '<span class="mmb-arr" aria-hidden="true">═══►</span>')
+    # Restore protected Bible refs
+    for idx, val in enumerate(placeholders):
+        out = out.replace(f'@@BREF{idx}@@', val)
+    return out
+
+
+def _render_wsc_overview_cell(branches):
+    """Render WSC 概况 cell with authentic SVG curly braces, circled numbers, em-dashes & multi-color highlighters."""
+    blocks = []
+    for blab, subs in branches:
+        clean_subs = [s for s in subs if s]
+        use_num = len(clean_subs) >= 3
+        lines_html = []
+        for idx, sp in enumerate(clean_subs):
+            num_badge = f'<span class="mmb-cnum">{_CIRCLED[idx]}</span>' if (use_num and idx < len(_CIRCLED)) else ''
+            lines_html.append(f'<div class="mmb-line">{num_badge}<span class="mmb-ltxt">{_hl_rich(sp)}</span></div>')
+        if len(clean_subs) >= 2:
+            blocks.append(
+                f'<div class="mmb-bgroup">'
+                f'<span class="mmb-stem">{_e(blab)}</span>'
+                f'{_SVG_BRACE_L}'
+                f'<div class="mmb-blines">{"".join(lines_html)}</div>'
+                f'</div>'
+            )
+        else:
+            single = lines_html[0] if lines_html else ''
+            blocks.append(
+                f'<div class="mmb-bgroup mmb-bsingle">'
+                f'<span class="mmb-stem">{_e(blab)}</span>'
+                f'<span class="mmb-dash">——</span>'
+                f'<div class="mmb-blines">{single}</div>'
+                f'</div>'
+            )
+    return ''.join(blocks)
+
+
+def _split_hc_summary(summary):
+    """Split a Heidelberg 概况 string into clean visual branch lines like 07b13."""
+    s = str(summary).strip()
+    # If already has circled numbers ① ② ③, split cleanly on them
+    if '①' in s and '②' in s:
+        segs = [x.strip() for x in _re.split(r'(?=[①②③④⑤⑥])', s) if x.strip()]
+        return segs
+    # Otherwise split on Chinese semicolon ；
+    if '；' in s:
+        return [x.strip() for x in s.split('；') if x.strip()]
+    # If long and has arrow →, keep as structured flow or split on commas if 3+ clauses
+    if '、' in s and len(s) > 28 and '（' not in s:
+        return [x.strip() for x in s.split('、') if x.strip()]
+    return [s]
+
+
+def _render_hc_overview_lines(summary):
+    """Render Heidelberg 概况 cell with authentic curly-brace left edge, circled numbers, arrows & highlighters."""
+    segs = _split_hc_summary(summary)
+    lines = []
+    for idx, seg in enumerate(segs):
+        # Check if segment starts with circled number
+        if seg and seg[0] in _CIRCLED:
+            cnum = seg[0]
+            rest = seg[1:].strip()
+            lines.append(f'<div class="mmb-line"><span class="mmb-cnum">{cnum}</span><span class="mmb-ltxt">{_hl_rich(rest)}</span></div>')
+        else:
+            lines.append(f'<div class="mmb-line"><span class="mmb-ltxt">{_hl_rich(seg)}</span></div>')
+    return (
+        f'<div class="mmb-hc-bracewrap">'
+        f'{_SVG_BRACE_L}'
+        f'<div class="mmb-blines">{"".join(lines)}</div>'
+        f'</div>'
+    )
+
+
+def _render_bezier_panorama(uid, root_title, root_sub, branches_data, target_kind):
+    """Render a crisp interactive horizontal SVG cubic-Bezier panorama mind map!
+    branches_data: list of (part_id, part_badge, part_title, color_key, icon, [(item_id, label, range_txt, jump_href)])
+    Clicking any leaf node switches directly to that chart in View 1!
+    """
+    col_hex = {
+        'gold': '#c98a18', 'blue': '#2563eb', 'emerald': '#15803d',
+        'rose': '#dc2626', 'violet': '#7c3aed', 'teal': '#0d9488', 'amber': '#d97706',
+    }
+    # Compute clean vertical coordinates for all leaf nodes
+    row_h = 34
+    group_gap = 18
+    top_pad = 24
+    y_cur = top_pad
+    layout_parts = []
+    for pid, badge, title, col, icon, items in branches_data:
+        y_start = y_cur
+        item_ys = []
+        for it in items:
+            item_ys.append((y_cur + row_h / 2, it))
+            y_cur += row_h
+        y_end = y_cur - row_h
+        y_mid = (y_start + y_end) / 2 + row_h / 2 if items else y_cur
+        layout_parts.append((pid, badge, title, col, icon, y_mid, item_ys))
+        y_cur += group_gap
+
+    total_h = max(360, int(y_cur + 16))
+    w = 980
+    x_root = 18
+    w_root = 188
+    x_p = 286
+    w_p = 210
+    x_leaf = 582
+    w_leaf = 378
+    y_root = total_h / 2
+
+    svg_paths = []
+    svg_nodes = []
+
+    # Root node
+    svg_nodes.append(
+        f'<g class="mmb-pan-root">'
+        f'<rect x="{x_root}" y="{y_root - 34:.1f}" width="{w_root}" height="68" rx="14" class="mmb-pr-rect"/>'
+        f'<text x="{x_root + w_root/2:.1f}" y="{y_root - 6:.1f}" text-anchor="middle" class="mmb-pr-title">{_e(root_title)}</text>'
+        f'<text x="{x_root + w_root/2:.1f}" y="{y_root + 16:.1f}" text-anchor="middle" class="mmb-pr-sub">{_e(root_sub)}</text>'
+        f'</g>'
+    )
+
+    for pid, badge, title, col, icon, y_mid, item_ys in layout_parts:
+        c = col_hex.get(col, '#2563eb')
+        # Cubic Bezier from root right-center to part left-center
+        x1, y1 = x_root + w_root, y_root
+        x2, y2 = x_p, y_mid
+        cx1, cx2 = x1 + (x2 - x1) * 0.48, x2 - (x2 - x1) * 0.48
+        svg_paths.append(
+            f'<path class="mmb-pan-curve mmb-c-{col}" d="M{x1:.1f},{y1:.1f} C{cx1:.1f},{y1:.1f} {cx2:.1f},{y2:.1f} {x2:.1f},{y2:.1f}" '
+            f'fill="none" stroke="{c}" stroke-width="2.6" stroke-linecap="round"/>'
+        )
+        short_t = title.split('（')[0]
+        svg_nodes.append(
+            f'<g class="mmb-pan-part mmb-c-{col}" data-jump-part="{pid}">'
+            f'<rect x="{x_p}" y="{y_mid - 20:.1f}" width="{w_p}" height="40" rx="11" class="mmb-pp-rect" stroke="{c}"/>'
+            f'<text x="{x_p + 12}" y="{y_mid - 3:.1f}" class="mmb-pp-badge" fill="{c}">{_e(badge)}</text>'
+            f'<text x="{x_p + 12}" y="{y_mid + 13:.1f}" class="mmb-pp-title">{_e(short_t[:13])}</text>'
+            f'</g>'
+        )
+        for iy, (item_id, label, rng, href) in item_ys:
+            lx1, ly1 = x_p + w_p, y_mid
+            lx2, ly2 = x_leaf, iy
+            lcx1, lcx2 = lx1 + (lx2 - lx1) * 0.46, lx2 - (lx2 - lx1) * 0.46
+            svg_paths.append(
+                f'<path class="mmb-pan-subcurve mmb-c-{col}" d="M{lx1:.1f},{ly1:.1f} C{lcx1:.1f},{ly1:.1f} {lcx2:.1f},{ly2:.1f} {lx2:.1f},{ly2:.1f}" '
+                f'fill="none" stroke="{c}" stroke-width="1.6" stroke-opacity="0.72"/>'
+            )
+            lbl_cut = label if len(label) <= 18 else label[:17] + '…'
+            svg_nodes.append(
+                f'<g class="mmb-pan-leaf mmb-c-{col}" data-open-sheet="{_e(item_id)}" tabindex="0" role="button" aria-label="查看 {_e(label)} 原版导图">'
+                f'<rect x="{x_leaf}" y="{iy - 13:.1f}" width="{w_leaf}" height="26" rx="7" class="mmb-pl-rect" stroke="{c}"/>'
+                f'<rect x="{x_leaf}" y="{iy - 13:.1f}" width="5" height="26" rx="2.5" fill="{c}"/>'
+                f'<text x="{x_leaf + 14}" y="{iy + 4.5:.1f}" class="mmb-pl-lbl">{_e(lbl_cut)}</text>'
+                f'<text x="{x_leaf + w_leaf - 10}" y="{iy + 4.5:.1f}" text-anchor="end" class="mmb-pl-rng" fill="{c}">{_e(rng)}</text>'
+                f'</g>'
+            )
+
+    return (
+        f'<div class="mmb-pan-hint">🖱️ 点击右侧任意彩色分支节点，即可一键切换到该专题的「原版排版导图」；窄屏可左右滑动浏览完整横向导图</div>'
+        f'<div class="mmb-stage mmb-pan-stage">'
+        f'<svg class="mmb-pan-svg" viewBox="0 0 {w} {total_h}" width="{w}" height="{total_h}" role="img" aria-label="{_e(root_title)} 横向全景思维导图">'
+        f'<g class="mmb-pan-paths">{"".join(svg_paths)}</g>'
+        f'<g class="mmb-pan-nodes">{"".join(svg_nodes)}</g>'
+        f'</svg>'
+        f'</div>'
+    )
+
+
 def _render_flow_svg(nodes, color_map):
     """Render an animated responsive SVG horizontal/wrapping theological flowchart."""
-    # We render a clean HTML+SVG animated connector flow so text wraps cleanly at every viewport width!
     steps = []
     total = len(nodes)
     for idx, (badge, title, sub, col, icon, href) in enumerate(nodes):
@@ -448,55 +694,61 @@ def _render_flow_svg(nodes, color_map):
 
 
 def wsc_mindmap_section(link_prefix=''):
-    """Interactive animated WSC Mind Map & Flowchart (107 Qs, 31 sections) for index.html."""
+    """v5.2 Definitive WSC Mind Map Studio (faithful 09b17 layout + horizontal Bezier panorama + 8-stage flowchart)."""
     uid = "wsc-kb"
-    # Filter pills
-    pills = ['<button type="button" class="mmx-pill on" data-part="all">全部 31 专题（107问）</button>']
+    # Part filter pills
+    part_pills = ['<button type="button" class="mmx-pill on" data-part="all">全部 31 专题（107问）</button>']
     for pid, badge, title, col, icon, _, secs in WSC_PARTS:
-        pills.append(f'<button type="button" class="mmx-pill mmx-c-{col}" data-part="{pid}">{icon} {_e(badge)} · {_e(title.split("（")[0])}</button>')
+        part_pills.append(f'<button type="button" class="mmx-pill mmx-c-{col}" data-part="{pid}">{icon} {_e(badge)} · {_e(title.split("（")[0])}</button>')
 
-    # 1. Interactive Tree Mind Map view
-    tree_parts = []
+    # Build 31 faithful 09b17 sheets + selector pills + panorama data
+    topic_pills = []
+    sheets_html = []
+    pan_branches = []
+    sheet_idx = 0
     for pid, badge, title, col, icon, flow_sum, secs in WSC_PARTS:
-        sec_nodes = []
-        for s_idx, (sid, stitle, qrng, aq, ssum, items) in enumerate(secs):
-            q_html = []
-            for qno, qtopic, branches in items:
-                br_html = []
-                for blab, subs in branches:
-                    sub_pills = ''.join(f'<span class="mmx-leaf">{_e(sp)}</span>' for sp in subs)
-                    br_html.append(f'<div class="mmx-bgrp"><span class="mmx-blab">{_e(blab)}</span><div class="mmx-leaves">{sub_pills}</div></div>')
-                q_html.append(
-                    f'<div class="mmx-qrow">'
-                    f'<a class="mmx-qbadge" href="{link_prefix}#q{qno}" title="跳转到第{qno}问正文">Q{qno}</a>'
-                    f'<div class="mmx-qmain"><div class="mmx-qtopic">{_e(qtopic)}</div><div class="mmx-qbr">{"".join(br_html)}</div></div>'
-                    f'</div>'
-                )
-            # Open the first 2 sections of intro/believe by default for instant visual richness; rest toggle smoothly
-            is_open = ' open' if (pid == 'intro' or s_idx == 0) else ''
-            sec_nodes.append(
-                f'<details class="mmx-branch mmx-c-{col}"{is_open}>'
-                f'<summary class="mmx-bsum">'
-                f'<span class="mmx-bdot" aria-hidden="true"></span>'
-                f'<span class="mmx-btitle">{_e(stitle)}</span>'
-                f'<span class="mmx-brng">{_e(qrng)}</span>'
-                f'<span class="mmx-bsumtxt">{_e(ssum)}</span>'
-                f'<span class="mmx-bchev" aria-hidden="true">▾</span>'
-                f'</summary>'
-                f'<div class="mmx-bbody">{"".join(q_html)}</div>'
-                f'</details>'
+        pan_items = []
+        for sid, stitle, qrng, aq, ssum, items in secs:
+            is_first = (sheet_idx == 0)
+            on_cls = ' on' if is_first else ''
+            topic_pills.append(
+                f'<button type="button" class="mmb-tpill mmx-c-{col}{on_cls}" data-sheet="{sid}" data-part="{pid}" title="{_e(stitle)}（{_e(qrng)}）">'
+                f'<span class="mmb-tprng">{_e(qrng.replace("问",""))}</span>{_e(stitle.split("：")[0])}</button>'
             )
-        tree_parts.append(
-            f'<div class="mmx-part mmx-c-{col}" data-part="{pid}">'
-            f'<div class="mmx-phead">'
-            f'<span class="mmx-picon">{icon}</span>'
-            f'<div class="mmx-ptxt"><div class="mmx-pbadge">{_e(badge)}</div><h4>{_e(title)}</h4><p class="mmx-pflow">{_e(flow_sum)}</p></div>'
-            f'</div>'
-            f'<div class="mmx-branches">{"".join(sec_nodes)}</div>'
-            f'</div>'
-        )
+            pan_items.append((sid, stitle, qrng, f"{link_prefix}#q{aq}"))
 
-    # 2. Animated Theological Flowchart view (macro + 8-stage redemption/duty flow)
+            rows_html = []
+            for qno, qtopic, branches in items:
+                ov_html = _render_wsc_overview_cell(branches)
+                rows_html.append(
+                    f'<tr>'
+                    f'<td class="mmb-col-q"><a class="mmb-qnum" href="{link_prefix}#q{qno}" title="跳转到第{qno}问原文">{qno}</a></td>'
+                    f'<td class="mmb-col-t"><div class="mmb-topic">{_hl_topic(qtopic)}</div></td>'
+                    f'<td class="mmb-col-o">{ov_html}</td>'
+                    f'</tr>'
+                )
+            sheets_html.append(
+                f'<article class="mmb-sheet mmb-wsc-sheet{on_cls}" data-sheet="{sid}" data-part="{pid}" data-idx="{sheet_idx}">'
+                f'<div class="mmb-banner mmb-banner-sage">'
+                f'<span class="mmb-btag">{icon} {_e(badge)} · {_e(qrng)}</span>'
+                f'<h4 class="mmb-btitle">{_e(_spaced_title(stitle.split("：")[0]))}</h4>'
+                f'<span class="mmb-bsum">{_e(ssum)}</span>'
+                f'</div>'
+                f'<div class="mmb-stage">'
+                f'<table class="mmb-tbl mmb-wsc-tbl">'
+                f'<thead><tr><th class="mmb-th-q">问</th><th class="mmb-th-t">主　题</th><th class="mmb-th-o">概　况</th></tr></thead>'
+                f'<tbody>{"".join(rows_html)}</tbody>'
+                f'</table>'
+                f'</div>'
+                f'</article>'
+            )
+            sheet_idx += 1
+        pan_branches.append((pid, badge, title, col, icon, pan_items))
+
+    # Panorama view
+    pan_html = _render_bezier_panorama(uid, "《西敏小要理问答》", "107问 · 31专题全景", pan_branches, "wsc")
+
+    # Flowchart view
     flow_nodes = [
         ("1–3问", "引言与准则", "荣耀神、以祂为乐；唯独圣经为准则", "gold", "🎯", f"{link_prefix}#q1"),
         ("4–12问", "神、预旨、创造与护理", "三一真神 → 永恒预旨 → 六日创造 → 生命之约", "blue", "✨", f"{link_prefix}#q4"),
@@ -527,220 +779,214 @@ def wsc_mindmap_section(link_prefix=''):
         + '</div>'
     )
 
-    # 3. Compact All-in-One Memory Cards view (faithful tabular 主题·概况 reimagined for mobile + desktop)
-    card_blocks = []
-    for pid, badge, title, col, icon, _, secs in WSC_PARTS:
-        for sid, stitle, qrng, aq, ssum, items in secs:
-            rows = []
-            for qno, qtopic, branches in items:
-                pts = ' · '.join(f'<b>{_e(bl)}：</b>{" / ".join(_e(x) for x in ss)}' for bl, ss in branches)
-                rows.append(f'<div class="mmx-crow"><a class="mmx-cnum" href="{link_prefix}#q{qno}">Q{qno}</a><div class="mmx-ctop">{_e(qtopic)}</div><div class="mmx-cval">{pts}</div></div>')
-            card_blocks.append(
-                f'<div class="mmx-card mmx-c-{col}" data-part="{pid}">'
-                f'<div class="mmx-chead"><span class="mmx-ctit">{icon} {_e(stitle)}</span><span class="mmx-crng">{_e(qrng)}</span></div>'
-                f'<div class="mmx-crows">{"".join(rows)}</div>'
-                f'</div>'
-            )
-    cards_html = f'<div class="mmx-card-grid">{"".join(card_blocks)}</div>'
-
-    return f'''<div class="mmx rv" id="mmx-{uid}" data-mmx="{uid}">
+    return f'''<div class="mmx mmb rv" id="mmx-{uid}" data-mmx="{uid}" data-mode="single">
+  <div class="mmb-dochead">
+    <div class="mmb-doctitle">《威斯敏斯德小要理问答》主题 · 概况</div>
+    <div class="mmb-docsub">终极精修一版（整合 09b15/09b16/09b17 · 保留原版绿标三栏括号色块排版 · 点击红字问号直达正文 · 经文均可弹窗）</div>
+  </div>
   <div class="mmx-bar">
     <div class="mmx-views" role="tablist" aria-label="思维导图视图切换">
-      <button type="button" class="mmx-vbtn on" data-view="tree" role="tab" aria-selected="true">🌳 互动思维导图</button>
-      <button type="button" class="mmx-vbtn" data-view="flow" role="tab" aria-selected="false">🌊 教义流程图</button>
-      <button type="button" class="mmx-vbtn" data-view="cards" role="tab" aria-selected="false">🗂️ 主题概况卡</button>
+      <button type="button" class="mmx-vbtn on" data-view="board" role="tab" aria-selected="true">📋 原版排版导图</button>
+      <button type="button" class="mmx-vbtn" data-view="panorama" role="tab" aria-selected="false">🌳 横向全景导图</button>
+      <button type="button" class="mmx-vbtn" data-view="flow" role="tab" aria-selected="false">🌊 八阶流程图</button>
     </div>
     <div class="mmx-acts">
-      <button type="button" class="mmx-abtn" data-act="open-all">＋ 展开全部分支</button>
-      <button type="button" class="mmx-abtn" data-act="close-all">－ 收起到一级</button>
+      <button type="button" class="mmx-abtn" data-nav="prev" title="上一张专题导图">◀ 上一图</button>
+      <span class="mmb-counter" data-counter>1 / {sheet_idx}</span>
+      <button type="button" class="mmx-abtn" data-nav="next" title="下一张专题导图">下一图 ▶</button>
+      <button type="button" class="mmx-abtn mmb-tile-btn" data-act="toggle-tile" aria-pressed="false">📚 全部平铺</button>
     </div>
   </div>
-  <div class="mmx-pills">{"".join(pills)}</div>
-  <div class="mmx-pane on" data-pane="tree">
-    <div class="mmx-root-hub">
-      <span class="mmx-rh-icon">📙</span>
-      <div><b>《威斯敏斯特小要理问答》107问 · 全景思维导图</b><small>点击各专题展开/收起分支；点击 Q1–Q107 徽章直达正文问答</small></div>
-    </div>
-    <div class="mmx-tree">{"".join(tree_parts)}</div>
+  <div class="mmx-pills" role="group" aria-label="按板块筛选">{"".join(part_pills)}</div>
+  <div class="mmx-pane on" data-pane="board">
+    <div class="mmb-tpills" role="group" aria-label="选择专题导图">{"".join(topic_pills)}</div>
+    <div class="mmb-mobile-hint">↔ 窄屏可左右轻滑查看完整三栏大括号导图，点击红字问号直达下方原文</div>
+    <div class="mmb-sheets">{"".join(sheets_html)}</div>
   </div>
+  <div class="mmx-pane" data-pane="panorama">{pan_html}</div>
   <div class="mmx-pane" data-pane="flow">{flow_html}</div>
-  <div class="mmx-pane" data-pane="cards">{cards_html}</div>
 </div>'''
 
 
 def hc_mindmap_section(link_prefix=''):
-    """Interactive animated Heidelberg Catechism Mind Map & Redemption Flowchart (52 Lord's Days) for creeds.html."""
+    """v5.2 Definitive Heidelberg Catechism Mind Map Studio (faithful 07b13 4-col layout + Bezier panorama + flowchart)."""
     uid = "hc-kb"
-    pills = ['<button type="button" class="mmx-pill on" data-part="all">全部 52 主日（129问）</button>']
+    part_pills = ['<button type="button" class="mmx-pill on" data-part="all">全部 52 主日（129问）</button>']
     for pid, badge, title, col, icon, _, groups in HC_PARTS:
-        pills.append(f'<button type="button" class="mmx-pill mmx-c-{col}" data-part="{pid}">{icon} {_e(badge)} · {_e(title.split("（")[0])}</button>')
+        part_pills.append(f'<button type="button" class="mmx-pill mmx-c-{col}" data-part="{pid}">{icon} {_e(badge)} · {_e(title.split("（")[0])}</button>')
 
-    # 1. Interactive Tree view
-    tree_parts = []
+    ld_pills = []
+    sheets_html = []
+    pan_branches = []
+    sheet_idx = 0
     for pid, badge, title, col, icon, flow_sum, groups in HC_PARTS:
-        g_nodes = []
-        for g_idx, (gid, gtitle, ldrng, lds) in enumerate(groups):
-            ld_rows = []
-            for ldno, qrng, out_t, theme, pts in lds:
-                pt_html = ''.join(
-                    f'<div class="mmx-bgrp"><span class="mmx-blab">{_e(kp)}</span><div class="mmx-leaves"><span class="mmx-leaf">{_e(sm)}</span></div></div>'
-                    for kp, sm in pts
-                )
-                ld_rows.append(
-                    f'<div class="mmx-qrow">'
-                    f'<a class="mmx-qbadge mmx-ldbadge" href="{link_prefix}#ld{ldno}" data-open-ld="ld{ldno}" title="展开并跳转到主日 {ldno} 原文">主日{ldno}</a>'
-                    f'<div class="mmx-qmain">'
-                    f'<div class="mmx-qtopic"><b>{_e(theme)}</b> <span class="mmx-qmeta">（{_e(qrng)}）· {_e(out_t)}</span></div>'
-                    f'<div class="mmx-qbr">{pt_html}</div>'
-                    f'</div></div>'
-                )
-            is_open = ' open' if (pid == 'hc-intro' or g_idx == 0) else ''
-            g_nodes.append(
-                f'<details class="mmx-branch mmx-c-{col}"{is_open}>'
-                f'<summary class="mmx-bsum">'
-                f'<span class="mmx-bdot" aria-hidden="true"></span>'
-                f'<span class="mmx-btitle">{_e(gtitle)}</span>'
-                f'<span class="mmx-brng">{_e(ldrng)}</span>'
-                f'<span class="mmx-bsumtxt">含 {len(lds)} 个主日要点脉络</span>'
-                f'<span class="mmx-bchev" aria-hidden="true">▾</span>'
-                f'</summary>'
-                f'<div class="mmx-bbody">{"".join(ld_rows)}</div>'
-                f'</details>'
-            )
-        tree_parts.append(
-            f'<div class="mmx-part mmx-c-{col}" data-part="{pid}">'
-            f'<div class="mmx-phead">'
-            f'<span class="mmx-picon">{icon}</span>'
-            f'<div class="mmx-ptxt"><div class="mmx-pbadge">{_e(badge)}</div><h4>{_e(title)}</h4><p class="mmx-pflow">{_e(flow_sum)}</p></div>'
-            f'</div>'
-            f'<div class="mmx-branches">{"".join(g_nodes)}</div>'
-            f'</div>'
-        )
-
-    # 2. Animated Redemption Flowchart view
-    flow_nodes = [
-        ("主日 1", "唯一的安慰", "生死间属三一神（子宝血·父保守·灵确据）", "gold", "🕊️", f"{link_prefix}#ld1"),
-        ("主日 2–4", "第一部：罪恶与愁苦", "从律法知愁苦 → 始祖堕落败坏 → 神公义必刑罚", "rose", "💔", f"{link_prefix}#ld2"),
-        ("主日 5–7", "中保与真信心", "神人二性中保 → 真信心=知识+信靠 → 使徒信经", "blue", "🛡️", f"{link_prefix}#ld5"),
-        ("主日 8–22", "使徒信经三一救赎", "父创造护理 → 子道成肉身受难复活升天 → 灵与教会永生", "blue", "✝️", f"{link_prefix}#ld8"),
-        ("主日 23–24", "唯独因信称义", "单靠基督功劳称义 → 善行是信心的感恩果子", "teal", "⚖️", f"{link_prefix}#ld23"),
-        ("主日 25–31", "真道·圣礼·天国钥匙", "福音生发信心 → 洗礼与圣餐印证 → 宣讲与教会惩戒", "violet", "💧", f"{link_prefix}#ld25"),
-        ("主日 32–44", "第三部：归正与十诫", "治死旧人活出新人 → 立约十条诫命（第一至第十诫）", "emerald", "📜", f"{link_prefix}#ld32"),
-        ("主日 45–52", "感恩祷告与主祷文", "祷告为感恩核心 → 天上的父 → 六祈求与「阿们」", "amber", "🙏", f"{link_prefix}#ld45"),
-    ]
-    flow_sub = []
-    for pid, badge, title, col, icon, _, groups in HC_PARTS:
-        chips = []
+        pan_items = []
         for gid, gtitle, ldrng, lds in groups:
-            for ldno, qrng, out_t, theme, pts in lds:
-                chips.append(f'<a class="mmx-schip mmx-c-{col}" href="{link_prefix}#ld{ldno}" data-open-ld="ld{ldno}"><b>主日 {ldno}</b><span>{_e(theme)}</span></a>')
-        flow_sub.append(
+            first_ld_id = f"hc-ld{lds[0][0]}" if lds else gid
+            pan_items.append((first_ld_id, gtitle, ldrng, f"{link_prefix}#ld{lds[0][0]}"))
+            for ld_no, qrng, otitle, theme_t, pts in lds:
+                sid = f"hc-ld{ld_no}"
+                is_first = (sheet_idx == 0)
+                on_cls = ' on' if is_first else ''
+                ld_pills.append(
+                    f'<button type="button" class="mmb-tpill mmb-ldpill mmx-c-{col}{on_cls}" data-sheet="{sid}" data-part="{pid}" title="主日 {ld_no} · {_e(theme_t)}（{_e(qrng)}）">'
+                    f'<span class="mmb-tprng">主日{ld_no}</span>{_e(theme_t[:6])}</button>'
+                )
+                # Build authentic 4-column 07b13 table rows (rowspan on 主日 and 主题 across all 要点!)
+                n_pts = max(1, len(pts))
+                pt_rows = []
+                for p_idx, (kp, sm) in enumerate(pts):
+                    lead_cells = ''
+                    if p_idx == 0:
+                        lead_cells = (
+                            f'<td class="mmb-hc-ld" rowspan="{n_pts}">'
+                            f'<a class="mmb-ldnum" href="{link_prefix}#ld{ld_no}" data-open-ld="ld{ld_no}" title="展开并跳转到主日 {ld_no} 逐字原文">'
+                            f'<b>{ld_no}</b><span>{_e(qrng)}</span></a>'
+                            f'</td>'
+                            f'<td class="mmb-hc-theme" rowspan="{n_pts}">'
+                            f'<div class="mmb-hct-main">{_e(theme_t)}</div>'
+                            f'<div class="mmb-hct-sub">{_e(otitle)}</div>'
+                            f'</td>'
+                        )
+                    pt_rows.append(
+                        f'<tr>{lead_cells}'
+                        f'<td class="mmb-hc-kp"><span class="mmb-kp-txt">({p_idx + 1}) {_e(kp)}</span></td>'
+                        f'<td class="mmb-hc-ov">{_render_hc_overview_lines(sm)}</td>'
+                        f'</tr>'
+                    )
+                sheets_html.append(
+                    f'<article class="mmb-sheet mmb-hc-sheet{on_cls}" data-sheet="{sid}" data-part="{pid}" data-idx="{sheet_idx}">'
+                    f'<div class="mmb-banner mmb-banner-hc mmx-c-{col}">'
+                    f'<span class="mmb-btag">{icon} {_e(badge)} · {_e(gtitle)}（{_e(ldrng)}）</span>'
+                    f'<h4 class="mmb-btitle">主日 {ld_no} · {_e(theme_t)}</h4>'
+                    f'<a class="mmb-jump-orig" href="{link_prefix}#ld{ld_no}" data-open-ld="ld{ld_no}">跳转主日 {ld_no} 原文 ↓</a>'
+                    f'</div>'
+                    f'<div class="mmb-stage">'
+                    f'<table class="mmb-tbl mmb-hc-tbl">'
+                    f'<thead><tr><th class="mmb-th-ld">主日</th><th class="mmb-th-ht">主　题</th><th class="mmb-th-kp">要　点</th><th class="mmb-th-o">概　况</th></tr></thead>'
+                    f'<tbody>{"".join(pt_rows)}</tbody>'
+                    f'</table>'
+                    f'</div>'
+                    f'</article>'
+                )
+                sheet_idx += 1
+        pan_branches.append((pid, badge, title, col, icon, pan_items))
+
+    pan_html = _render_bezier_panorama(uid, "《海德堡要理问答》", "52主日 · 129问全景", pan_branches, "hc")
+
+    flow_nodes = [
+        ("主日 1", "唯一的安慰", "生死属基督、三一保守；必须知道三件事", "gold", "🕊️", f"{link_prefix}#ld1"),
+        ("主日 2–4", "一、罪恶与愁苦", "从律法知罪 → 始祖堕落败坏 → 神公义刑罚", "rose", "💔", f"{link_prefix}#ld2"),
+        ("主日 5–8", "中保与真信心", "真人真神中保 → 确实知识与坚定信靠 → 使徒信经", "blue", "✝️", f"{link_prefix}#ld5"),
+        ("主日 9–22", "使徒信经三部", "父创造护理 → 子受难复活升天 → 灵与教会永生", "blue", "🛡️", f"{link_prefix}#ld9"),
+        ("主日 23–31", "称义·圣礼·钥匙", "唯独因信称义 → 洗礼与圣餐印证 → 真道与惩戒", "teal", "🔑", f"{link_prefix}#ld23"),
+        ("主日 32–44", "二、感恩与十诫", "治死旧人活出新人 → 立约十诫作感恩生活准则", "emerald", "📜", f"{link_prefix}#ld32"),
+        ("主日 45–52", "三、感恩与主祷文", "祷告为感恩核心 → 天父、六祈求与颂赞「阿们」", "amber", "🙏", f"{link_prefix}#ld45"),
+    ]
+    flow_groups = []
+    for pid, badge, title, col, icon, _, groups in HC_PARTS:
+        chips = ''.join(
+            f'<a class="mmx-schip mmx-c-{col}" href="{link_prefix}#ld{lds[0][0]}" data-open-ld="ld{lds[0][0]}"><b>{_e(gtitle)}</b><span>{_e(ldrng)}</span></a>'
+            for gid, gtitle, ldrng, lds in groups
+        )
+        flow_groups.append(
             f'<div class="mmx-fgroup mmx-c-{col}" data-part="{pid}">'
             f'<div class="mmx-fghead"><span>{icon} {_e(badge)} · {_e(title)}</span></div>'
-            f'<div class="mmx-fchips">{"".join(chips)}</div>'
+            f'<div class="mmx-fchips">{chips}</div>'
             f'</div>'
         )
     flow_html = (
         '<div class="mmx-flow-wrap">'
-        '<div class="mmx-flow-cap">🌊 《海德堡要理问答》52 主日救赎流程图（愁苦 → 救赎 → 感恩；点击主日徽章直达原文）</div>'
+        '<div class="mmx-flow-cap">🌊 《海德堡要理问答》三部救赎与感恩流程图（点击任意节点直达并展开对应主日原文）</div>'
         + _render_flow_svg(flow_nodes, {})
-        + '<div class="mmx-fgroups">' + ''.join(flow_sub) + '</div>'
+        + '<div class="mmx-fgroups">' + ''.join(flow_groups) + '</div>'
         + '</div>'
     )
 
-    # 3. Compact 52-Week Cards view
-    card_blocks = []
-    for pid, badge, title, col, icon, _, groups in HC_PARTS:
-        for gid, gtitle, ldrng, lds in groups:
-            rows = []
-            for ldno, qrng, out_t, theme, pts in lds:
-                pt_txt = ' · '.join(f'<b>{_e(kp)}：</b>{_e(sm)}' for kp, sm in pts)
-                rows.append(
-                    f'<div class="mmx-crow">'
-                    f'<a class="mmx-cnum" href="{link_prefix}#ld{ldno}" data-open-ld="ld{ldno}">LD{ldno}</a>'
-                    f'<div class="mmx-ctop">{_e(theme)}<small>{_e(qrng)}</small></div>'
-                    f'<div class="mmx-cval">{pt_txt}</div>'
-                    f'</div>'
-                )
-            card_blocks.append(
-                f'<div class="mmx-card mmx-c-{col}" data-part="{pid}">'
-                f'<div class="mmx-chead"><span class="mmx-ctit">{icon} {_e(gtitle)}</span><span class="mmx-crng">{_e(ldrng)}</span></div>'
-                f'<div class="mmx-crows">{"".join(rows)}</div>'
-                f'</div>'
-            )
-    cards_html = f'<div class="mmx-card-grid">{"".join(card_blocks)}</div>'
-
-    return f'''<div class="mmx rv" id="mmx-{uid}" data-mmx="{uid}">
+    return f'''<div class="mmx mmb rv" id="mmx-{uid}" data-mmx="{uid}" data-mode="single">
+  <div class="mmb-dochead">
+    <div class="mmb-doctitle">《海德堡要理问答》主日 1—52 主题 · 要点 · 概况</div>
+    <div class="mmb-docsub">终极精修一版（整合 07b12/07b13 · 保留原版红题绿点四栏大括号色块排版 · 点击主日自动展开下方逐字原文）</div>
+  </div>
   <div class="mmx-bar">
     <div class="mmx-views" role="tablist" aria-label="海德堡思维导图视图切换">
-      <button type="button" class="mmx-vbtn on" data-view="tree" role="tab" aria-selected="true">🌳 互动思维导图</button>
-      <button type="button" class="mmx-vbtn" data-view="flow" role="tab" aria-selected="false">🌊 救赎流程图</button>
-      <button type="button" class="mmx-vbtn" data-view="cards" role="tab" aria-selected="false">🗂️ 52主日概况卡</button>
+      <button type="button" class="mmx-vbtn on" data-view="board" role="tab" aria-selected="true">📋 原版排版导图</button>
+      <button type="button" class="mmx-vbtn" data-view="panorama" role="tab" aria-selected="false">🌳 横向全景导图</button>
+      <button type="button" class="mmx-vbtn" data-view="flow" role="tab" aria-selected="false">🌊 三部流程图</button>
     </div>
     <div class="mmx-acts">
-      <button type="button" class="mmx-abtn" data-act="open-all">＋ 展开全部分支</button>
-      <button type="button" class="mmx-abtn" data-act="close-all">－ 收起到一级</button>
+      <button type="button" class="mmx-abtn" data-nav="prev" title="上一主日导图">◀ 上一主日</button>
+      <span class="mmb-counter" data-counter>1 / {sheet_idx}</span>
+      <button type="button" class="mmx-abtn" data-nav="next" title="下一主日导图">下一主日 ▶</button>
+      <button type="button" class="mmx-abtn mmb-tile-btn" data-act="toggle-tile" aria-pressed="false">📚 平铺本组</button>
     </div>
   </div>
-  <div class="mmx-pills">{"".join(pills)}</div>
-  <div class="mmx-pane on" data-pane="tree">
-    <div class="mmx-root-hub">
-      <span class="mmx-rh-icon">📗</span>
-      <div><b>《海德堡要理问答》52 主日 · 全景思维导图</b><small>按「唯一安慰 → 愁苦 → 救赎 → 感恩」展开；点击主日徽章自动展开对应原文</small></div>
-    </div>
-    <div class="mmx-tree">{"".join(tree_parts)}</div>
+  <div class="mmx-pills" role="group" aria-label="按海德堡三部筛选">{"".join(part_pills)}</div>
+  <div class="mmx-pane on" data-pane="board">
+    <div class="mmb-tpills mmb-ldpills" role="group" aria-label="选择主日导图">{"".join(ld_pills)}</div>
+    <div class="mmb-mobile-hint">↔ 窄屏可左右轻滑查看完整四栏大括号导图，点击主日编号自动展开下方逐字原文</div>
+    <div class="mmb-sheets">{"".join(sheets_html)}</div>
   </div>
+  <div class="mmx-pane" data-pane="panorama">{pan_html}</div>
   <div class="mmx-pane" data-pane="flow">{flow_html}</div>
-  <div class="mmx-pane" data-pane="cards">{cards_html}</div>
 </div>'''
 
 
 def dual_catechism_mindmap():
-    """Interactive comparative flowchart between WSC (2-part 107 Qs) and Heidelberg Catechism (3-part 52 LDs) for compare.html."""
+    """v5.2 Faithful Visual Dual Alignment Board: WSC (107 Qs) x Heidelberg (52 LDs) for compare.html."""
     rows = [
-        ("起点与总纲", "gold", "🎯",
-         "第 1–3 问", "index.html#q1", "人生首要目的：荣耀神、永远以祂为乐；唯独圣经为准则",
-         "主日 1（1–2问）", "creeds.html#ld1", "生死间唯一的安慰：身灵皆属三一真神（子救赎·父保守·灵确据）",
-         "客观荣耀神（西敏）与主观在基督里的安慰（海德堡）互为表里"),
-        ("罪恶与堕落", "rose", "💔",
-         "第 13–19 问", "index.html#q13", "始祖违背生命之约 → 原罪与本罪 → 丧失与神交往、落入神怒咒诅",
-         "主日 2–4（3–11问）", "creeds.html#ld2", "从律法知愁苦（太 22:37-40）→ 始祖堕落本性败坏 → 神公义必刑罚",
-         "同认完全败坏与神公义要求，海德堡以律法先引出知罪"),
-        ("三一神与基督中保", "blue", "✝️",
-         "第 4–12, 20–28 问", "index.html#q20", "神属性·预旨·创造·护理 → 恩典之约 → 神人二性·三重职分·降卑升高",
-         "主日 5–19（12–52问）", "creeds.html#ld5", "神人中保与真信心 → 按《使徒信经》逐条展开父创造护理与子受难复活升天",
-         "西敏按系统神学顺序展开，海德堡紧扣《使徒信经》逐句讲解"),
+        ("起笔与总纲", "gold", "🎯",
+         "第 1–3 问", "index.html#q1", "人生首要目的：荣耀神、永远以祂为乐 → 唯独圣经为唯一准则 → 当信的真理 + 当尽的本分",
+         "主日 1（1–2问）", "creeds.html#ld1", "生死间唯一的安慰：属于信实救主耶稣基督（三一保守） → 必须知道三件事：愁苦 · 救赎 · 感恩",
+         "西敏从「神学客观目标」起笔，海德堡从「信徒主观安慰」起笔，殊途同归于三一真神"),
+        ("罪恶与愁苦", "rose", "💔",
+         "第 13–19 问", "index.html#q13", "始祖违生命之约吃禁果 → 世人在亚当里同堕落 → 罪恶（罪债·原罪·本罪）与愁苦（神怒·死亡·地狱）",
+         "主日 2–4（3–11问）", "creeds.html#ld2", "从律法知愁苦（爱神爱人） → 败坏源自始祖、唯圣灵重生 → 神公义厌恶原罪本罪必施刑罚",
+         "同认全然败坏与归算罪责；西敏嵌在「创造—生命之约」历史线，海德堡直接以律法镜子照出愁苦"),
+        ("中保与基督位格", "blue", "✝️",
+         "第 20–28 问", "index.html#q20", "永恒拣选设恩典之约 → 神人二性唯一救主 → 先知·祭司·君王三重职分 → 降卑四步与升高四步",
+         "主日 5–19（12–52问）", "creeds.html#ld5", "满足神公义须真人真神中保 → 借《使徒信经》逐句展开圣父创造护理、圣子受膏受难复活升天再来",
+         "基督论完全一致；海德堡沿《使徒信经》逐条牧养安慰，西敏以圣约与三重职分高度凝练"),
         ("圣灵施行与称义", "teal", "🌱",
-         "第 29–38 问", "index.html#q29", "圣灵有效恩召 → 称义·得儿子名分·成圣 → 今生五福与死后荣耀复活",
-         "主日 20–24（53–64问）", "creeds.html#ld20", "圣灵·教会·圣徒相通·赦罪永生 → 唯独因信称义、善行是信心果子",
-         "同守唯独恩典、唯独信心，归荣耀于三一神"),
-        ("蒙恩之道与圣礼", "violet", "💧",
-         "第 85–97 问", "index.html#q85", "信靠与悔改 → 圣经（读听行）→ 洗礼与圣餐（属灵喂养、省察）",
-         "主日 25–31（65–85问）", "creeds.html#ld25", "福音传讲生发信心 → 洗礼与圣餐作约的印记 → 圣餐与弥撒之别、天国钥匙",
-         "海德堡把圣礼置于「救赎部」末段并专论天国钥匙，西敏置于「本分部」"),
+         "第 29–38 问", "index.html#q29", "圣灵借有效恩召使我们与基督联合 → 今生三益（称义·得儿子名分·成圣）与五福 → 死后荣耀与复活",
+         "主日 20–24（53–64问）", "creeds.html#ld20", "圣灵赐真信心使我分享基督 → 唯独因信称义（基督补赎与义归算于我） → 善功非功劳乃感恩果子",
+         "同守唯独因信称义与圣灵联合；西敏单列「得儿子名分」与今生五福，海德堡特重称义的确据安慰"),
+        ("圣道与圣礼（蒙恩之道）", "violet", "🍞",
+         "第 85–97 问", "index.html#q85", "逃避神怒三法（信靠·悔改·蒙恩之道） → 圣道读听行 → 洗礼与圣餐（属灵临在、凭信心领受）",
+         "主日 25–31（65–85问）", "creeds.html#ld25", "圣灵借传扬福音生发信心、借洗礼圣餐印证应许 → 属灵联合（驳变质/合质说） → 天国钥匙（真道与惩戒）",
+         "同持改革宗属灵临在圣餐观与婴儿洗礼；海德堡在圣礼后紧接「天国钥匙」论教会纪律"),
         ("十条诫命与成圣", "emerald", "📜",
-         "第 39–84 问", "index.html#q39", "道德律与十诫（每诫分条文·吩咐·禁止·原因）→ 律法刑罚",
-         "主日 32–44（86–115问）", "creeds.html#ld32", "归正（治死旧人·活出新人）→ 立约十诫作感恩生活准则（出 20 · 申 5）",
+         "第 39–84 问", "index.html#q39", "道德律与十诫（每诫分条文·吩咐·禁止·原因） → 律法刑罚与逃避神怒之法",
+         "主日 32–44（86–115问）", "creeds.html#ld32", "归正（治死旧人·活出新人） → 立约十诫作感恩生活准则（出 20 · 申 5）",
          "同为第三功用「感恩与成圣准则」，西敏逻辑细密、海德堡牧养温暖"),
         ("祷告与主祷文", "amber", "🙏",
          "第 98–107 问", "index.html#q98", "祷告三要素 → 主祷文序言、六祈求与颂赞结语「阿们」",
          "主日 45–52（116–129问）", "creeds.html#ld45", "祷告为感恩最重要部分 → 天上的父、六祈求、属灵争战与「阿们」",
          "两份问答皆以主祷文收尾，将教义与生活最终归入向父神的敬拜祈祷"),
     ]
-    cards = []
+    tr_html = []
     for stage, col, icon, wsc_r, wsc_u, wsc_t, hc_r, hc_u, hc_t, syn in rows:
-        cards.append(
-            f'<div class="mmx-dual-row mmx-c-{col}">'
-            f'<div class="mmx-dual-stage"><span class="mmx-ficon">{icon}</span><b>{_e(stage)}</b></div>'
-            f'<a class="mmx-dual-side" href="{wsc_u}"><span class="mmx-dual-tag">📙 小要理 · {_e(wsc_r)}</span><p>{_e(wsc_t)}</p></a>'
-            f'<div class="mmx-dual-mid" aria-hidden="true">⇄</div>'
-            f'<a class="mmx-dual-side" href="{hc_u}"><span class="mmx-dual-tag">📗 海德堡 · {_e(hc_r)}</span><p>{_e(hc_t)}</p></a>'
-            f'<div class="mmx-dual-syn">💡 {_e(syn)}</div>'
-            f'</div>'
+        tr_html.append(
+            f'<tr class="mmx-c-{col}">'
+            f'<td class="mmb-d-stage"><span class="mmb-d-ic">{icon}</span><b>{_e(stage)}</b></td>'
+            f'<td class="mmb-d-cell"><a class="mmb-d-badge mmb-d-wsc" href="{wsc_u}">📙 小要理 · {_e(wsc_r)} ↗</a><div class="mmb-d-txt">{_hl_rich(wsc_t)}</div></td>'
+            f'<td class="mmb-d-cell"><a class="mmb-d-badge mmb-d-hc" href="{hc_u}">📗 海德堡 · {_e(hc_r)} ↗</a><div class="mmb-d-txt">{_hl_rich(hc_t)}</div></td>'
+            f'<td class="mmb-d-syn">{_hl_rich(syn)}</td>'
+            f'</tr>'
         )
     return (
-        '<div class="mmx mmx-dual rv">'
-        '<div class="mmx-flow-cap">🤝 两大改革宗经典要理问答：思维导图主干结构对照（点击任一侧直达原文问答）</div>'
-        '<div class="mmx-dual-list">' + ''.join(cards) + '</div>'
+        '<div class="mmx mmb mmb-dual rv">'
+        '<div class="mmb-dochead">'
+        '<div class="mmb-doctitle">《西敏小要理问答》×《海德堡要理问答》七阶结构对照导图</div>'
+        '<div class="mmb-docsub">保留原版三栏色块与高亮排版 · 点击任一彩色徽章直达对应原文问答</div>'
+        '</div>'
+        '<div class="mmb-mobile-hint">↔ 窄屏可左右轻滑查看完整四栏双问答对照导图</div>'
+        '<div class="mmb-stage">'
+        '<table class="mmb-tbl mmb-dual-tbl">'
+        '<thead><tr><th class="mmb-th-d1">神学阶段</th><th class="mmb-th-d2">📙 西敏小要理（107问）</th><th class="mmb-th-d3">📗 海德堡要理（52主日）</th><th class="mmb-th-d4">💡 合一与侧重</th></tr></thead>'
+        f'<tbody>{"".join(tr_html)}</tbody>'
+        '</table>'
+        '</div>'
         '</div>'
     )
+

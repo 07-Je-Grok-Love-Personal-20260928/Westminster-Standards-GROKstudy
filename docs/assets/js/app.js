@@ -710,43 +710,104 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
   }
 })();
 
-
-// ===== v5.1 Interactive Mind Maps & Flowcharts (.mmx) =====
+// ===== v5.2 Faithful Original-Layout Mind Maps & Horizontal Panorama (.mmx / .mmb) =====
 (()=>{
   document.querySelectorAll('.mmx[data-mmx]').forEach(root=>{
     const vbtns=root.querySelectorAll('.mmx-vbtn');
     const panes=root.querySelectorAll('.mmx-pane');
     const pills=root.querySelectorAll('.mmx-pill');
-    const acts=root.querySelectorAll('.mmx-abtn');
-    vbtns.forEach(btn=>{
-      btn.addEventListener('click',()=>{
-        const v=btn.dataset.view;
-        vbtns.forEach(b=>{const on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
-        panes.forEach(p=>p.classList.toggle('on',p.dataset.pane===v));
-      });
-    });
+    const tpills=[...root.querySelectorAll('.mmb-tpill')];
+    const sheets=[...root.querySelectorAll('.mmb-sheet')];
+    const counter=root.querySelector('[data-counter]');
+    const tileBtn=root.querySelector('[data-act="toggle-tile"]');
+    const prevBtn=root.querySelector('[data-nav="prev"]');
+    const nextBtn=root.querySelector('[data-nav="next"]');
+    let curPart='all';
+
+    function visibleSheets(){
+      return sheets.filter(s=>curPart==='all' || s.dataset.part===curPart);
+    }
+    function selectSheet(sid){
+      const vis=visibleSheets();
+      if(!vis.length)return;
+      let target=vis.find(s=>s.dataset.sheet===sid) || vis[0];
+      const idx=vis.indexOf(target);
+      sheets.forEach(s=>s.classList.toggle('on', s===target));
+      tpills.forEach(p=>p.classList.toggle('on', p.dataset.sheet===target.dataset.sheet));
+      if(counter) counter.textContent=(idx+1)+' / '+vis.length;
+    }
+    function switchView(v){
+      vbtns.forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+      panes.forEach(p=>p.classList.toggle('on',p.dataset.pane===v));
+    }
+
+    vbtns.forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
+
     pills.forEach(pill=>{
       pill.addEventListener('click',()=>{
-        const part=pill.dataset.part;
+        curPart=pill.dataset.part;
         pills.forEach(p=>p.classList.toggle('on',p===pill));
-        root.querySelectorAll('[data-part]').forEach(el=>{
-          if(el.classList.contains('mmx-pill'))return;
-          el.classList.toggle('mmx-hide', part!=='all' && el.dataset.part!==part);
-        });
+        tpills.forEach(tp=>tp.classList.toggle('mmx-hide', curPart!=='all' && tp.dataset.part!==curPart));
+        sheets.forEach(s=>s.classList.toggle('mmx-hide', curPart!=='all' && s.dataset.part!==curPart));
+        root.querySelectorAll('.mmx-fgroup[data-part]').forEach(el=>el.classList.toggle('mmx-hide', curPart!=='all' && el.dataset.part!==curPart));
+        selectSheet();
       });
     });
-    acts.forEach(btn=>{
-      btn.addEventListener('click',()=>{
-        const open=btn.dataset.act==='open-all';
-        root.querySelectorAll('.mmx-branch').forEach(d=>{d.open=open;});
-        // Switch to tree view if user clicked expand/collapse while on another tab
-        if(!root.querySelector('.mmx-pane[data-pane="tree"]').classList.contains('on')){
-          const tb=root.querySelector('.mmx-vbtn[data-view="tree"]');
-          if(tb)tb.click();
+
+    tpills.forEach(tp=>{
+      tp.addEventListener('click',()=>{
+        if(root.dataset.mode==='tile'){
+          root.dataset.mode='single';
+          if(tileBtn){tileBtn.setAttribute('aria-pressed','false');tileBtn.textContent=tileBtn.textContent.includes('本组')?'📚 平铺本组':'📚 全部平铺';}
         }
+        selectSheet(tp.dataset.sheet);
       });
+    });
+
+    if(prevBtn) prevBtn.addEventListener('click',()=>{
+      switchView('board');
+      const vis=visibleSheets();
+      if(!vis.length)return;
+      const cur=vis.findIndex(s=>s.classList.contains('on'));
+      const next=vis[(cur<=0?vis.length-1:cur-1)];
+      selectSheet(next.dataset.sheet);
+    });
+    if(nextBtn) nextBtn.addEventListener('click',()=>{
+      switchView('board');
+      const vis=visibleSheets();
+      if(!vis.length)return;
+      const cur=vis.findIndex(s=>s.classList.contains('on'));
+      const next=vis[(cur<0||cur>=vis.length-1?0:cur+1)];
+      selectSheet(next.dataset.sheet);
+    });
+
+    if(tileBtn) tileBtn.addEventListener('click',()=>{
+      switchView('board');
+      const isTile=root.dataset.mode==='tile';
+      root.dataset.mode=isTile?'single':'tile';
+      tileBtn.setAttribute('aria-pressed', isTile?'false':'true');
+      tileBtn.textContent=isTile?'📚 全部平铺':'📌 单图聚焦';
+      if(isTile) selectSheet();
+    });
+
+    // Clicking any leaf node in the Horizontal Bezier Panorama opens that exact original chart!
+    root.querySelectorAll('.mmb-pan-leaf[data-open-sheet]').forEach(node=>{
+      const go=()=>{
+        const sid=node.dataset.openSheet;
+        curPart='all';
+        pills.forEach(p=>p.classList.toggle('on', p.dataset.part==='all'));
+        tpills.forEach(tp=>tp.classList.remove('mmx-hide'));
+        sheets.forEach(s=>s.classList.remove('mmx-hide'));
+        root.dataset.mode='single';
+        if(tileBtn){tileBtn.setAttribute('aria-pressed','false');tileBtn.textContent='📚 全部平铺';}
+        switchView('board');
+        selectSheet(sid);
+      };
+      node.addEventListener('click',go);
+      node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
     });
   });
+
   // Auto-open Heidelberg Lord's Day <details id="ldN"> when clicking mindmap badge or hash navigation
   function openLd(id){
     const el=document.getElementById(id);
@@ -757,9 +818,7 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
     if(!a)return;
     openLd(a.dataset.openLd);
   });
-  if(location.hash && /^#ld\d+$/.test(location.hash)){
-    openLd(location.hash.slice(1));
-  }
+  if(location.hash && /^#ld\d+$/.test(location.hash)) openLd(location.hash.slice(1));
   addEventListener('hashchange',()=>{
     if(location.hash && /^#ld\d+$/.test(location.hash)) openLd(location.hash.slice(1));
   });
