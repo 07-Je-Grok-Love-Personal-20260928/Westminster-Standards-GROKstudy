@@ -166,7 +166,7 @@ def build_cat(doc):
 {head if a==groups[0]['r'][0] else lzb(head,0.6,120)}
 <details class="grp" open data-open="1"><summary>📜 原文：第{a}–{b}问（{b-a+1}问）</summary><div class="dbody">{''.join(chunks)}</div></details>{cat_discuss(doc,a)}</section>''')
     if doc=='wsc':
-        parts.append(h2('互动思维导图与教义流程图（107问全景）','🧠','wsc-mindmap'))
+        parts.append(part('思维导图','🧠','wsc-mindmap','互动思维导图与教义流程图（107问全景）'))
         parts.append(mindmap_viz.wsc_mindmap_section())
         parts.append('<p data-srcnote>「互动思维导图与教义流程图（107问全景）」综合转化自用户知识库《威斯敏斯德小要理问答》思维导图全文版与更新版（09b15 / 09b16 / 09b17，沈阳改革宗团契金子整理），重绘为响应式交互导图、八阶流程图与主题概况卡，点击 Q1–Q107 徽章可直达正文。</p>')
     parts.append(part('导览：结构总览','🧭','p-guide','信与行的比例 · 各板块问数'))

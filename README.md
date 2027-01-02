@@ -1,18 +1,30 @@
-# Westminster-Standards-20270102-v5.2-GROKstudy
+# Westminster-Standards-20270102-v5.3-GROKstudy
 
-**威斯敏斯特标准-20270102-v5.2-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v5.2 按用户审美与排版要求，对照知识库最新更新版原图（`09b17` 小要理 107 问 31 专题、`07b13` 海德堡 52 主日 129 问）用纯矢量 HTML+SVG 完整复刻原版经典排版、大括号层级与多色高亮视觉体系（零原图粘贴、各整合为一套终极精修版，无重复旧版堆砌），同时配套可交互横向贝塞尔曲线全景思维导图、救赎流程图、点击跳转原文与 RCUV 2010 经文弹窗，并完整适配 16 套主题深浅模式与多端零溢出排版。
+**威斯敏斯特标准-20270102-v5.3-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v5.3 将 1.1 小要理问答的「互动思维导图与教义流程图（107问全景）」提升为一级标题「三：思维导图」，置于「四：导览：结构总览」之前，并对全站 13 页的一级、二级、三级目录序号与标题、内部链接和排版做了整体检查与细化。
 
-## 🌐 在线访问（v5.2，当前版本）
+## 🌐 在线访问（v5.3，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20270102-v5-2-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20270102-v5-2-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20270102-v5-3-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20270102-v5-3-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v5.2-20270102
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v5.3-20270102
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v5.3 版本说明（2027-01-02）
+
+1. **1.1 小要理问答：「三：思维导图」提升为一级标题**：原二级标题「🧠 互动思维导图与教义流程图（107问全景）」改为与各大部分同级的一级标题「三 🧠 思维导图」（副标题保留原名），位于「二：「神要求人尽什么本分」」之后、「四：🧭 导览：结构总览」之前，其后为「五：说明与来源」。锚点 `#wsc-mindmap` 不变。
+2. **全站目录层级修正**：
+   - 1.1 / 1.2 / 1.3 页首「图标记忆地图」原先是出现在「一」之前的孤立二级目录项，现列为不编号的一级目录项，一级序号仍从「一」开始。
+   - 信经页目录剔除了 52 个思维导图卡片内的小标题（原被当作三级项挂在「五」之下）。
+   - 导览页「三条推荐路线」下的初学者 / 深入学习 / 背诵者、历史页「总览地图」下的地点 / 时间线，由跳级的三级改为二级。
+3. **链接与 id 修正**：深度对比页「三份文件结构对照条」中 40 个指向 `wsc.html#qN` 的链接改为直接指向 `index.html#qN`；各板块「讨论与复习」折叠块与术语词典容器去掉重复 id。
+4. **版本记录补全**：来源页「版本记录」补上 v3.9 至 v5.3。
+
+**QA**：`audit.py` 维持已知 45 处（0 新增不一致）；13 页 × 4 种宽度（1440 / 768 / 390 / 360）× 浅深色共 104 次加载：横向溢出 0、JS 错误 0、一级序号连续无重复、目录无跳级；目录 1级 / 2级 / 3级 / 全部 在各页展开正常；站内 `#` 链接 0 处失效；正文 `mark-strip` 0、`☆` 0；`qa-meta` 949 个全部默认折叠。
 
 ### ✨ v5.2 版本说明（2027-01-02）
 
