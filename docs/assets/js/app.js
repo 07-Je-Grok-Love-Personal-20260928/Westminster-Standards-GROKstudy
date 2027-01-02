@@ -12,14 +12,16 @@ const loadCSS=(href)=>{const l=document.createElement('link');l.rel='stylesheet'
 
 /* ---------- theme: palette + mode (applied pre-paint by inline BOOT script) ---------- */
 const mq=matchMedia('(prefers-color-scheme: dark)');
-function applyMode(){const m=LS.get('mode','auto');root.dataset.theme=m==='auto'?(mq.matches?'dark':'light'):m;
+function applyMode(){const m=LS.get('mode','light');root.dataset.theme=m==='auto'?(mq.matches?'dark':'light'):m;
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));}
 function applyPalette(p){root.dataset.palette=p;$$('.sw').forEach(b=>b.classList.toggle('on',b.dataset.pal===p));
   const c=getComputedStyle(root).getPropertyValue('--a1').trim();const tm=$('meta[name=theme-color]');if(tm&&c)tm.content=c;}
 mq.addEventListener&&mq.addEventListener('change',()=>{if(LS.get('mode','auto')==='auto'){applyMode();themeChanged()}});
 let themeTimer;function themeChanged(){clearTimeout(themeTimer);themeTimer=setTimeout(()=>{reMermaid();LMAPS.forEach(m=>m.restyle())},120)}
 const LMAPS=[];
-applyMode();applyPalette(LS.get('palette','aurora'));
+const PAL_MAP={prism:'aurora',meadow:'spring',crimson:'heidelberg',nord:'nordic',sunset:'lavender',ink:'dawn'};
+const initPal=LS.get('palette','dawn');
+applyMode();applyPalette(PAL_MAP[initPal]||initPal);
 $$('.sw').forEach(b=>b.addEventListener('click',()=>{LS.set('palette',b.dataset.pal);applyPalette(b.dataset.pal);themeChanged()}));
 $$('#modeSeg button').forEach(b=>b.addEventListener('click',()=>{LS.set('mode',b.dataset.mode);applyMode();themeChanged()}));
 /* v3.2 options: motion · glass (small fixed elements only; off on low-end / reduced-motion) · skim (重点模式) · cloze (遮挡背诵) */
@@ -27,13 +29,15 @@ const GLASS_OK=()=>!RM&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.suppor
 const OPTS={motion:{get:()=>LS.get('motion','on')!=='off',set:v=>{LS.set('motion',v?'on':'off');root.classList.toggle('no-motion',!v);applyGlass()}},
   glass:{get:()=>LS.get('glass','on')!=='off',set:v=>{LS.set('glass',v?'on':'off');applyGlass()}},
   compact:{get:()=>LS.get('compact','off')==='on',set:v=>{LS.set('compact',v?'on':'off');root.classList.toggle('compact',v)}},
+  focus:{get:()=>LS.get('focus','off')==='on',set:v=>{LS.set('focus',v?'on':'off');root.classList.toggle('read-focus',v)}},
+  progbar:{get:()=>LS.get('progbar','on')!=='off',set:v=>{LS.set('progbar',v?'on':'off');root.classList.toggle('no-prog',!v)}},
   cloze:{get:()=>root.classList.contains('cloze'),set:v=>{root.classList.toggle('cloze',v);if(!v){$$('.rev').forEach(e=>e.classList.remove('rev'));$$('.fc-hidden').forEach(e=>e.classList.remove('fc-hidden'));}else{if(root.dataset.msys==='off')applyMsys('flashcard');if(root.dataset.msys==='flashcard')$$('main :is(.mk-thesis,.mk-divine,.mk-term,.mk-duty,.mk-warn)').forEach(e=>e.classList.add('fc-hidden'));}}}};
-const MSYS_VALID=['highlighter','blueprint','editorial','neon','minimal','flashcard','morandi','speedread','glass','vermilion','off'];
+const MSYS_VALID=['highlighter','blueprint','editorial','neon','minimal','flashcard','morandi','speedread','glass','vermilion','sermon','velvet','off'];
 function applyMsys(m){const v=MSYS_VALID.includes(m)?m:'highlighter';root.dataset.msys=v;LS.set('msys',v);
   $$('button[data-msys]').forEach(b=>{const on=b.dataset.msys===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
   if(v!=='flashcard')$$('.fc-hidden').forEach(e=>e.classList.remove('fc-hidden'));
   if(v==='off'&&OPTS.cloze.get()){OPTS.cloze.set(false);syncOpts();}}
-function applyMpal(p){const valid=['fresh','botanical','jewel','ink'];const v=valid.includes(p)?p:'fresh';root.dataset.mpal=v;LS.set('mpal',v);
+function applyMpal(p){const valid=['fresh','botanical','jewel','ink','sunset','oceanic','lavender','matcha','berry','citrus','nordic','classical'];const v=valid.includes(p)?p:'fresh';root.dataset.mpal=v;LS.set('mpal',v);
   $$('button[data-mpal]').forEach(b=>{const on=b.dataset.mpal===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});}
 const MK_CATS=['thesis','divine','term','logic','enum','duty','warn'];
 function applyMkCats(offArr){const off=new Set((Array.isArray(offArr)?offArr:[]).filter(c=>MK_CATS.includes(c)));
@@ -411,181 +415,245 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   e.preventDefault();history.pushState(null,'','#'+id);goTo(t,true)});
 if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice(1)));if(t){if('scrollRestoration' in history)history.scrollRestoration='manual';requestAnimationFrame(()=>goTo(t,false))}}
 
-/* ---------- v3.4 scripture popovers: delegated (no per-ref listeners) · per-page lazy JSON · one open at a time ---------- */
+/* ---------- v5.0 4-Tab Settings Panel & Reading Aids ---------- */
+(function(){
+  const panel=$('#themePanel');
+  if(panel){
+    const tabs=$$('.tp-tab',panel), panes=$$('.tp-pane',panel);
+    const setTab=k=>{
+      tabs.forEach(t=>{const on=t.dataset.tptab===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false')});
+      panes.forEach(p=>p.classList.toggle('on',p.dataset.tppane===k));
+    };
+    tabs.forEach(t=>t.addEventListener('click',()=>setTab(t.dataset.tptab)));
+    $('#themeClose')?.addEventListener('click',()=>{panel.classList.remove('open');$('#themeBtn')?.focus()});
+  }
+  // Font size stepper (14-22px)
+  const applyFs=sz=>{sz=Math.max(14,Math.min(22,Math.round(sz)));root.style.setProperty('--fs',sz+'px');LS.set('fsize',sz);const el=$('#fsVal');if(el)el.textContent=sz+'px'};
+  const curFs=()=>LS.get('fsize',16);
+  const fsEl=$('#fsVal'); if(fsEl)fsEl.textContent=curFs()+'px';
+  $('#fsDec')?.addEventListener('click',()=>applyFs(curFs()-1));
+  $('#fsInc')?.addEventListener('click',()=>applyFs(curFs()+1));
+  $('#fsRst')?.addEventListener('click',()=>applyFs(16));
+
+  // Line height, letter spacing, font family
+  const bindSeg=(sel,attr,key,def)=>{
+    const apply=v=>{root.dataset[attr]=v;LS.set(key,v);$$(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[attr]===v))};
+    apply(LS.get(key,def));
+    $$(sel+' button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset[attr])));
+  };
+  bindSeg('#lhSeg','lh','lh','comfy');
+  bindSeg('#lsSeg','lspace','lspace','std');
+  bindSeg('#ffSeg','font','font','sans');
+
+  // One-click expand/collapse all proof texts & study notes on current page
+  $('#expandAllMeta')?.addEventListener('click',()=>{$$('main details.qa-meta, main details.discuss, main details.qa-notes').forEach(d=>{d.open=true})});
+  $('#collapseAllMeta')?.addEventListener('click',()=>{$$('main details.qa-meta, main details.discuss, main details.qa-notes').forEach(d=>{d.open=false})});
+})();
+
+/* ---------- v5.0 6-Source Scripture Popover (Single-Verse · Multi-Verse · Single-Chapter · Multi-Chapter) ---------- */
 (function(){
   const VER=(document.querySelector('script[src*="app.js"]')?.src.match(/v=([^&]+)/)||[])[1]||'';
-  const PG=(location.pathname.split('/').pop()||'index.html').replace(/\.html?$/,'')||'index';
-  const cache={},pend={};let pop=null,cur=null;
-  const load=b=>cache[b]?Promise.resolve(cache[b]):(pend[b]||(pend[b]=fetch('assets/verses/'+b+'.json?v='+VER).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>(delete pend[b],cache[b]=j)).catch(e=>{delete pend[b];throw e})));
+  const SOURCES=[
+    {id:'rcuv_local',name:'和合本修订版 2010 (本地)',short:'RCUV 2010 · 本地'},
+    {id:'cuv_local',name:'和合本 1919 (本地)',short:'CUV 1919 · 本地'},
+    {id:'bolls_cnvs',name:'中文新译本 (Bolls)',short:'CNVS · 在线'},
+    {id:'bolls_cuv',name:'和合本简体 (Bolls)',short:'CUV · Bolls在线'},
+    {id:'bibleapi_cuv',name:'和合本 (bible-api)',short:'CUV · bible-api'},
+    {id:'bolls_esv',name:'RCUV + ESV 双语',short:'RCUV + ESV'},
+  ];
+  const BOOK_NUM={GEN:1,EXO:2,LEV:3,NUM:4,DEU:5,JOS:6,JDG:7,RUT:8,'1SA':9,'2SA':10,'1KI':11,'2KI':12,'1CH':13,'2CH':14,EZR:15,NEH:16,EST:17,JOB:18,PSA:19,PRO:20,ECC:21,SNG:22,ISA:23,JER:24,LAM:25,EZK:26,DAN:27,HOS:28,JOL:29,AMO:30,OBA:31,JON:32,MIC:33,NAM:34,HAB:35,ZEP:36,HAG:37,ZEC:38,MAL:39,MAT:40,MRK:41,LUK:42,JHN:43,ACT:44,ROM:45,'1CO':46,'2CO':47,GAL:48,EPH:49,PHP:50,COL:51,'1TH':52,'2TH':53,'1TI':54,'2TI':55,TIT:56,PHM:57,HEB:58,JAS:59,'1PE':60,'2PE':61,'1JN':62,'2JN':63,'3JN':64,JUD:65,REV:66};
+  const BOOK_EN={GEN:'Genesis',EXO:'Exodus',LEV:'Leviticus',NUM:'Numbers',DEU:'Deuteronomy',JOS:'Joshua',JDG:'Judges',RUT:'Ruth','1SA':'1+Samuel','2SA':'2+Samuel','1KI':'1+Kings','2KI':'2+Kings','1CH':'1+Chronicles','2CH':'2+Chronicles',EZR:'Ezra',NEH:'Nehemiah',EST:'Esther',JOB:'Job',PSA:'Psalms',PRO:'Proverbs',ECC:'Ecclesiastes',SNG:'Song+of+Solomon',ISA:'Isaiah',JER:'Jeremiah',LAM:'Lamentations',EZK:'Ezekiel',DAN:'Daniel',HOS:'Hosea',JOL:'Joel',AMO:'Amos',OBA:'Obadiah',JON:'Jonah',MIC:'Micah',NAM:'Nahum',HAB:'Habakkuk',ZEP:'Zephaniah',HAG:'Haggai',ZEC:'Zechariah',MAL:'Malachi',MAT:'Matthew',MRK:'Mark',LUK:'Luke',JHN:'John',ACT:'Acts',ROM:'Romans','1CO':'1+Corinthians','2CO':'2+Corinthians',GAL:'Galatians',EPH:'Ephesians',PHP:'Philippians',COL:'Colossians','1TH':'1+Thessalonians','2TH':'2+Thessalonians','1TI':'1+Timothy','2TI':'2+Timothy',TIT:'Titus',PHM:'Philemon',HEB:'Hebrews',JAS:'James','1PE':'1+Peter','2PE':'2+Peter','1JN':'1+John','2JN':'2+John','3JN':'3+John',JUD:'Jude',REV:'Revelation'};
+
+  const cache={}, cuvCache={}, apiCache={}, pend={};
+  let pop=null, cur=null, curKey=null, curCh=null;
+  let bsrc=LS.get('bsrc','rcuv_local');
+  if(!SOURCES.some(s=>s.id===bsrc)) bsrc='rcuv_local';
+
+  const syncBsrcUI=()=>{
+    $$('#bsrcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.bsrc===bsrc));
+    if(pop){const sel=pop.querySelector('.vp-src');if(sel)sel.value=bsrc;}
+  };
+  const setBsrc=v=>{
+    if(!SOURCES.some(s=>s.id===v))return;
+    bsrc=v; LS.set('bsrc',v); syncBsrcUI();
+    if(cur && curKey && pop && pop.classList.contains('open')) renderRef(cur,curKey,curCh);
+  };
+  $$('#bsrcSeg button').forEach(b=>b.addEventListener('click',()=>setBsrc(b.dataset.bsrc)));
+  syncBsrcUI();
+
+  const fetchJson=(url,ms=3500)=>{
+    const ac=typeof AbortController!=='undefined'?new AbortController():null;
+    const tm=ac?setTimeout(()=>ac.abort(),ms):0;
+    return fetch(url,ac?{signal:ac.signal}:undefined).then(r=>{clearTimeout(tm);if(!r.ok)throw r.status;return r.json()}).catch(e=>{clearTimeout(tm);throw e});
+  };
+  const loadLocal=b=>cache[b]?Promise.resolve(cache[b]):(pend['L_'+b]||(pend['L_'+b]=fetchJson('assets/verses/'+b+'.json?v='+VER,8000).then(j=>(delete pend['L_'+b],cache[b]=j)).catch(e=>{delete pend['L_'+b];throw e})));
+  const loadCuvLocal=b=>cuvCache[b]?Promise.resolve(cuvCache[b]):(pend['C_'+b]||(pend['C_'+b]=fetchJson('assets/verses_cuv/'+b+'.json?v='+VER,8000).then(j=>(delete pend['C_'+b],cuvCache[b]=j)).catch(e=>{delete pend['C_'+b];throw e})));
+
+  const cleanApiText=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const loadBolls=(tr,b,ch)=>{
+    const ck=tr+'_'+b+'_'+ch;
+    if(apiCache[ck])return Promise.resolve(apiCache[ck]);
+    const bn=BOOK_NUM[b]; if(!bn)return Promise.reject('no-book');
+    return fetchJson('https://bolls.life/get-chapter/'+tr+'/'+bn+'/'+ch+'/',3500).then(arr=>{
+      if(!Array.isArray(arr)||!arr.length)throw 'empty';
+      const m={}; arr.forEach(x=>{if(x&&x.verse)m[ch+'.'+x.verse]=cleanApiText(x.text)});
+      apiCache[ck]=m; return m;
+    });
+  };
+  const loadBibleApi=(b,ch)=>{
+    const ck='BAPI_'+b+'_'+ch;
+    if(apiCache[ck])return Promise.resolve(apiCache[ck]);
+    const en=BOOK_EN[b]; if(!en)return Promise.reject('no-book');
+    return fetchJson('https://bible-api.com/'+en+'+'+ch+'?translation=cuv',3500).then(j=>{
+      if(!j||!Array.isArray(j.verses)||!j.verses.length)throw 'empty';
+      const m={}; j.verses.forEach(x=>{if(x&&x.verse)m[ch+'.'+x.verse]=cleanApiText(x.text)});
+      apiCache[ck]=m; return m;
+    });
+  };
+
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  function mk(){pop=document.createElement('div');pop.className='vpop';pop.id='vpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.setAttribute('aria-labelledby','vpopT');pop.tabIndex=-1;
-    pop.innerHTML='<div class="vp-hd"><b id="vpopT"></b><span class="vp-tr"></span><button class="vp-x" type="button" aria-label="关闭经文">✕</button></div><div class="vp-bd"></div><div class="vp-ft"></div>';
-    pop.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.vp-x'))close(true)});
-    document.body.appendChild(pop);return pop}
-  function place(t){const m=matchMedia('(max-width:600px)').matches;pop.classList.toggle('sheet',m);
+  function mk(){
+    pop=document.createElement('div');pop.className='vpop';pop.id='vpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','false');pop.setAttribute('aria-labelledby','vpopT');pop.tabIndex=-1;
+    const opts=SOURCES.map(s=>'<option value="'+s.id+'">'+s.short+'</option>').join('');
+    pop.innerHTML='<div class="vp-hd"><b id="vpopT"></b><select class="vp-src" aria-label="切换圣经来源">'+opts+'</select><button class="vp-x" type="button" aria-label="关闭经文">✕</button></div><div class="vp-tabs" hidden></div><div class="vp-bd"></div><div class="vp-ft"></div>';
+    pop.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(e.target.closest('.vp-x'))return close(true);
+      const tb=e.target.closest('.vp-tab');
+      if(tb&&cur&&curKey){renderRef(cur,curKey,+tb.dataset.ch)}
+    });
+    pop.querySelector('.vp-src').addEventListener('change',e=>setBsrc(e.target.value));
+    document.body.appendChild(pop);
+    syncBsrcUI();
+    return pop;
+  }
+  function place(t){
+    const m=matchMedia('(max-width:600px)').matches;pop.classList.toggle('sheet',m);
     if(m){pop.style.left=pop.style.top=pop.style.maxHeight='';return}
-    const r=t.getClientRects()[0]||t.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight,w=Math.min(440,vw-24);
+    const r=t.getClientRects()[0]||t.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight,w=Math.min(480,vw-24);
     pop.style.width=w+'px';const h=pop.offsetHeight;
     let x=Math.max(12,Math.min(r.left+r.width/2-w/2,vw-w-12));
     const below=vh-r.bottom,above=r.top-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top-h'))||56);
-    const dn=below>=h+12||below>=above,room=Math.max(140,(dn?below:above)-16);pop.style.maxHeight=room+'px';const hh=Math.min(h,room);
+    const dn=below>=h+12||below>=above,room=Math.max(180,(dn?below:above)-16);pop.style.maxHeight=room+'px';const hh=Math.min(h,room);
     let y=dn?r.bottom+8:r.top-hh-8;
     pop.classList.toggle('up',!dn);
     pop.style.left=(x+scrollX)+'px';pop.style.top=(Math.max(8,y)+scrollY)+'px';
-    pop.style.setProperty('--ax',Math.max(16,Math.min(w-16,r.left+r.width/2-x))+'px');anc=r.top+scrollY}
-  /* keep anchored if content above the trigger changes height while open (lazy hydration, images): rAF-throttled, only while open */
-  let anc=0,raf=0;const onScr=()=>{if(raf||!cur)return;raf=requestAnimationFrame(()=>{raf=0;if(!cur||pop.classList.contains('sheet'))return;const r=cur.getBoundingClientRect();if(Math.abs(r.top+scrollY-anc)>1)place(cur)})};
-  function get(k){const j=cache[k.split('.')[0]],e=j&&j.refs[k];if(!e)return null;const D=e[1]?j.R:j.C;return{t:e[0],r:e[1],v:e[2].map(n=>[n,D[n.replace(':','.')]||''])}}
-  function fill(k,t){const d=get(k);const T=pop.querySelector('#vpopT'),B=pop.querySelector('.vp-bd'),F=pop.querySelector('.vp-ft'),R=pop.querySelector('.vp-tr');
-    if(!d){T.textContent=t.textContent;R.textContent='';B.innerHTML='<p class="vp-msg">'+(cache[k.split('.')[0]]?'未找到这段经文。':'经文加载中…')+'</p>';F.textContent='';return}
-    T.textContent=d.t;R.textContent=d.r?'和合本修订版（2010）':'和合本（1919）';R.className='vp-tr'+(d.r?'':' cuv');
-    B.innerHTML=d.v.map(([n,x])=>'<p><sup>'+esc(n.split(':')[1])+'</sup>'+esc(x)+'</p>').join('');
-    const [c,ch,v]=k.split(/[.,-]/);
-    F.innerHTML=(d.r?'中文和合本修订版（2010 / RCUV），香港圣经公会。再次点击经文出处或 ✕ 关闭。':'和合本 1919 年译文（公有领域）。')+' <a href="https://www.bible.com/bible/140/'+c+'.'+ch+'.'+v+'.RCUVSS" target="_blank" rel="noopener">上下文 ↗</a>'}
-  function open(t){if(!pop)mk();if(cur)cur.setAttribute('aria-expanded','false');cur=t;t.setAttribute('aria-expanded','true');t.setAttribute('aria-controls','vpop');
-    const k=t.dataset.v;fill(k,t);pop.classList.add('open');place(t);addEventListener('scroll',onScr,{passive:true});
-    const bk=k.split('.')[0];if(!cache[bk])load(bk).then(()=>{if(cur===t){fill(k,t);place(t)}}).catch(()=>{if(cur===t){pop.querySelector('.vp-bd').innerHTML='<p class="vp-msg">经文加载失败，请检查网络后再点一次。</p>'}})}
-  function close(focus){if(!pop||!cur)return;removeEventListener('scroll',onScr);pop.classList.remove('open');cur.setAttribute('aria-expanded','false');if(focus)cur.focus({preventScroll:true});cur=null}
-  document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.vr');if(t)load(t.dataset.v.split('.')[0]).catch(()=>{})},{passive:true});
-  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.vr');
-    if(t){if(root.classList.contains('cloze')&&t.closest('mark,.u-key'))return;e.preventDefault();if(cur===t)close();else open(t);return}
-    if(cur&&!e.target.closest('.vpop'))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){close(true);return}
-    const t=e.target.closest&&e.target.closest('.vr');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cur===t?close():(open(t),setTimeout(()=>pop.querySelector('.vp-x').focus({preventScroll:true}),0))}});
-  addEventListener('resize',()=>{if(cur)place(cur)},{passive:true});
-  window.__vpop={open:k=>{const t=document.querySelector('.vr[data-v="'+k+'"]');t&&open(t)},close,state:()=>cur&&cur.dataset.v,load,cache};
-})();
-
-/* ---------- v3.5 icon memory maps: 5 modes, JSON-rendered panes, staggered entrance, tap pulse ---------- */
-(function(){
-  const K=['h','n','e','s','f','c','k','dk','kp','kt'],E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  if(!NM())root.classList.add('mmjs');
-  const data=m=>{if(m._d)return m._d;const d=JSON.parse(m.querySelector('.mm-d').textContent);d.items=d.it.map(r=>{const o={};K.forEach((k,i)=>o[k]=r[i]===undefined?'':r[i]);o.c=d.c[o.c];if(o.dk===1)o.dk=d.dp+o.n;o.k=o.k||o.s;o.f=o.f||o.s;return o});return m._d=d};
-  const ix=(i,n)=>n<=40?i:Math.floor(i*36/n);
-  function tile(it,i,n,kind,c){const st=`--c:${c||it.c};--i:${ix(i,n)}`;
-    if(kind==='kw')return `<a class="mm-kw" href="${E(it.h)}" style="${st}"><b>${E(it.n)}</b><span>${E(it.k)}</span></a>`;
-    const e=it.e&&(kind==='fit'||kind==='mini')?` data-e="${E(it.e)}"`:'',k=(it.dk?` data-k="${E(it.dk)}"`:'')+(it.kp?` data-kp="${E(it.kp)}" data-kt="${it.kt}"`:''),tt=kind==='full'?'':` title="${E(it.n+' '+it.f)}"`;
-    let inner,cl;if(kind==='fit'){inner=`<b>${E(it.n)}</b><small>${E(it.s)}</small>`;cl='mt'}else if(kind==='mini'){inner=`<b>${E(it.n)}</b>`;cl='mt mi'+(e?' me':'')}else{inner=`<b>${E(it.n)}</b><span>${E(it.f)}</span>`;cl='mt mf'}
-    return `<a class="${cl}" href="${E(it.h)}" style="${st}"${e}${k}${tt}>${inner}</a>`}
-  const grid=(its,idx,kind,c,cls)=>`<div class="${kind==='kw'?'mm-kws':'mm-g mm-'+kind}${idx.length>60?' big':''}${cls?' '+cls:''}">`+idx.map((j,i)=>tile(its[j],i,idx.length,kind,c)).join('')+'</div>';
-  function render(sp,its){const k=sp.k,idx=sp.i||its.map((_,i)=>i);
-    if(['fit','mini','full','kw'].includes(k))return grid(its,idx,k,null,sp.cls||'');
-    if(k==='grp')return '<div class="mm-grp">'+sp.g.map(([nm,sub,c,x,e],i)=>`<details class="mm-gd" style="--c:${c};--i:${ix(i,sp.g.length)}"><summary><i aria-hidden="true">${e}</i><b>${E(nm)}</b><small>${E(sub)}</small></summary>`+grid(its,x,sp.ik||'mini',null,'')+'</details>').join('')+'</div>';
-    return '<div class="mm-bands">'+sp.g.map(([nm,sub,c,x,e],j)=>(sp.arr&&j?'<div class="mm-arr" aria-hidden="true">↓</div>':'')+`<div class="mm-band" style="--c:${c}"><div class="mm-bh"><b>${e?E(e)+' ':''}${E(nm)}</b>${sub?'<small>'+E(sub)+'</small>':''}</div>`+grid(its,x,sp.ik||'fit',sp.bc?c:null,sp.cls||'')+'</div>').join('')+'</div>'}
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'});
-  function paint(sc){const d=LS.get('done',{});$$('.mm [data-k]',sc).forEach(t=>t.classList.toggle('done',!!d[t.dataset.k]));
-    $$('.mm [data-kp]',sc).forEach(t=>{const p=t.dataset.kp,n=Object.keys(d).filter(k=>d[k]&&k.startsWith(p)).length;t.style.setProperty('--p',Math.min(1,n/(+t.dataset.kt||1)).toFixed(3));t.classList.toggle('part',n>0)})}
-  window.__mmPaint=paint;
-  function show(m,key,focus){const tabs=$$('.mm-tab',m);tabs.forEach(b=>{const on=b.dataset.pane===key;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
-    $$('.mm-p',m).forEach(p=>{const on=p.dataset.pane===key;if(on&&!p.firstElementChild){const d=data(m);p.innerHTML=render(d.m[key],d.items);paint(p)}
-      if(on&&p.hidden){p.classList.remove('in');p.hidden=false;void p.offsetWidth;p.classList.add('in')}else if(!on)p.hidden=true})}
-  document.addEventListener('click',e=>{const b=e.target.closest('.mm-tab');if(b){show(b.closest('.mm'),b.dataset.pane);return}
-    const t=e.target.closest('.mm .mt,.mm .mm-kw');if(t&&!NM()){t.classList.remove('tap');void t.offsetWidth;t.classList.add('tap');setTimeout(()=>t.classList.remove('tap'),520)}});
-  document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.mm-tab');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
-    const ts=$$('.mm-tab',b.parentElement),i=ts.indexOf(b),n=e.key==='Home'?0:e.key==='End'?ts.length-1:(i+(e.key==='ArrowRight'?1:-1)+ts.length)%ts.length;show(b.closest('.mm'),ts[n].dataset.pane,true)});
-  /* keep each map within one screen: pane max-height = viewport − top bar − this map's own header/footer */
-  const fitAll=()=>{const ms=$$('.mm');const o=ms.map(m=>{const p=$('.mm-p:not([hidden])',m);return p?m.offsetHeight-p.offsetHeight:0});ms.forEach((m,i)=>o[i]&&m.style.setProperty('--mmo',o[i]+'px'))};
-  requestAnimationFrame(fitAll);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)},{passive:true});window.__mmFit=fitAll;
-  $$('.mm').forEach(m=>{$$('.mm-tab',m).forEach(b=>b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1);const p=$('.mm-p:not([hidden])',m);if(p){if(NM())p.classList.add('in');else io.observe(p)}});
-  paint(document);
-  document.addEventListener('click',e=>{if(e.target.closest('.memo'))setTimeout(()=>paint(document),0)});
-  window.__mm={show,render:m=>data(m)};
-})();
-
-/* ---------- page hooks ---------- */
-if(window.__pageInit)window.__pageInit();
-const a=$('.topnav a.on');if(a){const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-8}
-
-/* ---------- v3.7 features ---------- */
-/* recite toolbar: expander + auto-hide on scroll down */
-  const bar=$('#rbar'), more=$('#rMore'), extra=$('#rExtra');
-  if(bar&&more&&extra){
-    const narrow=()=>matchMedia('(max-width:700px)').matches;
-    const sync=()=>{if(!narrow()){extra.hidden=false;more.setAttribute('aria-expanded','true');return}
-      const open=more.getAttribute('aria-expanded')==='true';extra.hidden=!open};
-    more.addEventListener('click',()=>{const open=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',open?'true':'false');sync()});
-    sync(); addEventListener('resize',sync,{passive:true});
-    let lastY=scrollY, cool=0;
-    addEventListener('scroll',()=>{if(!narrow()){bar.classList.remove('auto-hide');return}
-      const y=scrollY, now=performance.now();
-      if(y>lastY+8 && y>80){bar.classList.add('auto-hide'); cool=now+400}
-      else if(y<lastY-8 || y<40){if(now>cool)bar.classList.remove('auto-hide')}
-      lastY=y;
-    },{passive:true});
+  }
+  function close(ret){
+    if(!pop||!pop.classList.contains('open'))return;
+    pop.classList.remove('open');
+    if(cur){cur.classList.remove('on');if(ret)cur.focus({preventScroll:true})}
+    cur=null;curKey=null;curCh=null;
   }
 
-  /* memorization plan + today review */
-  function dayStart(ts){const d=new Date(ts);d.setHours(0,0,0,0);return d.getTime()}
-  function refreshPlan(){
-    const box=$('#planStages'), list=$('#todayList'), raw=$('#memoPlanData');
-    if(!box||!raw)return;
-    let plan; try{plan=JSON.parse(raw.textContent)}catch(e){return}
-    const done=LS.get('done',{}), dates=LS.get('doneDates',{});
-    const today=dayStart(Date.now());
-    box.innerHTML=plan.stages.map(s=>{
-      const keys=Object.keys(done).filter(k=>k.startsWith(s.prefix)&&done[k]);
-      const n=s.id==='wcf'?new Set(keys.map(k=>k.split('-')[1])).size:keys.length;
-      const pct=Math.min(100,Math.round(n/s.total*100));
-      return `<div class="plan-stage"><div><b>${s.emoji} ${s.title}</b><div class="muted small">建议约 ${s.weeks} 周 · 已背 ${n}/${s.total}</div></div><div><b>${pct}%</b></div></div>`;
-    }).join('');
-    const due=[];
-    for(const [k,ts] of Object.entries(dates)){
-      if(!done[k])continue;
-      const elapsed=Math.floor((today-dayStart(ts))/86400000);
-      const hit=plan.intervals.some(iv=>elapsed===iv)||elapsed>plan.intervals[plan.intervals.length-1]&&((elapsed-plan.intervals[plan.intervals.length-1])%14===0);
-      if(hit||elapsed===0) due.push({k,elapsed});
+  async function resolveVerses(b, vkeys, localData){
+    // Returns { rows: [{label, text, esv?}], badge: string, fallback: boolean }
+    const getRcuv=vk=>localData.R[vk]||localData.C[vk]||'';
+    const chs=[...new Set(vkeys.map(vk=>+vk.split('.')[0]))];
+
+    if(bsrc==='rcuv_local'){
+      return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:getRcuv(vk)})),badge:'中文和合本修订版 2010（RCUV · 本地全本）',fallback:false};
     }
-    due.sort((a,b)=>a.elapsed-b.elapsed);
-    if(!due.length){list.innerHTML='<li class="muted">暂无到期复习。去标记几题「已背」后，过 1/3/7/14 天会回到这里。</li>';return}
-    list.innerHTML=due.slice(0,40).map(({k,elapsed})=>{
-      const href=k.startsWith('wsc-')?`wsc.html#q${k.slice(4)}`:k.startsWith('wlc-')?`wlc.html#q${k.slice(4)}`:k.startsWith('wcf-')?`wcf.html#c${k.split('-')[1]}`:'recite.html';
-      return `<li><a href="${href}">${k}</a> <span class="muted">· 已过 ${elapsed} 天</span></li>`;
-    }).join('');
+    if(bsrc==='cuv_local'){
+      try{
+        const cd=await loadCuvLocal(b);
+        return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:cd[vk]||getRcuv(vk)})),badge:'中文和合本 1919（CUV · 本地全本）',fallback:false};
+      }catch(e){
+        return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:getRcuv(vk)})),badge:'已回退 · RCUV 2010（本地）',fallback:true};
+      }
+    }
+    if(bsrc==='bolls_cnvs'||bsrc==='bolls_cuv'){
+      const tr=bsrc==='bolls_cnvs'?'CNVS':'CUV';
+      try{
+        const maps=await Promise.all(chs.map(c=>loadBolls(tr,b,c)));
+        const merged=Object.assign({},...maps);
+        const rows=vkeys.map(vk=>({label:vk.replace('.',':'),text:merged[vk]||getRcuv(vk)}));
+        if(rows.some(r=>r.text))return {rows,badge:(tr==='CNVS'?'中文新译本（CNVS · Bolls.life）':'和合本简体（CUV · Bolls.life）'),fallback:false};
+      }catch(e){}
+      return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:getRcuv(vk)})),badge:'在线源超时 · 已自动回退本地 RCUV 2010',fallback:true};
+    }
+    if(bsrc==='bibleapi_cuv'){
+      try{
+        const maps=await Promise.all(chs.map(c=>loadBibleApi(b,c)));
+        const merged=Object.assign({},...maps);
+        const rows=vkeys.map(vk=>({label:vk.replace('.',':'),text:merged[vk]||getRcuv(vk)}));
+        if(rows.some(r=>r.text))return {rows,badge:'和合本（bible-api.com 在线源）',fallback:false};
+      }catch(e){}
+      return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:getRcuv(vk)})),badge:'在线源超时 · 已自动回退本地 RCUV 2010',fallback:true};
+    }
+    if(bsrc==='bolls_esv'){
+      try{
+        const maps=await Promise.all(chs.map(c=>loadBolls('ESV',b,c)));
+        const merged=Object.assign({},...maps);
+        return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:getRcuv(vk),esv:merged[vk]||''})),badge:'和合本修订版 2010 + ESV 英文对照',fallback:false};
+      }catch(e){
+        return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:getRcuv(vk)})),badge:'ESV 在线源超时 · 显示本地 RCUV 2010',fallback:true};
+      }
+    }
+    return {rows:vkeys.map(vk=>({label:vk.replace('.',':'),text:getRcuv(vk)})),badge:'中文和合本修订版 2010（RCUV · 本地全本）',fallback:false};
   }
-  window.__refreshPlan=refreshPlan; refreshPlan();
 
-  /* history: assembly band ↔ timeline ↔ story */
-  const band=$$('.aband-n');
-  if(band.length){
-    const clear=()=>{$$('.aband-n.on,.tl .ev.on,.story-act.on').forEach(e=>e.classList.remove('on'))};
-    band.forEach(b=>b.addEventListener('click',()=>{
-      clear(); b.classList.add('on');
-      const id='tl'+b.dataset.tl; const ev=document.getElementById(id);
-      if(ev){ev.classList.add('on');ev.scrollIntoView({behavior:'smooth',block:'center'})}
-      const act=document.getElementById('story'+b.dataset.act);
-      if(act) act.classList.add('on');
-    }));
-    $$('.story-act').forEach(s=>s.addEventListener('click',()=>{
-      clear(); s.classList.add('on');
-      const n=s.dataset.story;
-      const btn=$(`.aband-n[data-act="${n}"]`);
-      if(btn){btn.classList.add('on');btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
-    }));
+  async function renderRef(t, k, activeCh){
+    if(!pop)mk();
+    const b=k.split('.')[0];
+    cur=t; curKey=k;
+    t.classList.add('on');
+    pop.querySelector('#vpopT').textContent=t.textContent.trim();
+    const tabsEl=pop.querySelector('.vp-tabs');
+    const bd=pop.querySelector('.vp-bd');
+    const ft=pop.querySelector('.vp-ft');
+    tabsEl.hidden=true; tabsEl.innerHTML='';
+    bd.innerHTML='<p class="muted">正在载入经文…</p>';
+    ft.innerHTML='';
+    pop.classList.add('open');
+    place(t);
+    try{
+      const data=await loadLocal(b);
+      if(cur!==t)return;
+      const entry=data.refs[k];
+      if(!entry){bd.innerHTML='<p class="muted">未找到对应经文数据</p>';place(t);return;}
+      const title=entry[0], spec=entry[2];
+      pop.querySelector('#vpopT').textContent=title;
+
+      let vkeys=[];
+      let ctxCh=1;
+      if(spec && typeof spec==='object' && Array.isArray(spec.ch)){
+        const chList=spec.ch;
+        const ch=activeCh && chList.includes(activeCh) ? activeCh : chList[0];
+        curCh=ch; ctxCh=ch;
+        if(chList.length>1){
+          tabsEl.hidden=false;
+          tabsEl.innerHTML=chList.map(c=>'<button type="button" class="vp-tab'+(c===ch?' on':'')+'" data-ch="'+c+'">第'+c+'章</button>').join('');
+        }
+        // Gather all verses of chapter ch sorted numerically
+        const prefix=ch+'.';
+        const allKeys=new Set([...Object.keys(data.R),...Object.keys(data.C)].filter(x=>x.startsWith(prefix)));
+        vkeys=[...allKeys].sort((a,z)=>(+a.split('.')[1])-(+z.split('.')[1]));
+      }else if(Array.isArray(spec)){
+        curCh=null;
+        vkeys=spec.map(x=>x.replace(':','.'));
+        if(vkeys[0])ctxCh=+vkeys[0].split('.')[0]||1;
+      }
+
+      const res=await resolveVerses(b, vkeys, data);
+      if(cur!==t)return;
+      bd.innerHTML=res.rows.map(r=>'<p class="vp-v"><sup>'+esc(r.label)+'</sup>'+esc(r.text)+(r.esv?'<span class="vp-esv">'+esc(r.esv)+'</span>':'')+'</p>').join('');
+      bd.scrollTop=0;
+      const bn=BOOK_NUM[b]||1;
+      ft.innerHTML='<span class="vp-badge">'+esc(res.badge)+'</span><a href="https://bolls.life/CUV/'+bn+'/'+ctxCh+'/" target="_blank" rel="noopener">整章上下文 ↗</a>';
+      place(t);
+    }catch(e){
+      if(cur!==t)return;
+      bd.innerHTML='<p class="muted">加载经文失败，请切换来源或重试。</p>';
+      place(t);
+    }
   }
 
-  /* glossary: first-occurrence clickable + popover */
-  (function(){
-    const raw=$('#glossData'); if(!raw)return;
-    let G; try{G=JSON.parse(raw.textContent)}catch(e){return}
-    const seen=new Set();
-    $$('.c-term').forEach(el=>{
-      const t=el.textContent.trim(); if(!G[t]||seen.has(t))return; seen.add(t);
-      el.dataset.gloss=t; el.title='点击查看释义';
-      el.addEventListener('click',e=>{
-        e.preventDefault(); e.stopPropagation();
-        let pop=$('.gloss-pop'); if(pop)pop.remove();
-        pop=document.createElement('div'); pop.className='gloss-pop'; pop.setAttribute('role','dialog');
-        pop.innerHTML=`<b>${t}</b><p style="margin:.4em 0 0">${G[t]}</p><p class="muted small" style="margin:.5em 0 0"><a href="sources.html#glossary">术语小词典</a></p>`;
-        document.body.appendChild(pop);
-        const r=el.getBoundingClientRect();
-        let top=r.bottom+8, left=Math.min(r.left, innerWidth-320);
-        if(top+120>innerHeight) top=Math.max(8,r.top-130);
-        pop.style.top=top+'px'; pop.style.left=Math.max(8,left)+'px';
-        const close=ev=>{if(!pop.contains(ev.target)&&ev.target!==el){pop.remove();removeEventListener('click',close,true)}};
-        setTimeout(()=>addEventListener('click',close,true),0);
-      });
-    });
-  })();
+  const toggle=t=>{if(cur===t&&pop&&pop.classList.contains('open'))return close(false);if(cur)cur.classList.remove('on');renderRef(t,t.dataset.v,null)};
+  document.addEventListener('click',e=>{const t=e.target.closest('.vr');if(t){e.stopPropagation();toggle(t)}else if(pop&&pop.classList.contains('open')&&!e.target.closest('#vpop'))close(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop&&pop.classList.contains('open'))close(true);if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('vr')){e.preventDefault();toggle(e.target)}});
+  addEventListener('resize',()=>{if(cur&&pop&&pop.classList.contains('open'))place(cur)},{passive:true});
+})();
 
 })();
 /* ---------- v3.8 grouped dropdown navigation (①–⑤) ---------- */
