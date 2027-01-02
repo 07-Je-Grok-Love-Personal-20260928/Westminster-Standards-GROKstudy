@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v5.3'; DATE='2027-01-02'
+VERSION='v5.4'; DATE='2027-01-02'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
   ('①','📘','WS',[
