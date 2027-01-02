@@ -117,7 +117,7 @@ def _dq(qs):
   items=''.join(
     f'<details class="dq"><summary>{i}. {q}</summary><div class="dbody muted">提示：{h}</div></details>'
     for i,(q,h) in enumerate(qs,1))
-  return f'<details class="discuss" id="discuss"><summary>💬 讨论与复习</summary><div class="dbody">{items}</div></details>'
+  return f'<details class="discuss"><summary>💬 讨论与复习</summary><div class="dbody">{items}</div></details>'
 
 # WCF chapters 1-33: 2-3 comprehension + 1 application
 WCF_DISCUSS={

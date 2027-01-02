@@ -42,6 +42,7 @@ def outline(fn, body):
             lv=lv_of.get(tag)
         else: continue
         if not lv: continue
+        if 'mmb-btitle' in attrs: continue  # v5.3: mind-map sheet titles are widget UI, not outline entries
         tm=re.search(r'\bdata-toc="([^"]*)"',attrs)
         if tm: label=H.unescape(tm.group(1))
         elif tag in ('h2','h3','h4'):
@@ -58,8 +59,25 @@ def outline(fn, body):
             while id_ in used: n+=1; id_=f't{n}'
             used.add(id_); edits.append((m.start()+1+len(tag),f' id="{id_}"'))
         items.append([lv,id_,label,'',m.end(),tag,attrs])
+    # v5.3: an h2 placed before the first level-1 part (e.g. 图标记忆地图 on 1.1/1.2/1.3)
+    # is a top-level entry; list it as an unnumbered level-1 root instead of an orphan level-2.
+    if any(it[0]==1 for it in items):
+        for it in items:
+            if it[0]==1: break
+            if it[0]==2: it[0]=1; it.append('nonum')
+    _prev=0; _lift=0; _from=0
+    for it in items:
+        o=it[0]
+        if _lift and o>=_from:
+            it[0]=o-_lift
+        else:
+            _lift=0
+            if o>_prev+1:
+                _lift=o-(_prev+1); _from=o; it[0]=o-_lift  # v5.3: no orphan level-3 directly under level-1
+        _prev=it[0]
     k1=0; groups2={}; groups3={}; cur1=None; cur2=None
     for it in items:
+        if it[0]==1 and len(it)>7: cur1=it[1]; cur2=None; groups2[cur1]=[]; continue
         if it[0]==1:
             k1+=1; it[3]=cnum(k1); cur1=it[1]; cur2=None; groups2[cur1]=[]
         elif it[0]==2 and cur1:
@@ -79,7 +97,7 @@ def outline(fn, body):
             for j,x in enumerate(g,1):
                 x[3]=f'{pnum}.{j}'
     for it in items:
-        if it[0]==1 and (it[5] in ('h2',) or 'class="part' in it[6]):
+        if it[0]==1 and len(it)<=7 and (it[5] in ('h2',) or 'class="part' in it[6]):
             edits.append((it[4],f'<span class="hn" aria-hidden="true">{it[3].rstrip("、")}</span>'))
     for pos,ins in sorted(edits,key=lambda e:-e[0]): body=body[:pos]+ins+body[pos:]
     data=[[a,b,c,d] if d else [a,b,c] for a,b,c,d,*_ in items]
