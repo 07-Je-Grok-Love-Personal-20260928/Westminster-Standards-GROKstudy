@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from content_v21 import X as XV
 import json
-import icmap, re, sys
+import icmap, mindmap_viz, re, sys
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from markup import mark_ws
@@ -165,6 +165,10 @@ def build_cat(doc):
         parts.append(f'''<section class="sec">{h2(f"第{a}–{b}问 · {g['title']}",g['icon'],f"g{a}",f"{a}–{b} {g['title']}")}
 {head if a==groups[0]['r'][0] else lzb(head,0.6,120)}
 <details class="grp" open data-open="1"><summary>📜 原文：第{a}–{b}问（{b-a+1}问）</summary><div class="dbody">{''.join(chunks)}</div></details>{cat_discuss(doc,a)}</section>''')
+    if doc=='wsc':
+        parts.append(h2('互动思维导图与教义流程图（107问全景）','🧠','wsc-mindmap'))
+        parts.append(mindmap_viz.wsc_mindmap_section())
+        parts.append('<p data-srcnote>「互动思维导图与教义流程图（107问全景）」综合转化自用户知识库《威斯敏斯德小要理问答》思维导图全文版与更新版（09b15 / 09b16 / 09b17，沈阳改革宗团契金子整理），重绘为响应式交互导图、八阶流程图与主题概况卡，点击 Q1–Q107 徽章可直达正文。</p>')
     parts.append(part('导览：结构总览','🧭','p-guide','信与行的比例 · 各板块问数'))
     parts.append(h2('结构总览','🧭','overview'))
     parts.append(f'<div class="mermaid">{esc(mm)}</div>')
@@ -256,6 +260,9 @@ def build_creeds():
     parts.append(h2('比利时信条（1561）','📕','bc'))
     parts.append(f'<div class="card">{C["bc_intro"]}</div>')
     parts.append(''.join(lzd(esc(a["title"]),f'<div class="dbody cbox">{creed_wcf_line("bc",a["no"])}{a["html"]}<p class="srcln"><a href="{a["url"]}" target="_blank" rel="noopener" aria-label="在 ccifellowship.org 查看原文">↗ 原文</a></p></div>',f'id="bc{a["no"]}" data-lv="2"') for a in C['bc']))
+    parts.append(h2('海德堡要理问答 · 互动思维导图与救赎流程图（52主日）','🗺️','hc-mindmap'))
+    parts.append(mindmap_viz.hc_mindmap_section())
+    parts.append('<p data-srcnote>「海德堡要理问答 · 互动思维导图与救赎流程图（52主日）」综合转化自用户知识库《全年海德堡问答思维导图》全文版与更新版（07b12 / 07b13，含金献洙/张阿民 52 主日大纲与金子整理要点概况），点击主日徽章可直接展开并跳转至下方 ccifellowship.org 逐字原文。</p>')
     parts.append(h2('海德堡要理问答（1563）','📗','hc'))
     parts.append(f'<div class="card">{C["hc_intro"]}</div>')
     sec_of=lambda ld: '引言' if ld==1 else ('第一部 论人的罪和愁苦' if ld<=4 else ('第二部 论我们的得救' if ld<=31 else '第三部 论感恩'))
