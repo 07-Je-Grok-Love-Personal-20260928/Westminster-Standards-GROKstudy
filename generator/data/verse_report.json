@@ -8,7 +8,7 @@
 "unresolved": []
 },
 "index": {
-"refs": 643,
+"refs": 642,
 "unique": 577,
 "chapter_refs": 7,
 "rcuv": 576,
@@ -32,9 +32,9 @@
 "unresolved": []
 },
 "creeds": {
-"refs": 2105,
+"refs": 2122,
 "unique": 1525,
-"chapter_refs": 39,
+"chapter_refs": 57,
 "rcuv": 1523,
 "cuv": 2,
 "unresolved": []
@@ -72,10 +72,10 @@
 "unresolved": []
 },
 "compare": {
-"refs": 0,
-"unique": 0,
-"chapter_refs": 0,
-"rcuv": 0,
+"refs": 2,
+"unique": 2,
+"chapter_refs": 2,
+"rcuv": 2,
 "cuv": 0,
 "unresolved": []
 },
