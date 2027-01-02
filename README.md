@@ -1,18 +1,26 @@
-# Westminster-Standards-20270102-v5.4-GROKstudy
+# Westminster-Standards-20270102-v5.5-GROKstudy
 
-**威斯敏斯特标准-20270102-v5.4-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v5.4 按用户标注删除思维导图中重复的左侧列与冗长说明：海德堡 52 个主日导图改为「主题｜要点｜概况」三栏，小要理 31 个专题导图改为「主题｜概况」两栏（红色问号移到主题前，点击仍直达对应问答）；并再次检查全站 13 页的一、二、三级目录序号与标题、结构逻辑和排版。
+**威斯敏斯特标准-20270102-v5.5-GROKstudy**：《威斯敏斯特信仰告白》《威斯敏斯特大要理问答》《威斯敏斯特小要理问答》深度学习站（简体中文）。v5.5 为深度视觉打磨、全站对比度安全与 60fps 丝滑体验升级版：合并全站滚动监听为单一 passive + rAF 循环，新增 GPU 合成的顶栏自动隐藏；完成 16 套主题 × 12 套标记体系 × 12 套标记配色全自动 WCAG 对比度审计并实现 0 处不达标；按用户标注进一步删除小要理 31 专题与海德堡 52 主日每张导图横幅中重复的分部标签。
 
-## 🌐 在线访问（v5.4，当前版本）
+## 🌐 在线访问（v5.5，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/Westminster-Standards-GROKstudy/ |
-| Surge | https://westminster-standards-20270102-v5-4-grokstudy.surge.sh |
-| Netlify | https://westminster-standards-20270102-v5-4-grokstudy.netlify.app |
+| Surge | https://westminster-standards-20270102-v5-5-grokstudy.surge.sh |
+| Netlify | https://westminster-standards-20270102-v5-5-grokstudy.netlify.app |
 
-GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v5.4-20270102
+GitHub Release：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy/releases/tag/v5.5-20270102
 
 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy
+
+### ✨ v5.5 版本说明（2027-01-02）
+
+1. **60fps 丝滑滚动与顶栏自动隐藏**：将全站 3 处独立滚动监听合并为单一 passive + `requestAnimationFrame` 循环，滚动帧内零同步布局读取；新增 GPU 合成的顶栏自动隐藏（向下滚动自动收起、向上轻滑或悬停顶部立即浮现，右上角 ⚙️ 设置面板可随时开关）；非当前思维导图卡片启用 `content-visibility: auto` 按需渲染。
+2. **16 主题 × 12 标记体系 × 12 标记配色全自动 WCAG 对比度审计（0 处不达标）**：逐一检测全部 16 套主题（浅/深共 32 组）、12 套标记体系（含关闭共 13 种）与 12 套标记配色，修正导图绿字主题（`#1f9d55` → `#147a42` / 深色 `#4ade80`，对比度由 3.49 升至 5.38+）、「讲台大纲」深色分点徽章（2.18 → 7+）与逻辑词底纹、「宝石高光」渐变底色回退，以及宝石/碧海/抹茶/柑橘四套标记配色中的低对比度文字。
+3. **思维导图横幅进一步去重**：删除小要理 31 专题与海德堡 52 主日每张卡片横幅左侧重复的分部标签（`.mmb-btag`），海德堡横幅只保留「主日 N（问范围）· 主题」与右侧「跳转主日 N 原文 ↓」，小要理横幅只保留「专题标题（问范围）」与精简总括，平铺浏览时格外清爽。
+
+**QA**：`audit.py` 维持已知 45 处（0 新增不一致）；13 页 × 4 宽度（1440 / 768 / 390 / 360）× 浅深色共 104 次加载：0 JS 错误、0 横向溢出、0 目录跳级、0 处 WCAG 对比度不达标；31 个小要理导图与 52 个海德堡导图均为 0 重复分部标签；设置面板 4 标签页、经文弹窗开关、顶栏自动隐藏与手机展开态均实测通过。
 
 ### ✨ v5.4 版本说明（2027-01-02）
 

@@ -9,9 +9,9 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
 <script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'light';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;var pal=g('palette')||'dawn';var palMap={prism:'aurora',meadow:'spring',crimson:'heidelberg',nord:'nordic',sunset:'lavender',ink:'dawn'};d.dataset.palette=palMap[pal]||pal;var ms=g('msys')||(g('mark')==='off'?'off':'highlighter');d.dataset.msys=ms;d.dataset.mpal=g('mpal')||'fresh';var mo=g('mkoff');if(Array.isArray(mo))mo.forEach(function(c){d.setAttribute('data-mk-no-'+c,'1')});var mc=g('mkc');if(mc&&typeof mc==='object')Object.keys(mc).forEach(function(k){if(/^#[0-9a-f]{6}$/i.test(mc[k])){d.setAttribute('data-mk-c-'+k,'1');d.style.setProperty('--uc-'+k,mc[k])}});var fs=g('fsize');if(fs>=14&&fs<=22)d.style.setProperty('--fs',fs+'px');var lh=g('lh');if(lh)d.dataset.lh=lh;var ls=g('lspace');if(ls)d.dataset.lspace=ls;var ff=g('font');if(ff)d.dataset.font=ff;if(g('focus')==='on')d.classList.add('read-focus');if(g('progbar')==='off')d.classList.add('no-prog');if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>
-<link rel="stylesheet" href="assets/css/style.css?v=v5.4">
+<link rel="stylesheet" href="assets/css/style.css?v=v5.5">
 
-<script src="assets/js/app.js?v=v5.4" defer></script>
+<script src="assets/js/app.js?v=v5.5" defer></script>
 <script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"selector_matches":"a[href*='.html']:not([href^=http])"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"conservative"}],"prefetch":[{"source":"document","where":{"and":[{"selector_matches":".topnav a, .navcard, .fab a, .cta a, .mapnav a, .pgnav a"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -132,6 +132,7 @@
       <h4>✨ 阅读辅助与流畅体验</h4>
       <div class="seg" id="optSeg">
         <button type="button" data-opt="focus">🎯 阅读聚焦线</button>
+        <button type="button" data-opt="autohide">🪁 顶栏自动隐藏</button>
         <button type="button" data-opt="progbar">📏 顶部进度线</button>
         <button type="button" data-opt="compact">📐 紧凑边距</button>
         <button type="button" data-opt="glass">🧊 毛玻璃</button>
@@ -171,9 +172,9 @@
 <div class="card rv"><ul><li><b>📑 多级目录</b>：<span class="mk-thesis">点左上角</span> <code>☰</code> 展开或隐藏目录；支持一键「展开到 1级 / 2级 / 3级 / 全部」及关键词筛选。</li><li><b>📖 经文弹窗</b>：<span class="mk-thesis">正文和括号中的所有圣经引用（如<span class="vr" role="button" tabindex="0" data-v="ROM.9">罗9</span></span>:11、<span class="vr" role="button" tabindex="0" data-v="MAT.5.17">太5:17</span>）均可点击弹出<b>中文和合本修订版（2010）</b>经文，再次点击该出处或 ✕ 关闭。</li><li><b>🎨 主题与十大标记体系</b>：<span class="mk-thesis">点右上角</span> <code>🎨</code> 切换 12 套主题配色、十大全文标记体系（含纯净无标与遮挡自测）、4 套标色方案、6 组实时取色器与 7 层开关。</li><li><b>🧠 背诵与复习</b>：<span class="mk-thesis">在「4.1 背诵版」可切换阅读 / 遮盖答案 / 首字提示</span>；在「<span class="mk-enum">4.</span>2 记忆训练」可按 1 / 3 / 7 / 14 天间隔跟踪今日<span class="mk-duty">复习</span>。</li></ul></div><section class="srcnotes" id="notes" data-lv="1" data-toc="说明与来源"><details class="sn"><summary><span class="sn-t">📎 说明与来源</span><span class="sn-s">来源 · 译本 · 转换 · 许可（4 条）</span></summary><ol class="sn-l"><li>西敏三份文件中文正文：<a href="https://rtf-usa.com" target="_blank" rel="noopener">RTF-USA</a>《威斯敏斯特标准》简体中文新版（贾少彬 译，© 2024 RTF-USA，免费分发）。三大普世信经与三项联合信条原文：<a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org</a>（中国改革宗教会《敬拜手册》），逐字照录。网页由本站脚本从上述来源转为 HTML（分段、脚注经文与排版为本站整理，文字未改）。</li><li><b>圣经经文弹窗（6 源可切换 · 全本单章/多章覆盖）</b>：点按正文或括号中的经文出处（含单节如「罗9:11」、单章如「创3 / 赛53」、多章如「创1–3 / 罗1–8」）即可弹出对应经文，再次点击该出处或点击空白处/✕/Esc 即可关闭。默认使用本地全本<b>《中文和合本修订版 2010》（RCUV）</b>，可在右上角 ⚙️ 设置面板或弹窗顶栏一键切换 6 个圣经来源（含本地离线和合本 1919、Bolls 中文新译本、Bolls 和合本、bible-api 和合本、RCUV+ESV 双语对照），在线源超时自动回退至本地全本，确保 100% 加载成功。</li><li>解读、图表、记忆法、地图与故事线为本站学习整理，仅供学习，不代表任何教会的官方解释；“ ”内为逐字原文，「 」内为术语或概括。</li><li>完整来源与致谢、版本记录见 <a href="sources.html">来源与致谢</a> 页。</li></ol></details></section>
 <section class="page-bottom-meta"><div class="card bottom-info"><p>按你的起点选择学习路线，一览全站 5 大模块 13 个页面，并快速熟悉目录导航、和合本修订版（2010）经文弹窗、主题配色与背诵工具。</p></div></section>
 <footer class="foot">
-  <div class="foot-brand"><a class="brand" href="index.html"><span class="logo">📘</span><span class="t"><b>威斯敏斯特标准</b><small>GROKstudy v5.4</small></span></a></div>
-  <div><b>西敏标准 · 深度学习站</b>（威斯敏斯特标准-20270102-v5.4-GROKstudy）</div>
-  <div class="muted">版本 v5.4 · 更新于 2027-01-02（美国太平洋时间） · <a href="sources.html">来源与致谢</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy" target="_blank" rel="noopener">源码</a></div>
+  <div class="foot-brand"><a class="brand" href="index.html"><span class="logo">📘</span><span class="t"><b>威斯敏斯特标准</b><small>GROKstudy v5.5</small></span></a></div>
+  <div><b>西敏标准 · 深度学习站</b>（威斯敏斯特标准-20270102-v5.5-GROKstudy）</div>
+  <div class="muted">版本 v5.5 · 更新于 2027-01-02（美国太平洋时间） · <a href="sources.html">来源与致谢</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/Westminster-Standards-GROKstudy" target="_blank" rel="noopener">源码</a></div>
 </footer>
   </div></main>
 </div>
