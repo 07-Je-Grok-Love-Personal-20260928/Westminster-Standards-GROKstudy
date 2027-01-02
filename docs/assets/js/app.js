@@ -709,3 +709,58 @@ if(location.hash.length>1){const t=findId(decodeURIComponent(location.hash.slice
     tn.scrollLeft=Math.max(0, actG.offsetLeft-tn.offsetLeft-8);
   }
 })();
+
+
+// ===== v5.1 Interactive Mind Maps & Flowcharts (.mmx) =====
+(()=>{
+  document.querySelectorAll('.mmx[data-mmx]').forEach(root=>{
+    const vbtns=root.querySelectorAll('.mmx-vbtn');
+    const panes=root.querySelectorAll('.mmx-pane');
+    const pills=root.querySelectorAll('.mmx-pill');
+    const acts=root.querySelectorAll('.mmx-abtn');
+    vbtns.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const v=btn.dataset.view;
+        vbtns.forEach(b=>{const on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+        panes.forEach(p=>p.classList.toggle('on',p.dataset.pane===v));
+      });
+    });
+    pills.forEach(pill=>{
+      pill.addEventListener('click',()=>{
+        const part=pill.dataset.part;
+        pills.forEach(p=>p.classList.toggle('on',p===pill));
+        root.querySelectorAll('[data-part]').forEach(el=>{
+          if(el.classList.contains('mmx-pill'))return;
+          el.classList.toggle('mmx-hide', part!=='all' && el.dataset.part!==part);
+        });
+      });
+    });
+    acts.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const open=btn.dataset.act==='open-all';
+        root.querySelectorAll('.mmx-branch').forEach(d=>{d.open=open;});
+        // Switch to tree view if user clicked expand/collapse while on another tab
+        if(!root.querySelector('.mmx-pane[data-pane="tree"]').classList.contains('on')){
+          const tb=root.querySelector('.mmx-vbtn[data-view="tree"]');
+          if(tb)tb.click();
+        }
+      });
+    });
+  });
+  // Auto-open Heidelberg Lord's Day <details id="ldN"> when clicking mindmap badge or hash navigation
+  function openLd(id){
+    const el=document.getElementById(id);
+    if(el && el.tagName==='DETAILS'){ el.open=true; }
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[data-open-ld]');
+    if(!a)return;
+    openLd(a.dataset.openLd);
+  });
+  if(location.hash && /^#ld\d+$/.test(location.hash)){
+    openLd(location.hash.slice(1));
+  }
+  addEventListener('hashchange',()=>{
+    if(location.hash && /^#ld\d+$/.test(location.hash)) openLd(location.hash.slice(1));
+  });
+})();

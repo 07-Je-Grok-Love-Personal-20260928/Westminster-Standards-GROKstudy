@@ -2,7 +2,7 @@
 import json, sys, re
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from common import *
-import icmap
+import icmap, mindmap_viz
 from content_more import TIMELINE, TL_CATS, MAP
 from content_v38 import COV_COMPARE, LAW_THREE, LAW_USES, LIBERTY_CONTRAST, WORSHIP_ELEMS, COVENANT_DISCUSS
 from content_v37 import (INDEX_ROUTES, ASSEMBLY_BAND, COMPARE_SCALES, COMPARE_DISCUSS,
@@ -378,6 +378,8 @@ def build_compare():
     b.append('<p class="muted small">虚线下划线 = 两大传统侧重不同之处（并非教义冲突）。</p>')
     b.append('<div class="grid g2">'+callout('key-pt','📝 本质一致','唯独圣经、三一神、神的主权与预定、全然败坏、基督的替代性补赎、唯独因信称义（归算）、圣灵的有效恩召、圣徒蒙保守、律法作为感恩生活的准则、属灵临在的圣餐观、婴儿洗礼、长老治理的教会与纪律——两套文件在这些核心上完全一致。')+callout('hard-pt','🔍 侧重不同','西敏更系统、更精密、更「经院式」，更突出圣约结构与伦理细节；三项联合信条更个人、更温暖（HC“我”的语言）、更具殉道与护教色彩（BC），并在预定论上有最详尽的牧养处理（CD）。')+'</div>')
     from content_v2 import AMREV
+    b.append(h2('小要理 × 海德堡：双问答思维导图结构对照','🧠','dual-mindmap'))
+    b.append(mindmap_viz.dual_catechism_mindmap())
     b.append(h2('1647原文 vs 美国修订本','🇺🇸','amrev'))
     b.append('<p class="lead">本站正文是<b>1647年原文</b>的译本（RTF-USA）。今日美洲多数长老会（如 OPC、PCA）使用<b>美国修订本</b>。下表逐条对照（美国文本依据 <a href="https://opc.org/wcf.html" target="_blank" rel="noopener">opc.org/wcf.html</a>；「 」内为概括）。</p>')
     b.append('<div class="tbl rv"><table><thead><tr><th>条目</th><th>1647 原文（RTF本）</th><th>美国修订本（OPC 现行文本）</th><th>修订时间</th></tr></thead><tbody>'+''.join(f'<tr><td><b><a style="white-space:nowrap" href="wcf.html#c{a.split(".")[0]}">WCF {a}</a></b></td><td>{esc(o)}</td><td><span class="u-cmp">{esc(n)}</span></td><td>{"1788年（美国长老会首届总会前采纳）" if y=="1788" else "其后的修订（各教会年份不同）"}</td></tr>' for a,o,n,y in AMREV)+'</tbody></table></div>')
