@@ -99,11 +99,11 @@ WS_QWORD = sorted(set([
     '为何','为什么','如何','怎样','是否','是谁',
 ]), key=len, reverse=True)
 
-_RE_DIVINE = re.compile('|'.join(map(re.escape, WS_DIVINE)))
+_RE_DIVINE = re.compile('|'.join((r'(?<!审判)中保(?!存|护|守|留|障|持|证)' if w == '中保' else re.escape(w)) for w in WS_DIVINE))
 _RE_WARN   = re.compile('|'.join(map(re.escape, WS_WARN)))
 _RE_DUTY   = re.compile('|'.join(map(re.escape, WS_DUTY)))
 _RE_TERM   = re.compile('|'.join(map(re.escape, WS_TERMS)))
-_RE_LOGIC  = re.compile(r'(?<!成)为了|' + '|'.join(map(re.escape, WS_LOGIC)))
+_RE_LOGIC  = re.compile(r'(?<!成)为了|' + '|'.join((r'既(?!往|定)' if w == '既' else r'(?<!退)却(?!步)' if w == '却' else re.escape(w)) for w in WS_LOGIC))
 _RE_QWORD  = re.compile('|'.join(map(re.escape, WS_QWORD)))
 
 _BAD_START = re.compile(
@@ -378,7 +378,7 @@ _PROTECT_BLOCKS = [
 
 _PROSE_EL = re.compile(r'(<(?:p|li)\b[^>]*>)(.*?)(</(?:p|li)>)', re.S | re.I)
 _INNER_SPAN = re.compile(r'(<span\s+class="(?:st-t|muted)"[^>]*>)(.*?)(</span>)', re.S | re.I)
-_SKIP_CLS = re.compile(r'class="[^"]*(?:muted|srcln|mm-note|foot|sn-|icm-|toc-)[^"]*"', re.I)
+_SKIP_CLS = re.compile(r'class="[^"]*(?:muted|srcln|mm-note|foot|bottom-info|srcnotes|sn-|icm-|toc-)[^"]*"', re.I)
 
 
 def mark_page_prose(body):

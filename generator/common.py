@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, re, json
-VERSION='v4.4'; DATE='2026-12-31'
+VERSION='v5.0'; DATE='2027-01-01'
 SITE_TITLE='威斯敏斯特标准'
 NAV_GROUPS=[
   ('①','📘','WS',[
@@ -29,9 +29,43 @@ NAV_GROUPS=[
 ]
 PAGES=[(u,ic,t) for _,_,_,items in NAV_GROUPS for _,u,ic,t,_ in items]
 CATS={'rev':('启示论','📖'),'god':('神论','✨'),'man':('人论·罪','💔'),'cov':('圣约','🤝'),'chr':('基督论','✝️'),'sal':('救恩论','🌱'),'law':('律法·伦理·敬拜','📜'),'chu':('教会·圣礼','⛪'),'end':('末世论','🌅')}
-PALETTES=[('aurora','晨曦','#4f46e5','#9333ea','#f59e0b'),('jade','翡翠','#059669','#0d9488','#84cc16'),('crimson','绛红金','#b91c1c','#9a3412','#ca8a04'),('ocean','深海','#0369a1','#4338ca','#06b6d4'),('sunset','暮光','#e11d48','#f97316','#a855f7'),('parchment','史卷','#8a5a2b','#9f1239','#0f766e'),('ink','水墨','#334155','#b91c1c','#a16207'),('sakura','樱粉','#be185d','#7e22ce','#f472b6'),('royal','皇家','#1e3a8a','#a16207','#eab308'),('nord','北境','#4c6a92','#2e6f6f','#d08770'),('prism','炫彩','#7c3aed','#db2777','#0891b2'),('meadow','春野','#15803d','#0369a1','#ea580c')]
+PALETTES=[
+  ('dawn','晨曦米白','#8c5a2b','#b45309','#2f6f68'),
+  ('parchment','典雅羊皮纸','#8a5a2b','#9f1239','#0f766e'),
+  ('celadon','宋瓷青白','#2b6e66','#3d7a80','#a67c52'),
+  ('sakura','樱雪粉雾','#be185d','#9d4edd','#ec4899'),
+  ('matcha','京都抹茶','#4d7c0f','#15803d','#b45309'),
+  ('geneva','日内瓦蓝','#1d4ed8','#3730a3','#0284c7'),
+  ('heidelberg','海德堡红','#991b1b','#9a3412','#ca8a04'),
+  ('nordic','北境冰蓝','#4c6a92','#2e6f6f','#d08770'),
+  ('amber','琥珀书房','#b45309','#92400e','#0f766e'),
+  ('lavender','暮光紫罗','#7c3aed','#a855f7','#ec4899'),
+  ('jade','翠竹玉露','#059669','#0d9488','#65a30d'),
+  ('ocean','深海蔚蓝','#0369a1','#4338ca','#06b6d4'),
+  ('royal','皇家紫金','#1e3a8a','#a16207','#eab308'),
+  ('forest','松烟森翠','#166534','#0f766e','#b45309'),
+  ('aurora','炫彩极光','#7c3aed','#db2777','#0891b2'),
+  ('spring','春野新绿','#15803d','#0369a1','#ea580c'),
+]
 # light / dark page base used by the picker previews
-PBASE={'prism':('#faf7ff','#0d0b1a'),'meadow':('#f5faf4','#08130d'),'aurora':('#f6f6fb','#0b0f1a'),'jade':('#f6f6fb','#0b0f1a'),'crimson':('#fbf7ef','#0b0f1a'),'ocean':('#f6f6fb','#0b0f1a'),'sunset':('#f6f6fb','#0b0f1a'),'parchment':('#f8f3e8','#16120d'),'ink':('#f7f6f1','#111214'),'sakura':('#fdf4f7','#1a0f16'),'royal':('#f5f6fb','#0a1024'),'nord':('#eceff4','#2e3440')}
+PBASE={
+  'dawn':('#faf6ef','#17130e'),
+  'parchment':('#f6efe0','#16120d'),
+  'celadon':('#f2f7f5','#0e1817'),
+  'sakura':('#fdf5f7','#1a0f16'),
+  'matcha':('#f4f7f1','#10170e'),
+  'geneva':('#f3f6fb','#0c1322'),
+  'heidelberg':('#fbf5f3','#1b1010'),
+  'nordic':('#eef2f6','#232933'),
+  'amber':('#fbf6ec','#18120a'),
+  'lavender':('#f7f4fb','#140f1f'),
+  'jade':('#f3faf7','#0b1713'),
+  'ocean':('#f2f7fb','#0a1420'),
+  'royal':('#f5f6fb','#0a1024'),
+  'forest':('#f3f7f4','#0b1510'),
+  'aurora':('#f8f5ff','#0d0b1a'),
+  'spring':('#f5faf4','#08130d'),
+}
 esc=lambda s: html.escape(str(s),quote=True)
 def fmt(t):
     t=esc(t)
@@ -150,11 +184,10 @@ def mk(s, cmp=False, app=False):
                 tok=''.join(p if p.startswith('<') else CMP.sub(lambda m:f'<span class="u-cmp">{m.group(1)}</span>' if len(m.group(1))>5 else m.group(1),p) for p in parts)
         out.append(tok)
     return _post(''.join(out),app)
-BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'auto';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;d.dataset.palette=g('palette')||'aurora';var ms=g('msys')||(g('mark')==='off'?'off':'highlighter');d.dataset.msys=ms;d.dataset.mpal=g('mpal')||'fresh';var mo=g('mkoff');if(Array.isArray(mo))mo.forEach(function(c){d.setAttribute('data-mk-no-'+c,'1')});var mc=g('mkc');if(mc&&typeof mc==='object')Object.keys(mc).forEach(function(k){if(/^#[0-9a-f]{6}$/i.test(mc[k])){d.setAttribute('data-mk-c-'+k,'1');d.style.setProperty('--uc-'+k,mc[k])}});if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
+BOOT='''<script>(function(){try{var d=document.documentElement,g=function(k){var v=localStorage.getItem('wsg_'+k);return v?JSON.parse(v):null};var m=g('mode')||'light';var t=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.dataset.theme=t;var pal=g('palette')||'dawn';var palMap={prism:'aurora',meadow:'spring',crimson:'heidelberg',nord:'nordic',sunset:'lavender',ink:'dawn'};d.dataset.palette=palMap[pal]||pal;var ms=g('msys')||(g('mark')==='off'?'off':'highlighter');d.dataset.msys=ms;d.dataset.mpal=g('mpal')||'fresh';var mo=g('mkoff');if(Array.isArray(mo))mo.forEach(function(c){d.setAttribute('data-mk-no-'+c,'1')});var mc=g('mkc');if(mc&&typeof mc==='object')Object.keys(mc).forEach(function(k){if(/^#[0-9a-f]{6}$/i.test(mc[k])){d.setAttribute('data-mk-c-'+k,'1');d.style.setProperty('--uc-'+k,mc[k])}});var fs=g('fsize');if(fs>=14&&fs<=22)d.style.setProperty('--fs',fs+'px');var lh=g('lh');if(lh)d.dataset.lh=lh;var ls=g('lspace');if(ls)d.dataset.lspace=ls;var ff=g('font');if(ff)d.dataset.font=ff;if(g('focus')==='on')d.classList.add('read-focus');if(g('progbar')==='off')d.classList.add('no-prog');if(g('motion')==='off')d.classList.add('no-motion');var w=g('tocw');if(w>=220)d.style.setProperty('--toc-w',w+'px');var R=matchMedia('(prefers-reduced-motion: reduce)').matches,C=window.CSS&&CSS.supports;if(g('glass')!=='off'&&g('motion')!=='off'&&!R&&(navigator.deviceMemory||8)>=4&&(navigator.hardwareConcurrency||8)>=4&&C&&(CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)')))d.classList.add('glass');if(g('compact')==='on')d.classList.add('compact');}catch(e){}})();</script>'''
 MAPCSS='\n<link rel="stylesheet" href="assets/css/maps.css?v='+VERSION+'">'
-BIBLE_NOTE=('<b>圣经经文弹窗</b>：点按正文或括号中的经文出处（如“罗9:11”“罗8:28-30”）即可弹出对应经文，再次点击该出处或点击空白处/✕即可关闭。'
-  '全站经文默认使用<b>《中文和合本修订版》（和合本 2010 / RCUV）</b>，© 2006, 2010 香港圣经公会；极少数未收录节次自动回退至 1919 年官话和合本（公有领域）。'
-  '弹窗底部「上下文 ↗」可跳转阅读整章。')
+BIBLE_NOTE=('<b>圣经经文弹窗（6 源可切换 · 全本单章/多章覆盖）</b>：点按正文或括号中的经文出处（含单节如「罗9:11」、单章如「创3 / 赛53」、多章如「创1–3 / 罗1–8」）即可弹出对应经文，再次点击该出处或点击空白处/✕/Esc 即可关闭。'
+  '默认使用本地全本<b>《中文和合本修订版 2010》（RCUV）</b>，可在右上角 ⚙️ 设置面板或弹窗顶栏一键切换 6 个圣经来源（含本地离线和合本 1919、Bolls 中文新译本、Bolls 和合本、bible-api 和合本、RCUV+ESV 双语对照），在线源超时自动回退至本地全本，确保 100% 加载成功。')
 def srcnotes(fn,body):
     """v3.4: pull every source / conversion / licensing note (marked data-srcnote) out of the body
     and gather them, de-duplicated, in one collapsible 「说明与来源」 section at the very bottom."""
@@ -223,13 +256,13 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
         gjs=''
     js=(js or '')+gjs
     return f'''<!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-palette="aurora" data-msys="highlighter" data-mpal="fresh">
+<html lang="zh-CN" data-theme="light" data-palette="dawn" data-msys="highlighter" data-mpal="fresh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)} | {SITE_TITLE}</title>
 <meta name="description" content="{esc(desc or '《威斯敏斯特信仰告白》《大要理问答》《小要理问答》全文与深度解读：历史时间线、故事线、地图、圣经神学、圣约神学、欧陆改革宗与长老会正统视角、背诵与记忆训练。')}">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#8c5a2b">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
 {BOOT}
@@ -243,58 +276,131 @@ def page(fn,title,body,head='',js='',desc='',bottom=''):
 <header class="topbar">
   <button class="iconbtn" id="tocBtn" title="显示/隐藏目录" aria-label="目录">☰</button>
   <nav class="topnav">{nav}</nav>
-  <button class="iconbtn" id="themeBtn" title="主题与标注系统" aria-label="主题与标注系统">🎨</button>
+  <button class="iconbtn" id="themeBtn" title="主题 · 标记 · 经文与阅读设置" aria-label="设置面板">⚙️</button>
 </header>
 <div class="progress"><i></i></div>
 <div class="scrim"></div>
-<div class="pop" id="themePanel" role="dialog" aria-label="主题与标注系统">
-  <h4>🎨 配色主题</h4><div class="swatches">{sw}</div>
-  <h4>🌗 明暗</h4><div class="seg" id="modeSeg"><button data-mode="light">☀️ 浅色</button><button data-mode="dark">🌙 深色</button><button data-mode="auto">🖥️ 跟随系统</button></div>
-  <h4>⚙️ 体验</h4><div class="seg" id="optSeg"><button data-opt="motion">✨ 动画效果</button><button data-opt="glass">🧊 毛玻璃</button><button data-opt="compact">📐 紧凑边距</button></div>
-  <p class="muted small" style="margin-top:4px">「紧凑边距」仅在手机宽度（≤420px）把外边距收到约 6–8px；默认关闭。</p>
-  <h4>🖍️ 十大全文标记体系（风格迥异 · 一键切换/关闭）</h4>
-  <div class="seg seg-sys" id="markSeg"><button type="button" data-msys="highlighter">🌸 晨露手账</button><button type="button" data-msys="blueprint">📐 逻辑蓝图</button><button type="button" data-msys="editorial">🏛️ 改革宗古籍</button><button type="button" data-msys="neon">💎 宝石高光</button><button type="button" data-msys="minimal">🌿 极简青瓷</button><button type="button" data-msys="flashcard">🧠 记忆闪卡</button><button type="button" data-msys="morandi">🎨 莫兰迪水彩</button><button type="button" data-msys="speedread">⚡ 速读金标</button><button type="button" data-msys="glass">🌊 海洋琉璃</button><button type="button" data-msys="vermilion">🖋️ 朱批眉注</button><button type="button" data-msys="off">⬜ 纯净无标</button></div>
-  <h4>🌈 标记配色方案（4 套预设 + 实时自定义取色）</h4>
-  <div class="seg" id="mpalSeg"><button type="button" data-mpal="fresh"><i class="mp-dots" style="--d1:#fef08a;--d2:#38bdf8;--d3:#10b981;--d4:#fb7185"></i>清新马卡龙</button><button type="button" data-mpal="botanical"><i class="mp-dots" style="--d1:#fde68a;--d2:#14b8a6;--d3:#22c55e;--d4:#f97316"></i>森系水彩</button><button type="button" data-mpal="jewel"><i class="mp-dots" style="--d1:#fcd34d;--d2:#2563eb;--d3:#059669;--d4:#db2777"></i>宝石手账</button><button type="button" data-mpal="ink"><i class="mp-dots" style="--d1:#f3e5ab;--d2:#1e3a5f;--d3:#166534;--d4:#991b1b"></i>学术墨韵</button></div>
-  <div class="mk-pickers" id="mkPickers">
-    <label><span>核心金句</span><input type="color" data-mkcolor="thesis" value="#b45309" aria-label="核心金句自定义颜色"></label>
-    <label><span>神圣主体</span><input type="color" data-mkcolor="divine" value="#92400e" aria-label="神圣主体自定义颜色"></label>
-    <label><span>神学概念</span><input type="color" data-mkcolor="term" value="#0369a1" aria-label="神学概念自定义颜色"></label>
-    <label><span>逻辑枢纽</span><input type="color" data-mkcolor="logic" value="#7c3aed" aria-label="逻辑枢纽自定义颜色"></label>
-    <label><span>本分要求</span><input type="color" data-mkcolor="duty" value="#047857" aria-label="本分要求自定义颜色"></label>
-    <label><span>禁止警示</span><input type="color" data-mkcolor="warn" value="#be123c" aria-label="禁止警示自定义颜色"></label>
-    <button type="button" class="mk-reset" id="mkColorReset">↺ 恢复默认配色</button>
+<div class="pop" id="themePanel" role="dialog" aria-label="主题、标记、经文与阅读设置">
+  <div class="tp-hd"><b>⚙️ 阅读与主题工作台</b><button type="button" class="tp-close" id="themeClose" aria-label="关闭设置">✕</button></div>
+  <div class="tp-tabs" role="tablist" aria-label="设置分类">
+    <button type="button" role="tab" class="tp-tab on" data-tptab="theme" aria-selected="true">🎨 主题</button>
+    <button type="button" role="tab" class="tp-tab" data-tptab="mark" aria-selected="false">🖍️ 标记</button>
+    <button type="button" role="tab" class="tp-tab" data-tptab="mpal" aria-selected="false">🌈 标色</button>
+    <button type="button" role="tab" class="tp-tab" data-tptab="read" aria-selected="false">📖 阅读·经文</button>
   </div>
-  <h4>🎛️ 7 层独立开关（点击隐藏/显示某类标记）</h4>
-  <div class="mk-cats" id="mkCatToggles">
-    <button type="button" data-mkcat="thesis" aria-pressed="true"><span class="mk-thesis">核心金句</span></button>
-    <button type="button" data-mkcat="divine" aria-pressed="true"><span class="mk-divine">神圣主体</span></button>
-    <button type="button" data-mkcat="term" aria-pressed="true"><span class="mk-term">神学概念</span></button>
-    <button type="button" data-mkcat="logic" aria-pressed="true"><span class="mk-logic">逻辑枢纽</span></button>
-    <button type="button" data-mkcat="enum" aria-pressed="true"><span class="mk-enum">结构分点</span></button>
-    <button type="button" data-mkcat="duty" aria-pressed="true"><span class="mk-duty">本分要求</span></button>
-    <button type="button" data-mkcat="warn" aria-pressed="true"><span class="mk-warn">禁止警示</span></button>
+  <div class="tp-body">
+    <section class="tp-pane on" data-tppane="theme" role="tabpanel">
+      <h4>🎨 16 套精致主题配色（默认：晨曦米白 · 浅色高级系）</h4>
+      <div class="swatches">{sw}</div>
+      <h4>🌗 明暗模式</h4>
+      <div class="seg" id="modeSeg"><button type="button" data-mode="light">☀️ 浅色</button><button type="button" data-mode="dark">🌙 深色</button><button type="button" data-mode="auto">🖥️ 跟随系统</button></div>
+    </section>
+    <section class="tp-pane" data-tppane="mark" role="tabpanel">
+      <h4>🖍️ 12 套全文标记体系（风格迥异 · 一键切换/关闭）</h4>
+      <div class="seg seg-sys" id="markSeg">
+        <button type="button" data-msys="highlighter">🌸 晨露手账</button>
+        <button type="button" data-msys="blueprint">📐 逻辑蓝图</button>
+        <button type="button" data-msys="editorial">🏛️ 改革宗古籍</button>
+        <button type="button" data-msys="neon">💎 宝石高光</button>
+        <button type="button" data-msys="minimal">🌿 极简青瓷</button>
+        <button type="button" data-msys="flashcard">🧠 记忆闪卡</button>
+        <button type="button" data-msys="morandi">🎨 莫兰迪水彩</button>
+        <button type="button" data-msys="speedread">⚡ 速读金标</button>
+        <button type="button" data-msys="glass">🌊 海洋琉璃</button>
+        <button type="button" data-msys="vermilion">🖋️ 朱批眉注</button>
+        <button type="button" data-msys="sermon">📜 讲台大纲</button>
+        <button type="button" data-msys="velvet">✨ 柔光雅笺</button>
+        <button type="button" data-msys="off">⬜ 纯净无标</button>
+      </div>
+      <h4>🎛️ 7 层独立开关（点击隐藏/显示某类标记）</h4>
+      <div class="mk-cats" id="mkCatToggles">
+        <button type="button" data-mkcat="thesis" aria-pressed="true"><span class="mk-thesis">核心金句</span></button>
+        <button type="button" data-mkcat="divine" aria-pressed="true"><span class="mk-divine">神圣主体</span></button>
+        <button type="button" data-mkcat="term" aria-pressed="true"><span class="mk-term">神学概念</span></button>
+        <button type="button" data-mkcat="logic" aria-pressed="true"><span class="mk-logic">逻辑枢纽</span></button>
+        <button type="button" data-mkcat="enum" aria-pressed="true"><span class="mk-enum">结构分点</span></button>
+        <button type="button" data-mkcat="duty" aria-pressed="true"><span class="mk-duty">本分要求</span></button>
+        <button type="button" data-mkcat="warn" aria-pressed="true"><span class="mk-warn">禁止警示</span></button>
+      </div>
+      <div class="lgmodes" style="margin-top:8px"><button type="button" data-opt="cloze">🙈 遮挡自测<small>遮挡核心金句与教义锚点，点一下揭晓；「记忆闪卡」下点高亮卡片可单独遮挡</small></button></div>
+      <details class="tp-leg">
+        <summary>🖊 标注系统（全站统一 · 7层欧陆改革宗精标图例）</summary>
+        <div class="tp-leg-body">
+          <ul class="lglist">
+            <li class="lgh">WS 正文与全站 7 层语义标记（字号 · 底纹 · 字体色 · 波浪/虚线/点线 · 胶囊）</li>
+            <li><span class="lgx"><span class="mk-thesis">核心本质金句</span></span><span>放大字号 + 荧光水彩底纹，直指每问/每节神学本质</span></li>
+            <li><span class="lgx"><span class="mk-divine">三一神圣主体</span></span><span>尊贵琥珀/圣金凸显圣父、圣子、圣灵、中保与救赎主</span></li>
+            <li><span class="lgx"><span class="mk-term">神学核心概念</span></span><span>柔和色块徽章，锁定关键教义锚点（称义、恩典之约、三职等）</span></li>
+            <li><span class="lgx"><span class="mk-logic">逻辑枢纽</span></span><span>彩色虚线下划线，一眼看清因果、转折与唯独限定</span></li>
+            <li><span class="lgx"><span class="mk-enum">结构分点</span></span><span>精巧圆角胶囊，标明一二三并列与先知/祭司/君王架构</span></li>
+            <li><span class="lgx"><span class="mk-duty">信徒本分要求</span></span><span>清新翡翠波浪下划线，突出诫命要求与信仰回应</span></li>
+            <li><span class="lgx"><span class="mk-warn">禁止与警示</span></span><span>柔粉底纹 + 点状底线，与「本分要求」形成鲜明正反对立</span></li>
+            {lg}
+          </ul>
+          <h4>🧩 提示框</h4><ul class="lglist two">{lc}</ul>
+        </div>
+      </details>
+    </section>
+    <section class="tp-pane" data-tppane="mpal" role="tabpanel">
+      <h4>🌈 12 套标记配色方案（清新高级 · 深浅自适配）</h4>
+      <div class="seg seg-mpal" id="mpalSeg">
+        <button type="button" data-mpal="fresh"><i class="mp-dots" style="--d1:#fef08a;--d2:#38bdf8;--d3:#10b981;--d4:#fb7185"></i>清新马卡龙</button>
+        <button type="button" data-mpal="botanical"><i class="mp-dots" style="--d1:#fde68a;--d2:#14b8a6;--d3:#22c55e;--d4:#f97316"></i>森系水彩</button>
+        <button type="button" data-mpal="jewel"><i class="mp-dots" style="--d1:#fcd34d;--d2:#2563eb;--d3:#059669;--d4:#db2777"></i>宝石手账</button>
+        <button type="button" data-mpal="ink"><i class="mp-dots" style="--d1:#f3e5ab;--d2:#1e3a5f;--d3:#166534;--d4:#991b1b"></i>学术墨韵</button>
+        <button type="button" data-mpal="sunset"><i class="mp-dots" style="--d1:#fed7aa;--d2:#ea580c;--d3:#d97706;--d4:#be123c"></i>落日琥珀</button>
+        <button type="button" data-mpal="oceanic"><i class="mp-dots" style="--d1:#bae6fd;--d2:#0284c7;--d3:#0d9488;--d4:#f43f5e"></i>碧海珊瑚</button>
+        <button type="button" data-mpal="lavender"><i class="mp-dots" style="--d1:#e9d5ff;--d2:#7c3aed;--d3:#4f46e5;--d4:#db2777"></i>薰衣草雾</button>
+        <button type="button" data-mpal="matcha"><i class="mp-dots" style="--d1:#d9f99d;--d2:#4d7c0f;--d3:#15803d;--d4:#b45309"></i>宇治茶韵</button>
+        <button type="button" data-mpal="berry"><i class="mp-dots" style="--d1:#fbcfe8;--d2:#be185d;--d3:#9333ea;--d4:#e11d48"></i>浆果玫红</button>
+        <button type="button" data-mpal="citrus"><i class="mp-dots" style="--d1:#fef08a;--d2:#65a30d;--d3:#0891b2;--d4:#ea580c"></i>柑橘清柠</button>
+        <button type="button" data-mpal="nordic"><i class="mp-dots" style="--d1:#e2e8f0;--d2:#475569;--d3:#0f766e;--d4:#9f1239"></i>北欧冷灰</button>
+        <button type="button" data-mpal="classical"><i class="mp-dots" style="--d1:#fde68a;--d2:#991b1b;--d3:#1e40af;--d4:#92400e"></i>古籍朱青</button>
+      </div>
+      <h4>🎛️ 6 组实时自定义取色器</h4>
+      <div class="mk-pickers" id="mkPickers">
+        <label><span>核心金句</span><input type="color" data-mkcolor="thesis" value="#b45309" aria-label="核心金句自定义颜色"></label>
+        <label><span>神圣主体</span><input type="color" data-mkcolor="divine" value="#92400e" aria-label="神圣主体自定义颜色"></label>
+        <label><span>神学概念</span><input type="color" data-mkcolor="term" value="#0369a1" aria-label="神学概念自定义颜色"></label>
+        <label><span>逻辑枢纽</span><input type="color" data-mkcolor="logic" value="#7c3aed" aria-label="逻辑枢纽自定义颜色"></label>
+        <label><span>本分要求</span><input type="color" data-mkcolor="duty" value="#047857" aria-label="本分要求自定义颜色"></label>
+        <label><span>禁止警示</span><input type="color" data-mkcolor="warn" value="#be123c" aria-label="禁止警示自定义颜色"></label>
+        <button type="button" class="mk-reset" id="mkColorReset">↺ 恢复默认配色</button>
+      </div>
+    </section>
+    <section class="tp-pane" data-tppane="read" role="tabpanel">
+      <h4>📖 圣经经文来源（6 源可切换 · 在线超时自动回退本地全本）</h4>
+      <div class="seg seg-bsrc" id="bsrcSeg">
+        <button type="button" data-bsrc="rcuv_local">📘 和合本修订版 2010<small>RCUV · 本地全本离线</small></button>
+        <button type="button" data-bsrc="cuv_local">📜 和合本 1919<small>CUV · 本地全本离线</small></button>
+        <button type="button" data-bsrc="bolls_cnvs">🌐 中文新译本<small>CNVS · Bolls 在线</small></button>
+        <button type="button" data-bsrc="bolls_cuv">🌐 和合本简体<small>CUV · Bolls 在线</small></button>
+        <button type="button" data-bsrc="bibleapi_cuv">🌐 和合本 API<small>bible-api.com 在线</small></button>
+        <button type="button" data-bsrc="bolls_esv">🔤 RCUV + ESV<small>中英双语对照</small></button>
+      </div>
+      <h4>🔤 字号 · 行距 · 字距 · 字体</h4>
+      <div class="rd-row">
+        <span class="rd-lbl">字号</span>
+        <div class="rd-step"><button type="button" id="fsDec" aria-label="减小字号">A−</button><b id="fsVal">16px</b><button type="button" id="fsInc" aria-label="增大字号">A+</button><button type="button" id="fsRst" aria-label="重置字号">↺</button></div>
+      </div>
+      <div class="rd-row"><span class="rd-lbl">行距</span><div class="seg" id="lhSeg"><button type="button" data-lh="tight">紧凑</button><button type="button" data-lh="comfy">舒适</button><button type="button" data-lh="loose">宽松</button></div></div>
+      <div class="rd-row"><span class="rd-lbl">字距</span><div class="seg" id="lsSeg"><button type="button" data-lspace="std">标准</button><button type="button" data-lspace="wide">舒展</button></div></div>
+      <div class="rd-row"><span class="rd-lbl">字体</span><div class="seg" id="ffSeg"><button type="button" data-font="sans">雅致无衬线</button><button type="button" data-font="serif">书卷宋体</button><button type="button" data-font="sys">系统默认</button></div></div>
+      <h4>✨ 阅读辅助与流畅体验</h4>
+      <div class="seg" id="optSeg">
+        <button type="button" data-opt="focus">🎯 阅读聚焦线</button>
+        <button type="button" data-opt="progbar">📏 顶部进度线</button>
+        <button type="button" data-opt="compact">📐 紧凑边距</button>
+        <button type="button" data-opt="glass">🧊 毛玻璃</button>
+        <button type="button" data-opt="motion">✨ 动画效果</button>
+      </div>
+      <div class="rd-actions">
+        <button type="button" id="expandAllMeta">📂 展开本页经文要点</button>
+        <button type="button" id="collapseAllMeta">📁 收起本页经文要点</button>
+      </div>
+      <p class="muted small" style="margin-top:6px">设置保存在本机浏览器；全站采用原生 60fps 滚动与视口按需渲染。</p>
+    </section>
   </div>
-  <div class="lgmodes" style="margin-top:8px"><button type="button" data-opt="cloze">🙈 遮挡自测<small>遮挡核心金句与教义锚点，点一下揭晓；「记忆闪卡」下点高亮卡片可单独遮挡</small></button></div>
-  <details class="tp-leg">
-    <summary>🖊 标注系统（全站统一 · 7层欧陆改革宗精标图例）</summary>
-    <div class="tp-leg-body">
-      <ul class="lglist">
-        <li class="lgh">WS 正文与全站 6 层语义标记（字号 · 底纹 · 字体色 · 波浪/虚线/点线 · 胶囊）</li>
-        <li><span class="lgx"><span class="mk-thesis">核心本质金句</span></span><span>放大字号 + 荧光水彩底纹，直指每问/每节神学本质</span></li>
-        <li><span class="lgx"><span class="mk-divine">三一神圣主体</span></span><span>尊贵琥珀/圣金凸显圣父、圣子、圣灵、中保与救赎主，确立以神为中心的阅读视角</span></li>
-        <li><span class="lgx"><span class="mk-term">神学核心概念</span></span><span>柔和色块徽章，锁定关键教义锚点（称义、恩典之约、三职等）</span></li>
-        <li><span class="lgx"><span class="mk-logic">逻辑枢纽</span></span><span>彩色虚线下划线，一眼看清因果、转折与唯独限定</span></li>
-        <li><span class="lgx"><span class="mk-enum">结构分点</span></span><span>精巧圆角胶囊，标明一二三并列与先知/祭司/君王架构</span></li>
-        <li><span class="lgx"><span class="mk-duty">信徒本分要求</span></span><span>清新翡翠波浪下划线，突出诫命要求与信仰回应</span></li>
-        <li><span class="lgx"><span class="mk-warn">禁止与警示</span></span><span>柔粉底纹 + 点状底线，与「本分要求」形成鲜明正反对立</span></li>
-        {lg}
-      </ul>
-      <h4>🧠 用标注记忆：三遍法</h4><ol class="lgsteps"><li><b>读</b>：先只看<mark>黄色荧光</mark>与<span class="u-key">双下划线</span>，抓结论与论证。</li><li><b>理</b>：切到「🧭 逻辑骨架」或「🧠 背诵抓手」，顺着因果连接词与神学锚点 30 秒复述结构；需纯粹阅读可随时切「⬜ 纯净无标」。</li><li><b>背</b>：开「🙈 遮挡背诵」，先说出空格内容，再点开核对。</li></ol>
-      <h4>🧩 提示框</h4><ul class="lglist two">{lc}</ul>
-    </div>
-  </details>
-  <p class="muted small" style="margin-top:8px">设置保存在本机浏览器。全站使用浏览器原生滚动（手机、触控板最顺滑）；毛玻璃只用于导航按钮、目录标题和面板等小元素，低配设备或「减少动态效果」时自动关闭。</p>
 </div>
 <div class="layout">
   <aside class="toc" aria-label="目录">

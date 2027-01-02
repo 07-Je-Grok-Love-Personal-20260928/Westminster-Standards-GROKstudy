@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""v3.8 verse store: per-book lazy JSON for scripture popovers.
-Uses full Chinese Revised Union Version 2010 (中文和合本修订版 2010 / RCUV)
-from /workspace/rcuv_raw (all 1,189 chapters), with rcuv_cache.json and
-cuv_cache.json as fallback."""
+"""v5.0 verse store: per-book lazy JSON for scripture popovers.
+Supports:
+- Full 66-book Chinese Revised Union Version 2010 (和合本修订版 2010 / RCUV) from /workspace/rcuv_raw
+- Full 66-book Chinese Union Version 1919 (和合本 1919 / CUV) from /workspace/cuvdata/data/books
+- Single-verse, multi-verse, single-chapter (e.g. 创3), and multi-chapter (e.g. 创1-3) references!
+Outputs:
+- docs/assets/verses/<BOOK>.json     (RCUV 2010 primary + CUV fallback + refs index)
+- docs/assets/verses_cuv/<BOOK>.json (CUV 1919 full referenced chapters/verses for offline switching)
+"""
 import json, os, re, glob, html as H
 import bible
 
@@ -43,7 +48,6 @@ def _strip_footnotes(s):
                 depth -= 1
             j += 1
         if depth > 0:
-            # Unclosed footnote in raw RCUV source: terminate after the footnote's closing period '。'
             dot2 = s.find('」。', m.end())
             dot1 = s.find('。', m.end())
             if dot2 != -1 and (dot1 == -1 or dot2 - dot1 < 40):
@@ -65,7 +69,6 @@ def _clean_rcuv(s):
     s = _RE_TAG.sub('', s)
     s = H.unescape(s)
     s = re.sub(r'\s+', ' ', s).strip()
-    # remove stray leading/trailing punctuation artifacts from stripped titles
     return s
 
 def _load_rcuv_book(code):
@@ -92,13 +95,14 @@ def _load_full():
     global _full
     if _full is None:
         _full = {}
-        for f in glob.glob(FULL + '/*.jsonl'):
-            for l in open(f, encoding='utf-8'):
-                d = json.loads(l)
-                c = {'MAR': 'MRK'}.get(d['book_code'], d['book_code'])
-                _full[f"{c}.{d['chapter']}.{d['verse']}"] = d['text']
-                k = f"{c}.{d['chapter']}"
-                _vc[k] = max(_vc.get(k, 0), d['verse'])
+        if os.path.isdir(FULL):
+            for f in glob.glob(FULL + '/*.jsonl'):
+                for l in open(f, encoding='utf-8'):
+                    d = json.loads(l)
+                    c = {'MAR': 'MRK'}.get(d['book_code'], d['book_code'])
+                    _full[f"{c}.{d['chapter']}.{d['verse']}"] = d['text']
+                    k = f"{c}.{d['chapter']}"
+                    _vc[k] = max(_vc.get(k, 0), d['verse'])
     return _full
 
 def vcount(code, ch):
@@ -129,18 +133,46 @@ class Page:
         self.n = 0
         self.rcuv_n = 0
         self.cuv_n = 0
-        self.R = {}
-        self.C = {}
+        self.ch_n = 0
 
     def on_ref(self, code, cvn):
         _load_rcuv_book(code)
+        if bible.is_chapter_ref(cvn):
+            chs = bible.chapters_of(cvn)
+            ids = []
+            for ch in chs:
+                vc = vcount(code, ch)
+                if vc <= 0:
+                    UNRES.append((self.fn, bible.CN.get(code, code), cvn))
+                    return None
+                for v in range(1, vc + 1):
+                    vid = f'{code}.{ch}.{v}'
+                    if rcuv(vid) or cuv(vid):
+                        ids.append(vid)
+            if not ids:
+                UNRES.append((self.fn, bible.CN.get(code, code), cvn))
+                return None
+            k = bible.key(code, cvn)
+            self.n += 1
+            self.ch_n += 1
+            if k not in self.refs:
+                rc = all(rcuv(i) for i in ids)
+                if rc:
+                    self.rcuv_n += 1
+                else:
+                    self.cuv_n += 1
+                label = f"{bible.CN[code]} 第{chs[0]}章" if len(chs) == 1 else f"{bible.CN[code]} 第{chs[0]}–{chs[-1]}章"
+                # store as [title, is_rcuv, ids, chs]
+                self.refs[k] = [label, 1 if rc else 0, ids, chs]
+            return k
+
         try:
             ids = bible.verses_of(code, cvn, vcount)
         except Exception:
             ids = []
         if (
             not ids
-            or len(ids) > 60
+            or len(ids) > 120
             or any(int(i.split('.')[2]) > vcount(i.split('.')[0], int(i.split('.')[1])) for i in ids)
             or not all(rcuv(i) or cuv(i) for i in ids)
         ):
@@ -154,10 +186,7 @@ class Page:
                 self.rcuv_n += 1
             else:
                 self.cuv_n += 1
-            D = self.R if rc else self.C
-            for i in ids:
-                D[i] = rcuv(i) if rc else cuv(i)
-            self.refs[k] = [bible.CN[code] + ' ' + cvn, 1 if rc else 0, ids]
+            self.refs[k] = [bible.CN[code] + ' ' + cvn, 1 if rc else 0, ids, None]
         return k
 
 def link(fn, body):
@@ -165,26 +194,41 @@ def link(fn, body):
     body = bible.link_html(body, pg.on_ref)
     name = fn[:-5]
     d = os.path.join(HERE, '..', 'docs', 'assets', 'verses')
+    d_cuv = os.path.join(HERE, '..', 'docs', 'assets', 'verses_cuv')
     os.makedirs(d, exist_ok=True)
+    os.makedirs(d_cuv, exist_ok=True)
     reg = os.path.join(HERE, 'data', 'verse_refs.json')
     R = json.load(open(reg, encoding='utf-8')) if os.path.exists(reg) else {}
     touched = set()
-    for k, (t, r, ids) in pg.refs.items():
+    for k, entry in pg.refs.items():
         b = k.split('.')[0]
-        if k not in R.setdefault(b, {}) or R[b][k][1] != r:
-            R[b][k] = [t, r, ids]
+        if k not in R.setdefault(b, {}) or R[b][k] != entry:
+            R[b][k] = entry
             touched.add(b)
     for b in touched:
         out = {'refs': {}, 'R': {}, 'C': {}}
-        for k, (t, r, ids) in R[b].items():
-            out['refs'][k] = [t, r, [i.split('.', 1)[1].replace('.', ':') for i in ids]]
+        out_cuv = {}
+        for k, entry in R[b].items():
+            t, r, ids = entry[0], entry[1], entry[2]
+            chs = entry[3] if len(entry) > 3 else None
+            if chs:
+                out['refs'][k] = [t, r, {'ch': chs}]
+            else:
+                out['refs'][k] = [t, r, [i.split('.', 1)[1].replace('.', ':') for i in ids]]
             for i in ids:
                 vv = i.split('.', 1)[1]
-                if r:
-                    out['R'][vv] = rcuv(i)
-                else:
-                    out['C'][vv] = cuv(i)
+                rt = rcuv(i)
+                ct = cuv(i)
+                if rt:
+                    out['R'][vv] = rt
+                elif ct:
+                    out['C'][vv] = ct
+                if ct:
+                    out_cuv[vv] = ct
+                elif rt:
+                    out_cuv[vv] = rt
         json.dump(out, open(os.path.join(d, b + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(out_cuv, open(os.path.join(d_cuv, b + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(R, open(reg, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     save()
     rep = os.path.join(HERE, 'data', 'verse_report.json')
@@ -192,6 +236,7 @@ def link(fn, body):
     r[name] = {
         'refs': pg.n,
         'unique': len(pg.refs),
+        'chapter_refs': pg.ch_n,
         'rcuv': pg.rcuv_n,
         'cuv': pg.cuv_n,
         'unresolved': [u[1] + u[2] for u in UNRES if u[0] == fn],

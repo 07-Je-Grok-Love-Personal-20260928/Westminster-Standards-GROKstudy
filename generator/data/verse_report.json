@@ -1,56 +1,64 @@
 {
 "wcf": {
-"refs": 4176,
-"unique": 2262,
-"rcuv": 2259,
-"cuv": 3,
+"refs": 4276,
+"unique": 2328,
+"chapter_refs": 84,
+"rcuv": 2324,
+"cuv": 4,
 "unresolved": []
 },
 "index": {
-"refs": 632,
-"unique": 569,
-"rcuv": 568,
+"refs": 641,
+"unique": 577,
+"chapter_refs": 7,
+"rcuv": 576,
 "cuv": 1,
 "unresolved": []
 },
 "wlc": {
-"refs": 2325,
-"unique": 1949,
-"rcuv": 1945,
-"cuv": 4,
+"refs": 2355,
+"unique": 1976,
+"chapter_refs": 27,
+"rcuv": 1970,
+"cuv": 6,
 "unresolved": []
 },
 "recite": {
-"refs": 4472,
-"unique": 2982,
-"rcuv": 2977,
-"cuv": 5,
+"refs": 4520,
+"unique": 3015,
+"chapter_refs": 40,
+"rcuv": 3008,
+"cuv": 7,
 "unresolved": []
 },
 "creeds": {
-"refs": 2056,
-"unique": 1485,
-"rcuv": 1483,
+"refs": 2096,
+"unique": 1522,
+"chapter_refs": 32,
+"rcuv": 1520,
 "cuv": 2,
 "unresolved": []
 },
 "ws": {
-"refs": 25,
-"unique": 23,
-"rcuv": 23,
+"refs": 69,
+"unique": 56,
+"chapter_refs": 34,
+"rcuv": 56,
 "cuv": 0,
 "unresolved": []
 },
 "covenant": {
-"refs": 75,
-"unique": 61,
-"rcuv": 61,
+"refs": 76,
+"unique": 62,
+"chapter_refs": 0,
+"rcuv": 62,
 "cuv": 0,
 "unresolved": []
 },
 "history": {
 "refs": 0,
 "unique": 0,
+"chapter_refs": 0,
 "rcuv": 0,
 "cuv": 0,
 "unresolved": []
@@ -58,6 +66,7 @@
 "atlas": {
 "refs": 0,
 "unique": 0,
+"chapter_refs": 0,
 "rcuv": 0,
 "cuv": 0,
 "unresolved": []
@@ -65,27 +74,31 @@
 "compare": {
 "refs": 0,
 "unique": 0,
+"chapter_refs": 0,
 "rcuv": 0,
 "cuv": 0,
 "unresolved": []
 },
 "memory": {
-"refs": 102,
-"unique": 99,
-"rcuv": 98,
-"cuv": 1,
+"refs": 118,
+"unique": 115,
+"chapter_refs": 16,
+"rcuv": 113,
+"cuv": 2,
 "unresolved": []
 },
 "guide": {
-"refs": 1,
-"unique": 1,
-"rcuv": 1,
+"refs": 2,
+"unique": 2,
+"chapter_refs": 1,
+"rcuv": 2,
 "cuv": 0,
 "unresolved": []
 },
 "sources": {
 "refs": 0,
 "unique": 0,
+"chapter_refs": 0,
 "rcuv": 0,
 "cuv": 0,
 "unresolved": []
